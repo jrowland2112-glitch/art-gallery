@@ -38,16 +38,19 @@ test('retired provider and invalid CSS variables cannot return unnoticed', async
   assert.doesNotMatch(packageJson, /finerworks/i);
 });
 
-test('gallery location navigation stays compact on mobile', async () => {
+test('gallery filters stay compact and combinable across screen sizes', async () => {
   const [collection, css, theme] = await Promise.all([
     text('sections/collection.liquid'),
     text('assets/base.css'),
     text('assets/theme.js'),
   ]);
-  assert.match(collection, /data-gallery-location-select/);
-  assert.match(css, /@media \(max-width: 749px\)[\s\S]*?\.gallery-locations__list \{ display: none; \}/);
-  assert.match(css, /\.gallery-locations__mobile \{ display: block; \}/);
-  assert.match(theme, /window\.location\.assign\(select\.value\)/);
+  assert.equal((collection.match(/data-gallery-filter/g) || []).length, 5);
+  assert.match(collection, /data-gallery-filters/);
+  assert.match(collection, />Location<\/label>[\s\S]*?>Subject<\/label>[\s\S]*?>Orientation<\/label>[\s\S]*?>Color<\/label>/);
+  assert.match(css, /\.gallery-filters \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 749px\)[\s\S]*?\.gallery-filters \{ grid-template-columns: 1fr;/);
+  assert.match(theme, /function initGalleryFilters/);
+  assert.match(theme, /selects\.map\([\s\S]*?\.filter\(Boolean\)/);
 });
 
 test('legacy Title-option products retain the live frame preview', async () => {

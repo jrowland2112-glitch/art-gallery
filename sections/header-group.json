@@ -8,7 +8,7 @@
         "shop": {
           "type": "link",
           "settings": {
-            "label": "The Gallery",
+            "label": "Shop the Gallery",
             "link": "/collections/all"
           }
         },

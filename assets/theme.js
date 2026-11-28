@@ -937,11 +937,24 @@
     });
   }
 
-  function initGalleryLocationSelect(select) {
-    if (select.dataset.galleryLocationReady) return;
-    select.dataset.galleryLocationReady = '1';
-    select.addEventListener('change', function () {
-      if (select.value) window.location.assign(select.value);
+  function initGalleryFilters(filters) {
+    if (filters.dataset.galleryFiltersReady) return;
+    filters.dataset.galleryFiltersReady = '1';
+
+    var selects = Array.prototype.slice.call(filters.querySelectorAll('[data-gallery-filter]'));
+    var collectionUrl = (filters.dataset.collectionUrl || '').replace(/\/$/, '');
+    if (!selects.length || !collectionUrl) return;
+
+    function applyFilters() {
+      var tags = selects.map(function (select) { return select.value; }).filter(Boolean);
+      var destination = collectionUrl + (tags.length ? '/' + tags.join('+') : '');
+      var sortBy = new URLSearchParams(window.location.search).get('sort_by');
+      if (sortBy) destination += '?sort_by=' + encodeURIComponent(sortBy);
+      window.location.assign(destination);
+    }
+
+    selects.forEach(function (select) {
+      select.addEventListener('change', applyFilters);
     });
   }
 
@@ -949,7 +962,7 @@
     document.querySelectorAll('[data-product]').forEach(initProduct);
     document.querySelectorAll('[data-slideshow]').forEach(initSlideshow);
     document.querySelectorAll('[data-journal-carousel]').forEach(initJournalCarousel);
-    document.querySelectorAll('[data-gallery-location-select]').forEach(initGalleryLocationSelect);
+    document.querySelectorAll('[data-gallery-filters]').forEach(initGalleryFilters);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);

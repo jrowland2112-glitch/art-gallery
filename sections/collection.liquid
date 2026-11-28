@@ -9,46 +9,60 @@
       {%- liquid
         assign location_tags = section.settings.location_tags | split: ','
       -%}
-      {%- if location_tags.size > 0 -%}
-        <nav class="gallery-locations" aria-label="Browse prints by location">
-          <span class="gallery-locations__label">Browse by location</span>
-          <div class="gallery-locations__list">
-            <a class="gallery-location{% if current_tags == blank %} is-active{% endif %}" href="{{ collection.url }}"{% if current_tags == blank %} aria-current="page"{% endif %}>All locations</a>
+      <div class="gallery-filters" data-gallery-filters data-collection-url="{{ collection.url }}">
+        <div class="gallery-filter">
+          <label for="GalleryLocation-{{ section.id }}">Location</label>
+          <select id="GalleryLocation-{{ section.id }}" data-gallery-filter>
+            <option value="">All locations</option>
             {%- for location_tag in location_tags -%}
               {%- liquid
                 assign clean_location_tag = location_tag | strip
-                assign location_handle = clean_location_tag | handleize
                 assign location_is_active = false
                 if current_tags contains clean_location_tag
                   assign location_is_active = true
                 endif
               -%}
               {%- if clean_location_tag != blank -%}
-                <a class="gallery-location{% if location_is_active %} is-active{% endif %}" href="{{ collection.url }}/{{ location_handle }}"{% if location_is_active %} aria-current="page"{% endif %}>{{ clean_location_tag }}</a>
+                <option value="{{ clean_location_tag | handleize }}"{% if location_is_active %} selected{% endif %}>{{ clean_location_tag }}</option>
               {%- endif -%}
             {%- endfor -%}
-          </div>
-          <div class="gallery-locations__mobile">
-            <label class="visually-hidden" for="GalleryLocation-{{ section.id }}">Browse by location</label>
-            <select id="GalleryLocation-{{ section.id }}" data-gallery-location-select>
-              <option value="{{ collection.url }}"{% if current_tags == blank %} selected{% endif %}>All locations</option>
-              {%- for location_tag in location_tags -%}
-                {%- liquid
-                  assign clean_location_tag = location_tag | strip
-                  assign location_handle = clean_location_tag | handleize
-                  assign location_is_active = false
-                  if current_tags contains clean_location_tag
-                    assign location_is_active = true
-                  endif
-                -%}
-                {%- if clean_location_tag != blank -%}
-                  <option value="{{ collection.url }}/{{ location_handle }}"{% if location_is_active %} selected{% endif %}>{{ clean_location_tag }}</option>
-                {%- endif -%}
-              {%- endfor -%}
-            </select>
-          </div>
-        </nav>
-      {%- endif -%}
+          </select>
+        </div>
+
+        <div class="gallery-filter">
+          <label for="GallerySubject-{{ section.id }}">Subject</label>
+          <select id="GallerySubject-{{ section.id }}" data-gallery-filter>
+            <option value="">All subjects</option>
+            <option value="subject-mountains-canyons"{% if current_tags contains 'Subject: Mountains & Canyons' %} selected{% endif %}>Mountains &amp; Canyons</option>
+            <option value="subject-forests-trees"{% if current_tags contains 'Subject: Forests & Trees' %} selected{% endif %}>Forests &amp; Trees</option>
+            <option value="subject-waterways"{% if current_tags contains 'Subject: Waterways' %} selected{% endif %}>Waterfalls, Rivers &amp; Lakes</option>
+            <option value="subject-coast-ocean"{% if current_tags contains 'Subject: Coast & Ocean' %} selected{% endif %}>Coast &amp; Ocean</option>
+            <option value="subject-cities-architecture"{% if current_tags contains 'Subject: Cities & Architecture' %} selected{% endif %}>Cities &amp; Architecture</option>
+            <option value="subject-wildlife"{% if current_tags contains 'Subject: Wildlife' %} selected{% endif %}>Wildlife</option>
+            <option value="subject-abstract"{% if current_tags contains 'Subject: Abstract' %} selected{% endif %}>Abstract</option>
+          </select>
+        </div>
+
+        <div class="gallery-filter">
+          <label for="GalleryOrientation-{{ section.id }}">Orientation</label>
+          <select id="GalleryOrientation-{{ section.id }}" data-gallery-filter>
+            <option value="">All orientations</option>
+            <option value="orientation-landscape"{% if current_tags contains 'Orientation: Landscape' %} selected{% endif %}>Landscape</option>
+            <option value="orientation-portrait"{% if current_tags contains 'Orientation: Portrait' %} selected{% endif %}>Portrait</option>
+          </select>
+        </div>
+
+        <div class="gallery-filter">
+          <label for="GalleryColor-{{ section.id }}">Color</label>
+          <select id="GalleryColor-{{ section.id }}" data-gallery-filter>
+            <option value="">All colors</option>
+            <option value="color-color"{% if current_tags contains 'Color: Color' %} selected{% endif %}>Color</option>
+            <option value="color-black-white"{% if current_tags contains 'Color: Black & White' %} selected{% endif %}>Black &amp; White</option>
+          </select>
+        </div>
+
+        <a class="gallery-filters__clear{% if current_tags == blank %} is-hidden{% endif %}" href="{{ collection.url }}">Clear filters</a>
+      </div>
     {%- endif -%}
 
     {%- paginate collection.products by section.settings.per_page -%}
@@ -98,7 +112,7 @@
     },
     { "type": "checkbox", "id": "contain", "label": "Show whole image (no cropping)", "default": false },
     { "type": "checkbox", "id": "show_sort", "label": "Show sorting", "default": true },
-    { "type": "checkbox", "id": "show_location_filter", "label": "Show Browse by location", "default": true },
+    { "type": "checkbox", "id": "show_location_filter", "label": "Show gallery filters", "default": true },
     { "type": "textarea", "id": "location_tags", "label": "Location tags", "info": "Enter tags separated by commas. Each configured location is shown in the gallery navigation.", "default": "Alaska, Arizona, Banff, Bermuda, California, Florida, Grand Tetons, Long Island, Maine, New York City, Oregon, Pennsylvania, Utah, Vermont, Washington, Washington DC, West Virginia" }
   ]
 }

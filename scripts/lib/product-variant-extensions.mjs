@@ -13,9 +13,50 @@ export const GALLERY_WRAP_40X60 = Object.freeze({
   }),
 });
 
+export const PAPER_PRINT_LUSTRE_12X18 = Object.freeze({
+  finish: 'Paper Print - Lustre',
+  size: '12x18',
+  price: '75.00',
+  whccProductRef: 'photo-print',
+  requiresVariantSource: true,
+  whccSelections: Object.freeze({
+    size: '12x18',
+    printing_material: 'paper',
+    surface: 'lustre',
+    dynamic_borders: 'no',
+    dynamic_layout: 'no',
+    mounting: 'no',
+    finishing: 'no',
+    texture: 'no',
+  }),
+});
+
+export const PAPER_PRINT_PHOTO_RAG_12X18 = Object.freeze({
+  finish: 'Paper Print - Photo Rag Matte',
+  size: '12x18',
+  price: '100.00',
+  whccProductRef: 'fine-art-print',
+  requiresVariantSource: true,
+  whccSelections: Object.freeze({
+    size: '12x18',
+    paper: 'photo_rag_matte',
+    dynamic_borders: 'no',
+    dynamic_layout: 'no',
+    mounting: 'no',
+  }),
+});
+
+export const PAPER_PRINT_12X18 = Object.freeze([
+  PAPER_PRINT_LUSTRE_12X18,
+  PAPER_PRINT_PHOTO_RAG_12X18,
+]);
+
 export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'aspen-icm': Object.freeze([GALLERY_WRAP_40X60]),
   'the-geometry-of-light': Object.freeze([GALLERY_WRAP_40X60]),
+  'glade-creek-grist-mill': PAPER_PRINT_12X18,
+  'bird-on-pier-color': PAPER_PRINT_12X18,
+  'democrat-point-bw': PAPER_PRINT_12X18,
 });
 
 export function variantsForProduct(baseVariants, handle) {

@@ -24,6 +24,89 @@
       {%- endif -%}
       {{ article.content }}
     </div>
+    {%- if blog.comments_enabled? -%}
+      <section id="comments" class="article-comments" aria-labelledby="ArticleComments-{{ section.id }}">
+        <header class="article-comments__header">
+          <h2 id="ArticleComments-{{ section.id }}">{{ section.settings.comments_heading }}</h2>
+          {%- if section.settings.comments_intro != blank -%}
+            <p>{{ section.settings.comments_intro }}</p>
+          {%- endif -%}
+        </header>
+
+        {%- if article.comments_count > 0 -%}
+          {%- paginate article.comments by 10 -%}
+            <div class="article-comments__list">
+              {%- for comment in article.comments -%}
+                <article class="article-comment">
+                  <div class="rte">{{ comment.content }}</div>
+                  <p class="article-comment__meta">
+                    <strong>{{ comment.author | escape }}</strong>
+                    <span aria-hidden="true">&middot;</span>
+                    <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">{{ comment.created_at | date: '%B %-d, %Y' }}</time>
+                  </p>
+                </article>
+              {%- endfor -%}
+            </div>
+            {%- if paginate.pages > 1 -%}
+              <nav class="pagination" aria-label="Comment pages">
+                {{ paginate | default_pagination: previous: '&larr;', next: '&rarr;' }}
+              </nav>
+            {%- endif -%}
+          {%- endpaginate -%}
+        {%- endif -%}
+
+        {%- form 'new_comment', article, class: 'article-comment-form' -%}
+          <h3>Leave a Comment</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="article-comment-form__status" role="status">
+              {%- if blog.moderated? -%}
+                Thank you. Your comment has been submitted and will appear after approval.
+              {%- else -%}
+                Thank you. Your comment has been posted.
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+          {{ form.errors | default_errors }}
+          <div class="article-comment-form__row">
+            <div class="field">
+              <label for="CommentAuthor-{{ section.id }}">Name</label>
+              <input
+                id="CommentAuthor-{{ section.id }}"
+                type="text"
+                name="comment[author]"
+                value="{{ form.author | escape }}"
+                autocomplete="name"
+                required
+              >
+            </div>
+            <div class="field">
+              <label for="CommentEmail-{{ section.id }}">Email <span class="muted">(not published)</span></label>
+              <input
+                id="CommentEmail-{{ section.id }}"
+                type="email"
+                name="comment[email]"
+                value="{{ form.email | escape }}"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+          <div class="field">
+            <label for="CommentBody-{{ section.id }}">Comment</label>
+            <textarea id="CommentBody-{{ section.id }}" name="comment[body]" required>{{ form.body | escape }}</textarea>
+          </div>
+          <button class="button" type="submit">Post Comment</button>
+          {%- if blog.moderated? -%}
+            <p class="article-comment-form__note muted">Comments are reviewed before appearing publicly.</p>
+          {%- endif -%}
+        {%- endform -%}
+      </section>
+    {%- else -%}
+      <section id="comments" class="article-comments article-comments--closed" aria-label="Comments">
+        <h2>{{ section.settings.comments_heading }}</h2>
+        <p class="muted">Comments are currently closed.</p>
+      </section>
+    {%- endif -%}
     {%- liquid
       assign blog_back_label = blog.title
       if blog.handle == 'behind-the-lense'
@@ -37,6 +120,9 @@
 {% schema %}
 {
   "name": "Blog post",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "comments_heading", "label": "Comments heading", "default": "Join the Conversation" },
+    { "type": "textarea", "id": "comments_intro", "label": "Comments introduction", "default": "I’d love to hear what this story brings to mind." }
+  ]
 }
 {% endschema %}

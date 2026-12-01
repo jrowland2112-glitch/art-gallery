@@ -130,14 +130,15 @@
       paperFinishButton.className = 'option-choice-button paper-finish-button';
       paperFinishButton.setAttribute('data-paper-finish-button', '');
       paperFinishButton.setAttribute('aria-pressed', 'false');
-      paperFinishButton.innerHTML = '<span class="option-value__content"><strong>Paper Print</strong><small>Archival &amp; classic</small></span>';
-      (finishGroup.querySelector('.option-values') || finishGroup).appendChild(paperFinishButton);
+      paperFinishButton.innerHTML = '<span class="option-value__content"><strong>Paper</strong><small>Archival &amp; classic</small></span>';
+      var finishValues = finishGroup.querySelector('.option-values') || finishGroup;
+      finishValues.insertBefore(paperFinishButton, finishValues.firstChild);
 
       paperTypeGroup = document.createElement('fieldset');
       paperTypeGroup.className = 'option-group option-group--paper-type';
       paperTypeGroup.setAttribute('data-paper-type-group', '');
       paperTypeGroup.hidden = true;
-      paperTypeGroup.innerHTML = '<legend><span class="option-group__title">Choose your paper</span><span class="option-group__selected" data-paper-type-selected></span></legend><div class="option-values" data-paper-type-values></div><p class="paper-print-size-note">Paper prints are currently available in 12\u00d718 size.</p>';
+      paperTypeGroup.innerHTML = '<legend><span class="option-group__title">Choose your type</span><span class="option-group__selected" data-paper-type-selected></span></legend><div class="option-values" data-paper-type-values></div><p class="paper-print-size-note">Paper prints are currently available in 12\u00d718 size.</p>';
       var paperTypeValues = paperTypeGroup.querySelector('[data-paper-type-values]');
       paperFinishInputs.forEach(function (input) {
         var button = document.createElement('button');
@@ -880,7 +881,7 @@
       var selectedType = paperTypeGroup.querySelector('[data-paper-type-selected]');
       if (selectedType) selectedType.textContent = isPaper ? paperTypeName(values[groups.indexOf(finishGroup)] || '') : '';
       var finishSelected = finishGroup.querySelector('[data-selected-value]');
-      if (finishSelected && isPaper) finishSelected.textContent = 'Paper Print';
+      if (finishSelected && isPaper) finishSelected.textContent = 'Paper';
     }
 
     function reconcileSelection(preferredOptionIndex) {

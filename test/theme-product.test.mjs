@@ -150,10 +150,13 @@ test('paper print choices use the 12x18 bordered-paper preview and correct varia
   const dom = loadProduct();
   const document = dom.window.document;
   const paperButton = document.querySelector('[data-paper-finish-button]');
+  assert.equal(paperButton.querySelector('strong').textContent, 'Paper');
+  assert.equal(paperButton, document.querySelector('[data-option-kind="finish"] .option-choice-button'));
   paperButton.click();
   assert.equal(document.querySelector('input[name="id"]').value, '8');
   assert.equal(paperButton.getAttribute('aria-pressed'), 'true');
   assert.equal(document.querySelector('[data-paper-type-group]').hidden, false);
+  assert.equal(document.querySelector('[data-paper-type-group] .option-group__title').textContent, 'Choose your type');
   assert.equal(document.querySelector('[data-option-kind="size"]').hidden, true);
   assert.match(document.querySelector('.paper-print-size-note').textContent, /currently available in 12\u00d718 size/);
   assert.equal(document.querySelector('[data-frame-preview]').classList.contains('is-paper'), true);

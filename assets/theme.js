@@ -142,10 +142,12 @@
       var paperTypeValues = paperTypeGroup.querySelector('[data-paper-type-values]');
       paperFinishInputs.forEach(function (input) {
         var button = document.createElement('button');
+        var typeName = paperTypeName(input.value);
+        var typeCaption = typeName === 'Photo Rag Matte' ? 'Museum quality elegance' : 'Rich Color &amp; Clarity';
         button.type = 'button';
         button.className = 'option-choice-button';
         button.dataset.paperFinishValue = input.value;
-        button.textContent = paperTypeName(input.value);
+        button.innerHTML = '<span class="option-value__content"><strong>' + typeName + '</strong><small>' + typeCaption + '</small></span>';
         button.addEventListener('click', function () {
           input.checked = true;
           input.dispatchEvent(new Event('change', { bubbles: true }));

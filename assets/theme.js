@@ -115,6 +115,29 @@
     var paperFinishButton = null;
     var paperTypeGroup = null;
 
+    // Keep the product page aligned with the gallery's "From" price. When a
+    // product offers paper prints, open on the $75 Lustre/12x18 variant unless
+    // the customer followed a link to a specific variant.
+    var hasExplicitVariant = new URL(window.location.href).searchParams.has('variant');
+    if (!hasExplicitVariant && paperFinishInputs.length > 1) {
+      var finishIndex = groups.indexOf(finishGroup);
+      var lustreInput = paperFinishInputs.find(function (input) {
+        return /lustre|luster/i.test(input.value) && !/photo\s*rag|rag\s*matte/i.test(input.value);
+      });
+      var defaultPaperVariant = lustreInput && variants.find(function (variant) {
+        return variant.available
+          && variant.options[finishIndex] === lustreInput.value
+          && variant.options.some(function (value) { return /12\s*[xÃ—]\s*18/i.test(value); });
+      });
+      if (defaultPaperVariant) {
+        groups.forEach(function (group, optionIndex) {
+          group.querySelectorAll('input[type="radio"]').forEach(function (input) {
+            input.checked = input.value === defaultPaperVariant.options[optionIndex];
+          });
+        });
+      }
+    }
+
     function paperTypeName(value) {
       return /photo\s*rag|rag\s*matte/i.test(value) ? 'Photo Rag Matte' : 'Lustre';
     }

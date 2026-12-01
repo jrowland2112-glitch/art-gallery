@@ -24,10 +24,10 @@ function option(name, values, selected) {
   </fieldset>`;
 }
 
-function productFixture() {
+function productFixture(productVariants = variants) {
   return `<!doctype html><html><body>
     <section data-product data-finish-option="finish" data-frame-option="frame" data-mat-option="mat" data-money-format="\${{amount}}" data-base-image-src="https://example.com/art.jpg" data-base-image-alt="Artwork">
-      <script type="application/json" data-product-json>${JSON.stringify(variants)}</script>
+      <script type="application/json" data-product-json>${JSON.stringify(productVariants)}</script>
       <form id="product-form" action="/cart/add">
         <input name="id" value="1">
         ${option('Finish', ['Framed', 'Metal', 'Gallery Wrap', 'Paper Print - Lustre', 'Paper Print - Photo Rag Matte'], 'Framed')}
@@ -63,8 +63,8 @@ function productFixture() {
   </body></html>`;
 }
 
-function loadProduct() {
-  const dom = new JSDOM(productFixture(), { url: 'https://example.com/products/art', runScripts: 'outside-only' });
+function loadProduct({ url = 'https://example.com/products/art?variant=1', productVariants = variants } = {}) {
+  const dom = new JSDOM(productFixture(productVariants), { url, runScripts: 'outside-only' });
   dom.window.requestAnimationFrame = (callback) => { callback(); return 1; };
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
@@ -174,6 +174,24 @@ test('paper print choices use the 12x18 bordered-paper preview and correct varia
   select(dom, 'Finish', 'Framed');
   assert.equal(document.querySelector('[data-paper-type-group]').hidden, true);
   assert.equal(document.querySelector('[data-option-kind="size"]').hidden, false);
+});
+
+test('paper Lustre is the default only when paper is offered and no variant link is supplied', () => {
+  const paperDom = loadProduct({ url: 'https://example.com/products/art' });
+  const paperDocument = paperDom.window.document;
+  assert.equal(paperDocument.querySelector('input[name="id"]').value, '8');
+  assert.equal(paperDocument.querySelector('[data-price]').textContent, '$75');
+  assert.equal(paperDocument.querySelector('[data-paper-finish-button]').getAttribute('aria-pressed'), 'true');
+  assert.equal(paperDocument.querySelector('[data-paper-type-group]').hidden, false);
+  assert.equal(paperDocument.querySelector('[data-paper-type-selected]').textContent, 'Lustre');
+  assert.equal(paperDocument.querySelector('[data-option-kind="size"]').hidden, true);
+
+  const framedDom = loadProduct({
+    url: 'https://example.com/products/art',
+    productVariants: variants.filter((variant) => !/Paper Print/.test(variant.options[0])),
+  });
+  assert.equal(framedDom.window.document.querySelector('input[name="id"]').value, '1');
+  assert.equal(framedDom.window.document.querySelector('[data-price]').textContent, '$245');
 });
 
 test('finish-specific sizes stay selectable without exposing unsupported combinations', () => {

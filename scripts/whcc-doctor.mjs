@@ -16,7 +16,7 @@ export async function inspectWhccSandbox({ env = process.env, fetchImpl = fetch,
     cursor = page?.nextCursor;
   } while (cursor);
   const products = catalogProducts.filter((product) => product.completion === 'api');
-  const wallArt = products.filter((product) => /frame|metal|gallery|wrap/i.test(`${product.ref} ${product.name}`));
+  const wallArt = products.filter((product) => /frame|metal|gallery|wrap|photo\s*print|fine\s*art\s*print/i.test(`${product.ref} ${product.name}`));
   const details = [];
   for (const product of wallArt) details.push(await client.product(product.ref));
 

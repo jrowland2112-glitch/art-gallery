@@ -33,6 +33,7 @@ export async function auditConnectorReadiness({ client, catalogVariants, product
           variants(first: 250) {
             nodes {
               id title
+              source: metafield(namespace: "rowland", key: "source_object_key") { value }
               whccMapping: metafield(namespace: "rowland", key: "whcc_mapping") { value }
             }
           }
@@ -67,6 +68,9 @@ export async function auditConnectorReadiness({ client, catalogVariants, product
         issues.push(`${variant.title}: WHCC selections differ from the approved configuration`);
       }
       if (found.has(key)) issues.push(`${variant.title}: duplicate ${mapping.finish} ${mapping.size} mapping`);
+      if (approved?.requiresVariantSource && !variant.source?.value) {
+        issues.push(`${variant.title}: missing bordered variant source key`);
+      }
       found.add(key);
     }
     for (const key of expectedKeys) if (!found.has(key)) issues.push(`missing mapping ${key.replace('|', ' / ')}`);

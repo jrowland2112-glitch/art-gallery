@@ -522,6 +522,8 @@
       if (/frame|framed/.test(lower)) finish = 'Framed';
       else if (/metal|aluminum|aluminium/.test(lower)) finish = 'Metal';
       else if (/canvas|gallery\s*wrap/.test(lower)) finish = 'Gallery Wrap';
+      else if (/photo\s*rag|rag\s*matte/.test(lower)) finish = 'Paper Print - Photo Rag Matte';
+      else if (/lustre|luster/.test(lower)) finish = 'Paper Print - Lustre';
       return { title: title, finish: finish, size: size };
     }
 
@@ -543,7 +545,7 @@
       var initial = whccDetails(checkedSource ? checkedSource.value : items[0].title);
       var currentFinish = initial.finish;
       var currentSize = initial.size;
-      var finishPriority = { Framed: 0, Metal: 1, 'Gallery Wrap': 2, Print: 3 };
+      var finishPriority = { Framed: 0, Metal: 1, 'Gallery Wrap': 2, 'Paper Print - Lustre': 3, 'Paper Print - Photo Rag Matte': 4, Print: 5 };
 
       function unique(values) {
         return values.filter(function (value, index) { return values.indexOf(value) === index; });
@@ -700,6 +702,7 @@
       var isCanvas = /canvas|gallery\s*wrap/.test(finishValue);
       var isMetal = /metal|aluminum|aluminium/.test(finishValue);
       var isFramedFinish = /frame|matted/.test(finishValue);
+      var isPaper = /paper|photo\s*rag|lustre|luster/.test(finishValue);
       var matInches = framedMatInches(values, variant);
       updateMetalRoomScale(values, variant);
       updateGalleryWrapRoomScale(values, variant);
@@ -730,6 +733,7 @@
       }
       frame.classList.toggle('is-canvas', isCanvas);
       frame.classList.toggle('is-metal', isMetal);
+      frame.classList.toggle('is-paper', isPaper);
       frame.classList.toggle('is-framed', !!frameColor);
       frame.classList.toggle('has-mat', !!matColor);
       frame.classList.toggle('mat-1-5', isFramedFinish && matInches === 1.5);
@@ -741,7 +745,14 @@
         if (isCanvas) finishCaption.textContent = 'Gallery wrap · Texture and depth preview';
         else if (isMetal) finishCaption.textContent = 'Metal · Clean and luminous preview';
         else if (isFramedFinish) finishCaption.textContent = 'Matted and framed · ' + matInches + '-inch double-white mat preview';
+        else if (isPaper) finishCaption.textContent = 'Paper print · 12x18 with white border preview';
         else finishCaption.textContent = finishCaption.dataset.defaultCaption || '';
+      }
+      var finishNote = root.querySelector('[data-finish-note]');
+      if (finishNote) {
+        finishNote.textContent = isPaper
+          ? 'The full photograph is preserved with at least a 1/4-inch white border for easier matting and framing.'
+          : finishNote.dataset.defaultNote;
       }
     }
 

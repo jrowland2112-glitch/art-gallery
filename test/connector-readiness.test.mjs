@@ -18,6 +18,31 @@ function variant(title, finish, size) {
   };
 }
 
+test('readiness audit requires a bordered source on a paper-print extension', async () => {
+  const extension = {
+    finish: 'Paper Print - Lustre', size: '12x18', whccProductRef: 'photo-print',
+    whccSelections: { size: '12x18', surface: 'lustre' }, requiresVariantSource: true,
+  };
+  const product = {
+    title: 'Pilot', handle: 'pilot', source: { value: 'print-ready/master/pilot.jpg' },
+    variants: { nodes: [
+      variant('Framed / 12x18', 'Framed', '12x18'),
+      variant('Metal / 12x18', 'Metal', '12x18'),
+      {
+        title: 'Paper Print - Lustre / 12x18', source: null,
+        whccMapping: { value: JSON.stringify({ productRef: extension.whccProductRef, selections: extension.whccSelections, finish: extension.finish, size: extension.size }) },
+      },
+    ] },
+  };
+  await assert.rejects(() => auditConnectorReadiness({
+    client: client([product]), catalogVariants: catalog, productVariantExtensions: { pilot: [extension] }, output: { log() {}, error() {} },
+  }), /not ready/);
+  product.variants.nodes[2].source = { value: 'print-ready/bordered/pilot.jpg' };
+  await assert.doesNotReject(() => auditConnectorReadiness({
+    client: client([product]), catalogVariants: catalog, productVariantExtensions: { pilot: [extension] }, output: { log() {}, error() {} },
+  }));
+});
+
 test('readiness audit accepts a complete active product mapping', async () => {
   const result = await auditConnectorReadiness({
     client: client([{

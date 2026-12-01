@@ -21,7 +21,11 @@ export function verifySummary(mapping, summary) {
     ? { moulding: /gallery slim black/i, mat: framedMat, mat_color: /white/i, acrylic: /standard/i }
     : mapping.finish === 'Metal'
       ? { surface: /white high gloss/i, display_options: /float mount/i }
-      : { canvas_type: /premium fine art/i, depth: /1 1\/2|1½/i, protection: /semi-gloss/i, gallery_wrap_edge: /black/i };
+      : mapping.finish === 'Gallery Wrap'
+        ? { canvas_type: /premium fine art/i, depth: /1 1\/2|1½/i, protection: /semi-gloss/i, gallery_wrap_edge: /black/i }
+        : /photo rag/i.test(mapping.finish)
+          ? { paper: /photo rag matte/i }
+          : { surface: /lustre|luster/i };
   const combined = Object.values(descriptions).join(' | ');
   for (const [id, pattern] of Object.entries(expected)) {
     const value = descriptions[id] || (id === 'mat_color' ? combined : '');
@@ -32,7 +36,7 @@ export function verifySummary(mapping, summary) {
 }
 
 export async function validateMappings({
-  prices = path.resolve('bulk-upload', 'prices.standard.csv'),
+  prices = path.resolve(process.env.WHCC_MAPPING_PRICES || path.join('bulk-upload', 'prices.standard.csv')),
   env = process.env,
   fetchImpl = fetch,
   output = console,

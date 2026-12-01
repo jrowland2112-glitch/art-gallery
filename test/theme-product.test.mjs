@@ -194,6 +194,16 @@ test('paper Lustre is the default only when paper is offered and no variant link
   assert.equal(framedDom.window.document.querySelector('[data-price]').textContent, '$245');
 });
 
+test('cart form preserves Shopify variant IDs larger than JavaScript safe integers', () => {
+  const exactId = '69183620120945';
+  const largeIdVariants = variants.map((variant) => variant.id === 1 ? { ...variant, id: exactId } : variant);
+  const dom = loadProduct({
+    url: `https://example.com/products/art?variant=${exactId}`,
+    productVariants: largeIdVariants,
+  });
+  assert.equal(dom.window.document.querySelector('input[name="id"]').value, exactId);
+});
+
 test('finish-specific sizes stay selectable without exposing unsupported combinations', () => {
   const dom = loadProduct();
   const document = dom.window.document;

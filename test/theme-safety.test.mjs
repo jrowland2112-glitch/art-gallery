@@ -38,6 +38,12 @@ test('retired provider and invalid CSS variables cannot return unnoticed', async
   assert.doesNotMatch(packageJson, /finerworks/i);
 });
 
+test('product JSON serializes variant IDs as strings for Shopify cart safety', async () => {
+  const product = await text('sections/product.liquid');
+  assert.match(product, /"id":\s*\{\{\s*variant\.id\s*\|\s*append:\s*''\s*\|\s*json\s*\}\}/);
+  assert.doesNotMatch(product, /data-product-json>\s*\{\{\s*product\.variants\s*\|\s*json/);
+});
+
 test('gallery filters stay compact and combinable across screen sizes', async () => {
   const [collection, css, theme] = await Promise.all([
     text('sections/collection.liquid'),

@@ -93,6 +93,7 @@ export async function readPriceSheet(filename) {
       price: price.toFixed(2),
       whccProductRef: row.whcc_product_ref?.trim() || null,
       whccSelections: selections,
+      sourceObjectKey: row.source_object_key?.trim() || null,
     });
   }
 
@@ -110,6 +111,8 @@ export function parseCombinedVariantTitle(value) {
   if (lower.includes('gallery wrap') || lower.includes('canvas')) finish = 'Gallery Wrap';
   else if (lower.includes('metal')) finish = 'Metal';
   else if (lower.includes('frame')) finish = 'Framed';
+  else if (lower.includes('photo rag') || lower.includes('rag matte')) finish = 'Paper Print - Photo Rag Matte';
+  else if (lower.includes('lustre') || lower.includes('luster')) finish = 'Paper Print - Lustre';
   else throw new Error(`Cannot find a supported finish in source variant “${title}”.`);
   return { finish, size };
 }

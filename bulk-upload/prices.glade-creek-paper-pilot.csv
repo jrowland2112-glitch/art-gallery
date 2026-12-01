@@ -1,0 +1,3 @@
+enabled,finish,size,retail_price,whcc_product_ref,whcc_selections_file
+true,Paper Print - Lustre,12x18,75.00,photo-print,whcc/paper-lustre-12x18.json
+true,Paper Print - Photo Rag Matte,12x18,100.00,fine-art-print,whcc/paper-photo-rag-matte-12x18.json

@@ -13,6 +13,8 @@ const variants = [
   { id: 5, options: ['Metal', '16x24'], price: 40000, available: false, featured_image: null },
   { id: 6, options: ['Framed', '24x36'], price: 70000, available: true, featured_image: { src: 'https://example.com/legacy-2.jpg', alt: 'Artwork in the WHCC Gallery Slim black frame with 2-inch double-white mat' } },
   { id: 7, options: ['Gallery Wrap', '40x60'], price: 150000, available: true, featured_image: null },
+  { id: 8, options: ['Paper Print - Lustre', '12x18'], price: 7500, available: true, featured_image: null },
+  { id: 9, options: ['Paper Print - Photo Rag Matte', '12x18'], price: 10000, available: true, featured_image: null },
 ];
 
 function option(name, values, selected) {
@@ -28,13 +30,14 @@ function productFixture() {
       <script type="application/json" data-product-json>${JSON.stringify(variants)}</script>
       <form id="product-form" action="/cart/add">
         <input name="id" value="1">
-        ${option('Finish', ['Framed', 'Metal', 'Gallery Wrap'], 'Framed')}
+        ${option('Finish', ['Framed', 'Metal', 'Gallery Wrap', 'Paper Print - Lustre', 'Paper Print - Photo Rag Matte'], 'Framed')}
         ${option('Size', ['12x18', '16x24', '24x36', '40x60'], '12x18')}
         <button data-add-to-cart>Add to cart</button>
       </form>
       <div data-price></div>
       <div class="frame-preview" data-frame-preview><img data-main-image src="https://example.com/art.jpg" alt="Artwork"></div>
       <p data-finish-caption>Finish preview</p>
+      <p data-finish-note data-default-note="Frame and mat preview is for illustration. Actual finish may vary slightly.">Frame and mat preview is for illustration. Actual finish may vary slightly.</p>
       <div data-metal-lifestyle hidden></div>
       <div data-gallery-wrap-preview hidden>
         <div data-gallery-wrap-visual data-gallery-wrap-layout="room" data-gallery-wrap-orientation="landscape">
@@ -141,6 +144,36 @@ test('product initialization is idempotent when Shopify reloads a section', () =
   assert.equal(root.dataset.productReady, '1');
   select(dom, 'Finish', 'Metal');
   assert.equal(dom.window.document.querySelector('input[name="id"]').value, '3');
+});
+
+test('paper print choices use the 12x18 bordered-paper preview and correct variant', () => {
+  const dom = loadProduct();
+  const document = dom.window.document;
+  const paperButton = document.querySelector('[data-paper-finish-button]');
+  assert.equal(paperButton.querySelector('strong').textContent, 'Paper');
+  assert.equal(paperButton, document.querySelector('[data-option-kind="finish"] .option-choice-button'));
+  paperButton.click();
+  assert.equal(document.querySelector('input[name="id"]').value, '8');
+  assert.equal(paperButton.getAttribute('aria-pressed'), 'true');
+  assert.equal(document.querySelector('[data-paper-type-group]').hidden, false);
+  assert.equal(document.querySelector('[data-paper-type-group] .option-group__title').textContent, 'Choose your type');
+  assert.equal(document.querySelector('[data-paper-finish-value="Paper Print - Lustre"] small').textContent, 'Rich Color & Clarity');
+  assert.equal(document.querySelector('[data-paper-finish-value="Paper Print - Photo Rag Matte"] small').textContent, 'Museum quality elegance');
+  assert.equal(document.querySelector('[data-option-kind="size"]').hidden, true);
+  assert.match(document.querySelector('.paper-print-size-note').textContent, /currently available in 12\u00d718 size/);
+  assert.equal(document.querySelector('[data-frame-preview]').classList.contains('is-paper'), true);
+  assert.match(document.querySelector('[data-finish-caption]').textContent, /white border preview/);
+  assert.match(document.querySelector('[data-finish-note]').textContent, /at least a 1\/4-inch white border/);
+  assert.deepEqual([...document.querySelector('[data-mobile-size-select]').options].map((option) => option.value), ['12x18']);
+
+  document.querySelector('[data-paper-finish-value="Paper Print - Photo Rag Matte"]').click();
+  assert.equal(document.querySelector('input[name="id"]').value, '9');
+  assert.equal(document.querySelector('[data-price]').textContent, '$100');
+  assert.equal(document.querySelector('[data-paper-type-selected]').textContent, 'Photo Rag Matte');
+
+  select(dom, 'Finish', 'Framed');
+  assert.equal(document.querySelector('[data-paper-type-group]').hidden, true);
+  assert.equal(document.querySelector('[data-option-kind="size"]').hidden, false);
 });
 
 test('finish-specific sizes stay selectable without exposing unsupported combinations', () => {

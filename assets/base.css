@@ -472,6 +472,11 @@ textarea { min-height: 9rem; resize: vertical; }
 }
 .frame-preview.is-canvas { --frame-shadow: 8px 10px 24px rgba(33,30,25,0.2), inset -5px -4px 0 rgba(70,59,43,0.13); }
 .frame-preview.is-metal { --frame-shadow: 0 16px 34px rgba(20,24,26,0.2), 0 0 0 1px rgba(110,120,125,0.45); }
+.frame-preview.is-paper {
+  --mat-color: #fff;
+  --mat-width: clamp(7px, 1.35vw, 20px);
+  --frame-shadow: 0 12px 28px rgba(20,24,26,0.13), 0 0 0 1px rgba(55,49,42,0.15);
+}
 .frame-preview img, .frame-preview svg { max-height: 70vh; width: auto; margin: 0 auto; }
 .frame-preview svg { width: min(100%, 32rem); aspect-ratio: 4 / 3; }
 .product__enlarge {
@@ -824,6 +829,18 @@ textarea { min-height: 9rem; resize: vertical; }
   font-size: clamp(0.82rem, 1.2vw, 1rem);
 }
 .option-values input:checked + label { border-color: var(--color-foreground); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-foreground); }
+.option-choice-button {
+  border: 1px solid var(--color-border); padding: 0.75rem 0.95rem; cursor: pointer;
+  min-height: 3.25rem; font: inherit; font-size: 1.05rem; border-radius: var(--radius);
+  background: transparent; color: var(--color-foreground); display: inline-flex; align-items: center;
+  justify-content: center; gap: 0.5rem; text-align: center;
+}
+.option-group--finish .option-choice-button { min-height: 4.4rem; }
+.option-choice-button.is-selected { border-color: var(--color-foreground); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-foreground); }
+.option-choice-button:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+.paper-finish-source { display: none !important; }
+.option-group--paper-type .option-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.paper-print-size-note { margin: 0.7rem 0 0; color: var(--color-muted); font-style: italic; }
 .option-values input:focus-visible + label { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
 .option-values label.is-unavailable { color: var(--color-muted); background: transparent; opacity: 0.55; }
 .option-values label.is-incompatible { display: none; }

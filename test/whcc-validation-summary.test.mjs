@@ -43,3 +43,14 @@ test('WHCC summary accepts the approved 2-inch mat for larger sizes', () => {
     ));
   }
 });
+
+test('WHCC summary validates both paper print surfaces', () => {
+  assert.doesNotThrow(() => verifySummary(
+    { finish: 'Paper Print - Lustre', size: '12x18', whccSelections: { surface: 'lustre' } },
+    [{ id: 'size', description: '12x18' }, { id: 'surface', description: 'Lustre' }],
+  ));
+  assert.doesNotThrow(() => verifySummary(
+    { finish: 'Paper Print - Photo Rag Matte', size: '12x18', whccSelections: { paper: 'photo_rag_matte' } },
+    [{ id: 'size', description: '12x18' }, { id: 'paper', description: 'Photo Rag Matte' }],
+  ));
+});

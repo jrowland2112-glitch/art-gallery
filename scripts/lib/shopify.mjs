@@ -136,7 +136,12 @@ export function productSetInput(record, image, original, includeFile = true) {
           finish: variant.finish,
           size: variant.size,
         }),
-      }],
+      }, ...(variant.sourceObjectKey ? [{
+        namespace: 'rowland',
+        key: 'source_object_key',
+        type: 'single_line_text_field',
+        value: variant.sourceObjectKey,
+      }] : [])],
     })),
   };
   if (original) {

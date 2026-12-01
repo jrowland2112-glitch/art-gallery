@@ -13,6 +13,8 @@ test('parses existing combined WHCC-style variant titles', () => {
   assert.deepEqual(parseCombinedVariantTitle('Framed 12x18 Black'), { finish: 'Framed', size: '12x18' });
   assert.deepEqual(parseCombinedVariantTitle('Metal 24×36'), { finish: 'Metal', size: '24x36' });
   assert.deepEqual(parseCombinedVariantTitle('Gallery Wrap 16x24'), { finish: 'Gallery Wrap', size: '16x24' });
+  assert.deepEqual(parseCombinedVariantTitle('Paper Print - Lustre 12x18'), { finish: 'Paper Print - Lustre', size: '12x18' });
+  assert.deepEqual(parseCombinedVariantTitle('Paper Print - Photo Rag Matte 12x18'), { finish: 'Paper Print - Photo Rag Matte', size: '12x18' });
 });
 
 test('copies prices from a source product with a Title option', () => {
@@ -78,4 +80,18 @@ test('rejects a future framed product that is not Gallery Slim Black', () => {
   };
   const image = { checksum: 'abc123', source: { width: 5504, height: 8256, format: 'jpeg' }, resourceUrl: 'https://shopify.example/staged.jpg' };
   assert.throws(() => productSetInput(record, image, null, true), /Gallery Slim Black/);
+});
+
+test('adds a private source override only to a variant that needs a different production file', () => {
+  const record = {
+    filename: 'Glade Creek.jpg', title: 'Glade Creek', handle: 'glade-creek', altText: 'Glade Creek', tags: [], descriptionHtml: '',
+    variants: [
+      { finish: 'Framed', size: '12x18', price: '245.00', whccProductRef: 'framed-print', whccSelections: { moulding: 'slim_black' } },
+      { finish: 'Paper Print - Lustre', size: '12x18', price: '75.00', whccProductRef: 'photo-print', whccSelections: { surface: 'lustre' }, sourceObjectKey: 'print-ready/bordered/glade.jpg' },
+    ],
+  };
+  const image = { checksum: 'abc123', source: { width: 9000, height: 6000, format: 'jpeg' }, resourceUrl: 'https://shopify.example/staged.jpg' };
+  const input = productSetInput(record, image, { key: 'print-ready/master/glade.jpg' }, true);
+  assert.equal(input.variants[0].metafields.length, 1);
+  assert.equal(input.variants[1].metafields.find((field) => field.key === 'source_object_key').value, 'print-ready/bordered/glade.jpg');
 });

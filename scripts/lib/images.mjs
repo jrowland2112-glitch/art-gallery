@@ -6,6 +6,8 @@ import { sha256File, slugify } from './catalog.mjs';
 export const PRINT_MAX_BYTES = 39 * 1024 * 1024;
 export const MINIMUM_PRINT_PPI = 150;
 export const PREFERRED_PRINT_PPI = 300;
+export const PAPER_PRINT_SIZE = Object.freeze({ long: 5400, short: 3600 });
+export const PAPER_PRINT_BORDER_PIXELS = 75;
 
 function orientedDimensions(width, height) {
   return { long: Math.max(width, height), short: Math.min(width, height) };
@@ -86,6 +88,48 @@ export async function preparePrintImage(record, cacheDir, options = {}) {
     lastResult = result;
   }
   throw new Error(`Could not prepare ${path.basename(record.filename)} below the WHCC file-size limit.`);
+}
+
+/**
+ * Produces a 12x18-inch, 300-PPI paper-print file with the photograph preserved
+ * in full and surrounded by at least a quarter-inch white border. A strict
+ * quarter inch on every side would crop a native 3:2 photograph; centering the
+ * full image instead yields 0.25 inch on the short edges and 0.375 inch on the
+ * long edges.
+ */
+export async function prepareBorderedPaperPrint(record, output) {
+  const source = sharp(record.filename, { failOn: 'warning' }).rotate();
+  const metadata = await source.metadata();
+  if (!metadata.width || !metadata.height) throw new Error(`Cannot read image dimensions: ${record.filename}`);
+  const landscape = metadata.width >= metadata.height;
+  const width = landscape ? PAPER_PRINT_SIZE.long : PAPER_PRINT_SIZE.short;
+  const height = landscape ? PAPER_PRINT_SIZE.short : PAPER_PRINT_SIZE.long;
+  const innerWidth = width - (PAPER_PRINT_BORDER_PIXELS * 2);
+  const innerHeight = height - (PAPER_PRINT_BORDER_PIXELS * 2);
+  const scale = Math.min(innerWidth / metadata.width, innerHeight / metadata.height);
+  const artWidth = Math.round(metadata.width * scale);
+  const artHeight = Math.round(metadata.height * scale);
+  await mkdir(path.dirname(output), { recursive: true });
+  const result = await sharp(record.filename, { failOn: 'warning' })
+    .rotate()
+    .toColourspace('srgb')
+    .resize({ width: artWidth, height: artHeight, fit: 'fill', withoutEnlargement: false, kernel: 'lanczos3' })
+    .extend({
+      top: Math.floor((height - artHeight) / 2),
+      bottom: Math.ceil((height - artHeight) / 2),
+      left: Math.floor((width - artWidth) / 2),
+      right: Math.ceil((width - artWidth) / 2),
+      background: '#ffffff',
+    })
+    .withMetadata({ density: PREFERRED_PRINT_PPI })
+    .withIccProfile('srgb')
+    .jpeg({ quality: 95, progressive: true, chromaSubsampling: '4:4:4', mozjpeg: true })
+    .toFile(output);
+  const prepared = await sharp(output).metadata();
+  if (prepared.width !== width || prepared.height !== height || prepared.space !== 'srgb' || !prepared.hasProfile) {
+    throw new Error('Bordered paper-print output failed its dimension or color-profile validation.');
+  }
+  return { output, width, height, size: result.size, metadata: prepared };
 }
 
 export async function prepareProductImages(record, cacheDir, variants, options = {}) {

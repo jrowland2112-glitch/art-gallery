@@ -102,6 +102,68 @@
     var groups = Array.prototype.slice.call(root.querySelectorAll('[data-option-index]'));
     if (finishCaption) finishCaption.dataset.defaultCaption = finishCaption.textContent;
 
+    var finishGroup = groups.find(function (group) {
+      var name = (group.dataset.optionName || '').toLowerCase();
+      return (group.dataset.optionKind || '').toLowerCase() === 'finish' || name.indexOf(finishOpt) !== -1;
+    });
+    var sizeGroup = groups.find(function (group) {
+      return (group.dataset.optionKind || '').toLowerCase() === 'size';
+    });
+    var paperFinishInputs = finishGroup ? Array.prototype.slice.call(finishGroup.querySelectorAll('input[type="radio"]')).filter(function (input) {
+      return /paper|photo\s*rag|lustre|luster/i.test(input.value);
+    }) : [];
+    var paperFinishButton = null;
+    var paperTypeGroup = null;
+
+    function paperTypeName(value) {
+      return /photo\s*rag|rag\s*matte/i.test(value) ? 'Photo Rag Matte' : 'Lustre';
+    }
+
+    if (paperFinishInputs.length > 1) {
+      paperFinishInputs.forEach(function (input) {
+        var label = input.nextElementSibling;
+        if (label) label.classList.add('paper-finish-source');
+      });
+
+      paperFinishButton = document.createElement('button');
+      paperFinishButton.type = 'button';
+      paperFinishButton.className = 'option-choice-button paper-finish-button';
+      paperFinishButton.setAttribute('data-paper-finish-button', '');
+      paperFinishButton.setAttribute('aria-pressed', 'false');
+      paperFinishButton.innerHTML = '<span class="option-value__content"><strong>Paper</strong><small>Archival &amp; classic</small></span>';
+      var finishValues = finishGroup.querySelector('.option-values') || finishGroup;
+      finishValues.insertBefore(paperFinishButton, finishValues.firstChild);
+
+      paperTypeGroup = document.createElement('fieldset');
+      paperTypeGroup.className = 'option-group option-group--paper-type';
+      paperTypeGroup.setAttribute('data-paper-type-group', '');
+      paperTypeGroup.hidden = true;
+      paperTypeGroup.innerHTML = '<legend><span class="option-group__title">Choose your type</span><span class="option-group__selected" data-paper-type-selected></span></legend><div class="option-values" data-paper-type-values></div><p class="paper-print-size-note">Paper prints are currently available in 12\u00d718 size.</p>';
+      var paperTypeValues = paperTypeGroup.querySelector('[data-paper-type-values]');
+      paperFinishInputs.forEach(function (input) {
+        var button = document.createElement('button');
+        var typeName = paperTypeName(input.value);
+        var typeCaption = typeName === 'Photo Rag Matte' ? 'Museum quality elegance' : 'Rich Color &amp; Clarity';
+        button.type = 'button';
+        button.className = 'option-choice-button';
+        button.dataset.paperFinishValue = input.value;
+        button.innerHTML = '<span class="option-value__content"><strong>' + typeName + '</strong><small>' + typeCaption + '</small></span>';
+        button.addEventListener('click', function () {
+          input.checked = true;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        paperTypeValues.appendChild(button);
+      });
+      if (sizeGroup) sizeGroup.parentNode.insertBefore(paperTypeGroup, sizeGroup);
+      else finishGroup.parentNode.insertBefore(paperTypeGroup, finishGroup.nextSibling);
+
+      paperFinishButton.addEventListener('click', function () {
+        var chosen = paperFinishInputs.find(function (input) { return input.checked; }) || paperFinishInputs[0];
+        chosen.checked = true;
+        chosen.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+
     groups.forEach(function (group) {
       if ((group.dataset.optionKind || '').toLowerCase() !== 'size') return;
       var select = document.createElement('select');
@@ -128,7 +190,7 @@
       lightboxPreview.className = 'frame-preview product-lightbox__preview';
       lightboxPreview.removeAttribute('style');
       if (!stagePreview) return;
-      ['is-framed', 'has-mat', 'is-canvas', 'is-metal'].forEach(function (className) {
+      ['is-framed', 'has-mat', 'is-canvas', 'is-metal', 'is-paper'].forEach(function (className) {
         lightboxPreview.classList.toggle(className, stagePreview.classList.contains(className));
       });
       lightboxPreview.style.cssText = stagePreview.style.cssText;
@@ -522,6 +584,8 @@
       if (/frame|framed/.test(lower)) finish = 'Framed';
       else if (/metal|aluminum|aluminium/.test(lower)) finish = 'Metal';
       else if (/canvas|gallery\s*wrap/.test(lower)) finish = 'Gallery Wrap';
+      else if (/photo\s*rag|rag\s*matte/.test(lower)) finish = 'Paper Print - Photo Rag Matte';
+      else if (/lustre|luster/.test(lower)) finish = 'Paper Print - Lustre';
       return { title: title, finish: finish, size: size };
     }
 
@@ -543,7 +607,7 @@
       var initial = whccDetails(checkedSource ? checkedSource.value : items[0].title);
       var currentFinish = initial.finish;
       var currentSize = initial.size;
-      var finishPriority = { Framed: 0, Metal: 1, 'Gallery Wrap': 2, Print: 3 };
+      var finishPriority = { Framed: 0, Metal: 1, 'Gallery Wrap': 2, 'Paper Print - Lustre': 3, 'Paper Print - Photo Rag Matte': 4, Print: 5 };
 
       function unique(values) {
         return values.filter(function (value, index) { return values.indexOf(value) === index; });
@@ -700,6 +764,7 @@
       var isCanvas = /canvas|gallery\s*wrap/.test(finishValue);
       var isMetal = /metal|aluminum|aluminium/.test(finishValue);
       var isFramedFinish = /frame|matted/.test(finishValue);
+      var isPaper = /paper|photo\s*rag|lustre|luster/.test(finishValue);
       var matInches = framedMatInches(values, variant);
       updateMetalRoomScale(values, variant);
       updateGalleryWrapRoomScale(values, variant);
@@ -730,6 +795,7 @@
       }
       frame.classList.toggle('is-canvas', isCanvas);
       frame.classList.toggle('is-metal', isMetal);
+      frame.classList.toggle('is-paper', isPaper);
       frame.classList.toggle('is-framed', !!frameColor);
       frame.classList.toggle('has-mat', !!matColor);
       frame.classList.toggle('mat-1-5', isFramedFinish && matInches === 1.5);
@@ -741,7 +807,14 @@
         if (isCanvas) finishCaption.textContent = 'Gallery wrap · Texture and depth preview';
         else if (isMetal) finishCaption.textContent = 'Metal · Clean and luminous preview';
         else if (isFramedFinish) finishCaption.textContent = 'Matted and framed · ' + matInches + '-inch double-white mat preview';
+        else if (isPaper) finishCaption.textContent = 'Paper print · 12x18 with white border preview';
         else finishCaption.textContent = finishCaption.dataset.defaultCaption || '';
+      }
+      var finishNote = root.querySelector('[data-finish-note]');
+      if (finishNote) {
+        finishNote.textContent = isPaper
+          ? 'The full photograph is preserved with at least a 1/4-inch white border for easier matting and framing.'
+          : finishNote.dataset.defaultNote;
       }
     }
 
@@ -790,6 +863,29 @@
       });
     }
 
+    function updatePaperControls(values) {
+      if (!paperFinishButton || !paperTypeGroup) return;
+      var finish = selectedFinish(values);
+      var isPaper = /paper|photo\s*rag|lustre|luster/.test(finish);
+      paperFinishInputs.forEach(function (input) {
+        var label = input.nextElementSibling;
+        if (label) label.hidden = true;
+      });
+      paperFinishButton.classList.toggle('is-selected', isPaper);
+      paperFinishButton.setAttribute('aria-pressed', isPaper ? 'true' : 'false');
+      paperTypeGroup.hidden = !isPaper;
+      if (sizeGroup) sizeGroup.hidden = isPaper;
+      paperTypeGroup.querySelectorAll('[data-paper-finish-value]').forEach(function (button) {
+        var selected = isPaper && button.dataset.paperFinishValue.toLowerCase() === finish;
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      var selectedType = paperTypeGroup.querySelector('[data-paper-type-selected]');
+      if (selectedType) selectedType.textContent = isPaper ? paperTypeName(values[groups.indexOf(finishGroup)] || '') : '';
+      var finishSelected = finishGroup.querySelector('[data-selected-value]');
+      if (finishSelected && isPaper) finishSelected.textContent = 'Paper';
+    }
+
     function reconcileSelection(preferredOptionIndex) {
       var values = selected();
       if (findVariant(values)) return;
@@ -813,6 +909,7 @@
       var variant = findVariant(values);
       updateFrame(values, variant);
       updateAvailability(values);
+      updatePaperControls(values);
       if (!variant) {
         addBtn.disabled = true;
         addBtn.textContent = 'Unavailable';

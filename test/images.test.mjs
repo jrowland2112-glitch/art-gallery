@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import {
   PRINT_MAX_BYTES,
   assessPrintResolution,
+  prepareBorderedPaperPrint,
   preparePrintImage,
   prepareProductImages,
 } from '../scripts/lib/images.mjs';
@@ -74,6 +75,25 @@ test('reduces dimensions only when JPEG compression alone cannot meet the byte c
     assert.ok(prepared.size <= maximumBytes);
     assert.ok(prepared.width < width);
     assert.ok(prepared.height < height);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('creates a 12x18 paper file with an embedded white border without cropping the photograph', async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'rowland-paper-border-'));
+  try {
+    const source = path.join(temp, 'source.jpg');
+    const output = path.join(temp, 'bordered.jpg');
+    await sharp({ create: { width: 900, height: 600, channels: 3, background: '#204060' } }).jpeg().toFile(source);
+    const before = hash(await readFile(source));
+    const prepared = await prepareBorderedPaperPrint({ filename: source }, output);
+    assert.equal(hash(await readFile(source)), before);
+    assert.deepEqual([prepared.width, prepared.height], [5400, 3600]);
+    assert.equal(prepared.metadata.density, 300);
+    assert.equal(prepared.metadata.hasProfile, true);
+    const corners = await sharp(output).extract({ left: 0, top: 0, width: 10, height: 10 }).raw().toBuffer();
+    assert.ok([...corners].every((channel) => channel >= 250));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

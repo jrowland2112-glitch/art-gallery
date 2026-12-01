@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createShopifyAdminClient } from '../connector/src/shopify.mjs';
 
+test('queries both variant-specific and product fallback source keys', async () => {
+  const requests = [];
+  const fetchImpl = async (url, init) => {
+    if (url.endsWith('/admin/oauth/access_token')) return new Response(JSON.stringify({ access_token: 'token' }), { status: 200 });
+    requests.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({ data: { variant: { id: 'gid://shopify/ProductVariant/1' } } }), { status: 200 });
+  };
+  const client = createShopifyAdminClient({ store: 'example.myshopify.com', clientId: 'client', clientSecret: 'secret', fetchImpl });
+  await client.variantFulfillmentData('1');
+  assert.match(requests[0].query, /source: metafield\(namespace: "rowland", key: "source_object_key"\)/);
+  assert.match(requests[0].query, /product\s*\{[\s\S]*source: metafield/);
+});
+
 test('creates a tracked Shopify fulfillment only for mapped WHCC line items', async () => {
   const requests = [];
   const fetchImpl = async (url, init) => {

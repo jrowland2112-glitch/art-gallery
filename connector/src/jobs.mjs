@@ -66,7 +66,9 @@ async function buildJob(env, job) {
   for (const line of lines) {
     const variant = await shopify.variantFulfillmentData(line.variantId);
     if (!variant) throw new Error(`Shopify variant ${line.variantId} no longer exists.`);
-    const sourceKey = variant.product?.source?.value;
+    // Some variants intentionally require a production file that differs from
+    // the product master, such as a paper print with an embedded white border.
+    const sourceKey = variant.source?.value || variant.product?.source?.value;
     const rawMapping = variant.mapping?.value;
 
     if (!sourceKey && !rawMapping) continue;

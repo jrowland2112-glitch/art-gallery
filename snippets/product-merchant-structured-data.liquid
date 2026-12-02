@@ -10,6 +10,8 @@
   assign merchant_description = product.description | strip_html | strip
   if merchant_description == blank
     assign merchant_description = product.title | append: ' — fine art photography by Joseph Rowland, available as framed art, metal, and gallery wrap finishes.'
+  elsif merchant_description.size > 1000
+    assign merchant_description = merchant_description | truncate: 997, '' | append: '...'
   endif
   assign merchant_currency = cart.currency.iso_code | default: shop.currency
 -%}

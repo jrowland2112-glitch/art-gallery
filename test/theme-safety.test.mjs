@@ -44,6 +44,12 @@ test('product JSON serializes variant IDs as strings for Shopify cart safety', a
   assert.doesNotMatch(product, /data-product-json>\s*\{\{\s*product\.variants\s*\|\s*json/);
 });
 
+test('merchant descriptions stay within Google recommended length', async () => {
+  const structuredData = await text('snippets/product-merchant-structured-data.liquid');
+  assert.match(structuredData, /merchant_description\.size > 1000/);
+  assert.match(structuredData, /truncate:\s*997,\s*''\s*\|\s*append:\s*'\.\.\.'/);
+});
+
 test('gallery filters stay compact and combinable across screen sizes', async () => {
   const [collection, css, theme] = await Promise.all([
     text('sections/collection.liquid'),

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 
 const themeScript = await readFile(new URL('../assets/theme.js', import.meta.url), 'utf8');
+const themeStyles = await readFile(new URL('../assets/base.css', import.meta.url), 'utf8');
 
 const variants = [
   { id: 1, options: ['Framed', '12x18'], price: 24500, available: true, featured_image: { src: 'https://example.com/legacy-1-5.jpg', alt: 'Artwork in the WHCC Gallery Slim black frame with 1.5-inch double-white mat' } },
@@ -288,6 +289,17 @@ test('finish-specific sizes stay selectable without exposing unsupported combina
   assert.equal(size40.nextElementSibling.hidden, true);
   assert.equal(size40.nextElementSibling.classList.contains('is-incompatible'), true);
   assert.equal(mobileSelect.value, '12x18');
+});
+
+test('gallery wrap room preview retains portrait proportions when cloned into the lightbox', () => {
+  assert.match(
+    themeStyles,
+    /\[data-gallery-wrap-orientation="portrait"\]\s+\.gallery-room__panel\s*\{\s*aspect-ratio:\s*2\s*\/\s*3;/,
+  );
+  assert.match(
+    themeStyles,
+    /\[data-gallery-wrap-orientation="landscape"\]\s+\.gallery-room__panel\s*\{\s*aspect-ratio:\s*3\s*\/\s*2;/,
+  );
 });
 
 test('mobile size dropdown selects the same Shopify variant as desktop controls', () => {

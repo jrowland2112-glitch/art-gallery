@@ -76,6 +76,38 @@ function loadProduct({ url = 'https://example.com/products/art?variant=1', produ
   return dom;
 }
 
+function loadLegacyProduct() {
+  const legacyVariants = [
+    { id: 101, options: ['Paper Print - Lustre 12x18'], price: 7500, available: true, featured_image: null },
+    { id: 102, options: ['Paper Print - Photo Rag Matte 12x18'], price: 10000, available: true, featured_image: null },
+    { id: 103, options: ['Framed 12x18 Black'], price: 24500, available: true, featured_image: null },
+    { id: 104, options: ['Metal 12x18'], price: 27500, available: true, featured_image: null },
+    { id: 105, options: ['Gallery Wrap 12x18'], price: 22500, available: true, featured_image: null },
+  ];
+  const sourceChoices = legacyVariants.map((variant, index) => `<input type="radio" id="legacy-${index}" name="option-1" value="${variant.options[0]}" ${index === 2 ? 'checked' : ''}><label for="legacy-${index}">${variant.options[0]}</label>`).join('');
+  const html = `<!doctype html><html><body>
+    <section data-product data-finish-option="finish" data-frame-option="frame" data-mat-option="mat" data-money-format="\${{amount}}">
+      <script type="application/json" data-product-json>${JSON.stringify(legacyVariants)}</script>
+      <form id="legacy-product-form" action="/cart/add">
+        <input name="id" value="103">
+        <div data-whcc-picker>
+          <fieldset class="option-group option-group--finish"><span data-whcc-finish-selected></span><div class="option-values" data-whcc-finishes></div></fieldset>
+          <fieldset class="option-group option-group--paper-type" data-whcc-paper-type hidden><span data-whcc-paper-type-selected></span><div class="option-values" data-whcc-paper-types></div><p class="paper-print-size-note">Paper prints are currently available in 12×18 size.</p></fieldset>
+          <fieldset class="option-group option-group--size" data-whcc-size-group><span data-whcc-size-selected></span><div class="option-values" data-whcc-sizes></div></fieldset>
+        </div>
+        <fieldset data-option-index data-option-name="Title" data-option-kind="finish" data-whcc-source hidden>${sourceChoices}</fieldset>
+        <button data-add-to-cart>Add to cart</button>
+      </form>
+      <div data-price></div>
+    </section>
+  </body></html>`;
+  const dom = new JSDOM(html, { url: 'https://example.com/products/glade-creek-grist-mill', runScripts: 'outside-only' });
+  dom.window.requestAnimationFrame = (callback) => { callback(); return 1; };
+  dom.window.eval(themeScript);
+  dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded', { bubbles: true }));
+  return dom;
+}
+
 function select(dom, name, value) {
   const input = [...dom.window.document.querySelectorAll(`input[name="${name}"]`)].find((candidate) => candidate.value === value);
   input.checked = true;
@@ -192,6 +224,30 @@ test('paper Lustre is the default only when paper is offered and no variant link
   });
   assert.equal(framedDom.window.document.querySelector('input[name="id"]').value, '1');
   assert.equal(framedDom.window.document.querySelector('[data-price]').textContent, '$245');
+});
+
+test('legacy combined-title products group paper finishes before the size selector', () => {
+  const dom = loadLegacyProduct();
+  const document = dom.window.document;
+  const finishLabels = [...document.querySelectorAll('[data-whcc-finishes] label strong')].map((node) => node.textContent);
+  assert.deepEqual(finishLabels, ['Paper', 'Framed', 'Metal', 'Gallery Wrap']);
+  assert.equal(document.querySelector('input[name="id"]').value, '101');
+  assert.equal(document.querySelector('[data-paper-finish-button]'), null);
+  assert.equal(document.querySelector('[data-whcc-paper-type]').hidden, false);
+  assert.equal(document.querySelector('[data-whcc-size-group]').hidden, true);
+  assert.deepEqual([...document.querySelectorAll('[data-whcc-paper-types] label strong')].map((node) => node.textContent), ['Lustre', 'Photo Rag Matte']);
+  assert.equal(document.querySelector('[data-whcc-paper-types] label small').textContent, 'Rich Color & Clarity');
+
+  const photoRag = [...document.querySelectorAll('[data-whcc-paper-types] input')].find((input) => input.value === 'Photo Rag Matte');
+  photoRag.click();
+  assert.equal(document.querySelector('input[name="id"]').value, '102');
+  assert.equal(document.querySelector('[data-whcc-paper-type-selected]').textContent, 'Photo Rag Matte');
+
+  const framed = [...document.querySelectorAll('[data-whcc-finishes] input')].find((input) => input.value === 'Framed');
+  framed.click();
+  assert.equal(document.querySelector('[data-whcc-paper-type]').hidden, true);
+  assert.equal(document.querySelector('[data-whcc-size-group]').hidden, false);
+  assert.equal(document.querySelector('input[name="id"]').value, '103');
 });
 
 test('cart form preserves Shopify variant IDs larger than JavaScript safe integers', () => {

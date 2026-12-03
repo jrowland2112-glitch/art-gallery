@@ -375,8 +375,17 @@
       var first = parseFloat(match[1]);
       var second = parseFloat(match[2]);
       var isPortrait = galleryWrapRoomVisual.dataset.galleryWrapOrientation === 'portrait';
+      var isOversizedPortrait = isPortrait && Math.min(first, second) >= 40 && Math.max(first, second) >= 60;
       var displayedWidthInches = isPortrait ? Math.min(first, second) : Math.max(first, second);
-      galleryWrapRoomVisual.style.setProperty('--gallery-room-art-width', ((displayedWidthInches / 72) * 71.4).toFixed(3) + '%');
+      var roomWidthPercent = (displayedWidthInches / 72) * 71.4;
+
+      // A 40x60 portrait panel needs a smaller room-view scale than the
+      // landscape version to fit cleanly above the sofa. Keep this adjustment
+      // isolated to that oversized portrait format.
+      galleryWrapRoomVisual.toggleAttribute('data-gallery-wrap-oversized-portrait', isOversizedPortrait);
+      if (isOversizedPortrait) roomWidthPercent = 26;
+
+      galleryWrapRoomVisual.style.setProperty('--gallery-room-art-width', roomWidthPercent.toFixed(3) + '%');
     }
 
     function projectFramedVisual(visual) {

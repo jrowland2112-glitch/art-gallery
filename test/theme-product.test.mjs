@@ -294,12 +294,33 @@ test('finish-specific sizes stay selectable without exposing unsupported combina
 test('gallery wrap room preview retains portrait proportions when cloned into the lightbox', () => {
   assert.match(
     themeStyles,
-    /\[data-gallery-wrap-orientation="portrait"\]\s+\.gallery-room__panel\s*\{\s*aspect-ratio:\s*2\s*\/\s*3;/,
+    /\[data-gallery-wrap-orientation="portrait"\]\s+\.gallery-room__panel\s*\{[^}]*aspect-ratio:\s*2\s*\/\s*3;/s,
   );
   assert.match(
     themeStyles,
     /\[data-gallery-wrap-orientation="landscape"\]\s+\.gallery-room__panel\s*\{\s*aspect-ratio:\s*3\s*\/\s*2;/,
   );
+});
+
+test('oversized portrait gallery wrap leaves wall space above the artwork', () => {
+  const dom = loadProduct();
+  const document = dom.window.document;
+  const roomVisual = document.querySelector('[data-gallery-wrap-layout="room"]');
+  roomVisual.dataset.galleryWrapOrientation = 'portrait';
+
+  select(dom, 'Finish', 'Gallery Wrap');
+  select(dom, 'Size', '40x60');
+
+  assert.equal(roomVisual.hasAttribute('data-gallery-wrap-oversized-portrait'), true);
+  assert.equal(roomVisual.style.getPropertyValue('--gallery-room-art-width'), '26.000%');
+  assert.match(
+    themeStyles,
+    /\[data-gallery-wrap-oversized-portrait\]\s+\.gallery-room__panel\s*\{[^}]*top:\s*1\.5%;[^}]*bottom:\s*auto;/s,
+  );
+
+  select(dom, 'Size', '12x18');
+  assert.equal(roomVisual.hasAttribute('data-gallery-wrap-oversized-portrait'), false);
+  assert.equal(roomVisual.style.getPropertyValue('--gallery-room-art-width'), '11.900%');
 });
 
 test('mobile size dropdown selects the same Shopify variant as desktop controls', () => {

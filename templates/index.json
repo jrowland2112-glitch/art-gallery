@@ -24,19 +24,19 @@
         "s2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/the-geometry-of-light-0c7a9c5d3527.jpg",
-            "title": "The Geometry of Light",
-            "subtitle": "The Oculus · New York City",
-            "link": "shopify://products/the-geometry-of-light"
+            "image": "shopify://shop_images/through-the-window-of-time-26940a7d85ec.jpg",
+            "title": "Through the Window of Time",
+            "subtitle": "Arches National Park · Utah",
+            "link": "shopify://products/through-the-window-of-time"
           }
         },
         "s3": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/longi_slandf.jpg",
-            "title": "Finding stillness",
-            "subtitle": "Long Island · New York",
-            "link": "shopify://products/democrat-point-bw"
+            "image": "shopify://shop_images/quiet-defiance-39b72dc1bada.jpg",
+            "title": "Quiet Defiance",
+            "subtitle": "West Meadow Creek · Long Island",
+            "link": "shopify://products/quiet-defiance"
           }
         }
       },

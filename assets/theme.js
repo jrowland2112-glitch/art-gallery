@@ -109,7 +109,7 @@
     var sizeGroup = groups.find(function (group) {
       return (group.dataset.optionKind || '').toLowerCase() === 'size';
     });
-    var paperFinishInputs = finishGroup ? Array.prototype.slice.call(finishGroup.querySelectorAll('input[type="radio"]')).filter(function (input) {
+    var paperFinishInputs = finishGroup && !finishGroup.hasAttribute('data-whcc-source') ? Array.prototype.slice.call(finishGroup.querySelectorAll('input[type="radio"]')).filter(function (input) {
       return /paper|photo\s*rag|lustre|luster/i.test(input.value);
     }) : [];
     var paperFinishButton = null;
@@ -604,12 +604,13 @@
       var size = sizeMatch ? sizeMatch[0].replace(/\s+/g, '').replace('×', 'x') : title;
       var lower = title.toLowerCase();
       var finish = 'Print';
+      var paperType = '';
       if (/frame|framed/.test(lower)) finish = 'Framed';
       else if (/metal|aluminum|aluminium/.test(lower)) finish = 'Metal';
       else if (/canvas|gallery\s*wrap/.test(lower)) finish = 'Gallery Wrap';
-      else if (/photo\s*rag|rag\s*matte/.test(lower)) finish = 'Paper Print - Photo Rag Matte';
-      else if (/lustre|luster/.test(lower)) finish = 'Paper Print - Lustre';
-      return { title: title, finish: finish, size: size };
+      else if (/photo\s*rag|rag\s*matte/.test(lower)) { finish = 'Paper'; paperType = 'Photo Rag Matte'; }
+      else if (/lustre|luster/.test(lower)) { finish = 'Paper'; paperType = 'Lustre'; }
+      return { title: title, finish: finish, paperType: paperType, size: size };
     }
 
     function initWhccPicker() {
@@ -617,6 +618,10 @@
       var source = root.querySelector('[data-whcc-source]');
       if (!picker || !source) return;
       var finishContainer = picker.querySelector('[data-whcc-finishes]');
+      var paperTypeGroup = picker.querySelector('[data-whcc-paper-type]');
+      var paperTypeContainer = picker.querySelector('[data-whcc-paper-types]');
+      var paperTypeSelected = picker.querySelector('[data-whcc-paper-type-selected]');
+      var sizeGroup = picker.querySelector('[data-whcc-size-group]');
       var sizeContainer = picker.querySelector('[data-whcc-sizes]');
       var finishSelected = picker.querySelector('[data-whcc-finish-selected]');
       var sizeSelected = picker.querySelector('[data-whcc-size-selected]');
@@ -628,9 +633,17 @@
       });
       var checkedSource = source.querySelector('input:checked');
       var initial = whccDetails(checkedSource ? checkedSource.value : items[0].title);
+      var hasExplicitVariant = new URLSearchParams(window.location.search).has('variant');
+      if (!hasExplicitVariant) {
+        var defaultPaper = items.find(function (item) {
+          return item.finish === 'Paper' && item.paperType === 'Lustre';
+        }) || items.find(function (item) { return item.finish === 'Paper'; });
+        if (defaultPaper) initial = defaultPaper;
+      }
       var currentFinish = initial.finish;
+      var currentPaperType = initial.paperType;
       var currentSize = initial.size;
-      var finishPriority = { Framed: 0, Metal: 1, 'Gallery Wrap': 2, 'Paper Print - Lustre': 3, 'Paper Print - Photo Rag Matte': 4, Print: 5 };
+      var finishPriority = { Paper: 0, Framed: 1, Metal: 2, 'Gallery Wrap': 3, Print: 4 };
 
       function unique(values) {
         return values.filter(function (value, index) { return values.indexOf(value) === index; });
@@ -668,8 +681,9 @@
           var strong = document.createElement('strong');
           strong.textContent = value;
           content.appendChild(strong);
-          if (name === 'finish') {
+          if (name === 'finish' || name === 'paper-type') {
             var caption = finishCaption(value);
+            if (name === 'paper-type') caption = value === 'Photo Rag Matte' ? 'Museum quality elegance' : 'Rich Color & Clarity';
             if (caption) {
               var small = document.createElement('small');
               small.textContent = caption;
@@ -682,25 +696,48 @@
         });
       }
 
-      function selectSource(finish, size) {
-        var item = items.find(function (candidate) { return candidate.finish === finish && candidate.size === size; });
+      function selectSource(finish, size, paperType) {
+        var item = items.find(function (candidate) {
+          return candidate.finish === finish && candidate.size === size
+            && (finish !== 'Paper' || candidate.paperType === paperType);
+        });
         if (!item) return;
         var input = sourceInputs.find(function (candidate) { return candidate.value === item.title; });
         if (!input) return;
         currentFinish = finish;
+        currentPaperType = item.paperType;
         currentSize = size;
         input.checked = true;
         finishSelected.textContent = finish;
+        if (paperTypeSelected) paperTypeSelected.textContent = currentPaperType;
         sizeSelected.textContent = size;
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
       function renderSizes() {
-        var sizes = unique(items.filter(function (item) { return item.finish === currentFinish; }).map(function (item) { return item.size; }));
+        var sizes = unique(items.filter(function (item) {
+          return item.finish === currentFinish && (currentFinish !== 'Paper' || item.paperType === currentPaperType);
+        }).map(function (item) { return item.size; }));
         sizes.sort(function (a, b) { return sizeArea(a) - sizeArea(b); });
         if (sizes.indexOf(currentSize) === -1) currentSize = sizes[0];
-        renderChoices(sizeContainer, sizes, currentSize, 'size', function (size) { selectSource(currentFinish, size); });
+        renderChoices(sizeContainer, sizes, currentSize, 'size', function (size) { selectSource(currentFinish, size, currentPaperType); });
         sizeSelected.textContent = currentSize;
+      }
+
+      function renderPaperTypes() {
+        var isPaper = currentFinish === 'Paper';
+        if (paperTypeGroup) paperTypeGroup.hidden = !isPaper;
+        if (sizeGroup) sizeGroup.hidden = isPaper;
+        if (!isPaper) return;
+        var paperTypes = unique(items.filter(function (item) { return item.finish === 'Paper'; }).map(function (item) { return item.paperType; }));
+        if (paperTypes.indexOf(currentPaperType) === -1) currentPaperType = paperTypes[0];
+        if (!paperTypeContainer) return;
+        renderChoices(paperTypeContainer, paperTypes, currentPaperType, 'paper-type', function (paperType) {
+          currentPaperType = paperType;
+          renderSizes();
+          selectSource(currentFinish, currentSize, currentPaperType);
+        });
+        if (paperTypeSelected) paperTypeSelected.textContent = currentPaperType;
       }
 
       var finishes = unique(items.map(function (item) { return item.finish; }));
@@ -711,11 +748,14 @@
       });
       renderChoices(finishContainer, finishes, currentFinish, 'finish', function (finish) {
         currentFinish = finish;
+        renderPaperTypes();
         renderSizes();
-        selectSource(currentFinish, currentSize);
+        selectSource(currentFinish, currentSize, currentPaperType);
       });
       finishSelected.textContent = currentFinish;
+      renderPaperTypes();
       renderSizes();
+      selectSource(currentFinish, currentSize, currentPaperType);
     }
 
     function selected() {

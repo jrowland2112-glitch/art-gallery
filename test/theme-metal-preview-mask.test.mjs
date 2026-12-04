@@ -29,3 +29,24 @@ test('metal wall previews preserve hands without cutting the artwork panel', () 
     /\[data-metal-orientation="portrait"\]\s+\.metal-lifestyle__hands--right\s*\{[^}]*clip-path:\s*polygon\(/s,
   );
 });
+
+test('gallery-wrap wall previews preserve both hands above the projected artwork', () => {
+  assert.doesNotMatch(
+    css,
+    /\[data-gallery-wrap-layout="wall"\][^{]+\.gallery-wrap__panel\s*\{[^}]*clip-path/s,
+  );
+  assert.match(productSection, /gallery-wrap__hands gallery-wrap__hands--left/);
+  assert.match(productSection, /gallery-wrap__hands gallery-wrap__hands--right/);
+  assert.match(productSection, /assign gallery_wrap_hand_asset = gallery_wrap_mockup_asset/);
+  for (const orientation of ['landscape', 'portrait']) {
+    for (const side of ['left', 'right']) {
+      assert.match(
+        css,
+        new RegExp(
+          `\\[data-gallery-wrap-orientation="${orientation}"\\]\\s+\\.gallery-wrap__hands--${side}\\s*\\{[^}]*clip-path:\\s*polygon\\(`,
+          's',
+        ),
+      );
+    }
+  }
+});

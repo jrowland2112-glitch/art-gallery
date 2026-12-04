@@ -342,10 +342,10 @@
       var points;
       if (isEdge && isPortrait) points = [[0.232, 0.083], [0.768, 0.083], [0.954, 0.846], [0.045, 0.846]];
       else if (isEdge) points = [[0.104, 0.155], [0.898, 0.152], [0.971, 0.820], [0.030, 0.820]];
-      // Overscan the left edge beneath the physical canvas lip. The portrait
-      // template has a pale placeholder strip there, so matching its nominal
-      // face corners can leave a visible seam after browser interpolation.
-      else if (isPortrait) points = [[0.2715, 0.0893], [0.7036, 0.0304], [0.7036, 0.8625], [0.2715, 0.8170]];
+      // Match the four visible front-face corners. The foreground hand masks
+      // restore the fingers above this projection, so no hand-covering
+      // overscan is needed along the left or bottom edges.
+      else if (isPortrait) points = [[0.2832, 0.0866], [0.7036, 0.0259], [0.7036, 0.8652], [0.2832, 0.8196]];
       // Slightly overscan the right front-face boundary to prevent the gray
       // canvas placeholder from forming a seam beside the black wrapped edge.
       else points = [[0.1429, 0.1848], [0.8457, 0.1089], [0.8386, 0.7920], [0.1429, 0.7393]];

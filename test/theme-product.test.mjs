@@ -309,10 +309,10 @@ test('portrait gallery wrap artwork reaches every front-face corner', () => {
   );
 });
 
-test('portrait gallery wrap mockup overscans the pale left template edge', () => {
+test('portrait gallery wrap mockup follows the visible canvas face without covering hands', () => {
   assert.match(
     themeScript,
-    /else if \(isPortrait\) points = \[\[0\.2715, 0\.0893\], \[0\.7036, 0\.0304\], \[0\.7036, 0\.8625\], \[0\.2715, 0\.8170\]\];/,
+    /else if \(isPortrait\) points = \[\[0\.2832, 0\.0866\], \[0\.7036, 0\.0259\], \[0\.7036, 0\.8652\], \[0\.2832, 0\.8196\]\];/,
   );
 });
 

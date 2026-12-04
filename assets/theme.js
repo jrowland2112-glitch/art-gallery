@@ -279,7 +279,10 @@
       var points;
       if (isEdge && isPortrait) points = [[0.238, 0.086], [0.762, 0.086], [0.946, 0.878], [0.055, 0.878]];
       else if (isEdge) points = [[0.108, 0.155], [0.895, 0.153], [0.964, 0.850], [0.036, 0.850]];
-      else if (isPortrait) points = [[0.2886, 0.0893], [0.7036, 0.0304], [0.7036, 0.8625], [0.2886, 0.8170]];
+      // Match the four visible front-face corners in the portrait mockup.
+      // Keep a fractional-pixel overscan so the blank template cannot show
+      // around the artwork after the preview is resized or enlarged.
+      else if (isPortrait) points = [[0.2814, 0.0848], [0.7036, 0.0241], [0.7036, 0.8643], [0.2814, 0.8205]];
       else points = [[0.1437, 0.1848], [0.8440, 0.1050], [0.8430, 0.7960], [0.1437, 0.7384]];
       var visualWidth = visual.clientWidth;
       var visualHeight = visual.clientHeight;

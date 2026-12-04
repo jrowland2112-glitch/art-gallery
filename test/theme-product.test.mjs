@@ -302,6 +302,13 @@ test('gallery wrap room preview retains portrait proportions when cloned into th
   );
 });
 
+test('portrait gallery wrap artwork reaches every front-face corner', () => {
+  assert.match(
+    themeScript,
+    /else if \(isPortrait\) points = \[\[0\.2814, 0\.0848\], \[0\.7036, 0\.0241\], \[0\.7036, 0\.8643\], \[0\.2814, 0\.8205\]\];/,
+  );
+});
+
 test('oversized portrait gallery wrap leaves wall space above the artwork', () => {
   const dom = loadProduct();
   const document = dom.window.document;

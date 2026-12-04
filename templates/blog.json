@@ -2,9 +2,7 @@
   "sections": {
     "main": {
       "type": "blog",
-      "settings": {
-        "heading": "Behind the Lens"
-      }
+      "settings": {}
     }
   },
   "order": [

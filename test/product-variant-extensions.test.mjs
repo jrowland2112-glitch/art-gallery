@@ -20,11 +20,13 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'bird-on-pier-color',
     'democrat-point-bw',
     'glade-creek-grist-mill',
+    'river-hdr',
     'the-geometry-of-light',
   ]);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'][0], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-landscape-twice-told'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['bass-harbor-lighthouse'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['river-hdr'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['an-elegy-in-amber'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['ascending-toward-the-light'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['the-geometry-of-light'][0], GALLERY_WRAP_40X60);
@@ -44,6 +46,7 @@ test('12x18 paper-print extension is limited to the approved pilot products', ()
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['ascending-toward-the-light'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['a-landscape-twice-told'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['bass-harbor-lighthouse'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['river-hdr'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['an-elegy-in-amber'].slice(0, 2), PAPER_PRINT_12X18);
 });
 

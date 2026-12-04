@@ -22,10 +22,25 @@ test('metal wall previews preserve hands without cutting the artwork panel', () 
     /assign metal_left_hand_asset = 'metal-lifestyle-landscape-left-hand-overlay\.png'/,
     'landscape previews must use the extracted original-hand overlay',
   );
-  assert.match(productSection, /assign metal_left_hand_asset = metal_mockup_asset/);
-  assert.doesNotMatch(css, /\[data-metal-orientation="landscape"\]\s+\.metal-lifestyle__hands--left/);
-  assert.match(
+  for (const orientation of ['landscape', 'portrait']) {
+    for (const side of ['left', 'right']) {
+      assert.match(productSection, new RegExp(`metal-lifestyle-${orientation}-${side}-hand-overlay\\.png`));
+    }
+  }
+  assert.doesNotMatch(css, /\.metal-lifestyle__hands--(?:left|right)\s*\{[^}]*clip-path/s);
+});
+
+test('gallery-wrap wall previews preserve both hands above the projected artwork', () => {
+  assert.doesNotMatch(
     css,
-    /\[data-metal-orientation="portrait"\]\s+\.metal-lifestyle__hands--right\s*\{[^}]*clip-path:\s*polygon\(/s,
+    /\[data-gallery-wrap-layout="wall"\][^{]+\.gallery-wrap__panel\s*\{[^}]*clip-path/s,
   );
+  assert.match(productSection, /gallery-wrap__hands gallery-wrap__hands--left/);
+  assert.match(productSection, /gallery-wrap__hands gallery-wrap__hands--right/);
+  for (const orientation of ['landscape', 'portrait']) {
+    for (const side of ['left', 'right']) {
+      assert.match(productSection, new RegExp(`gallery-wrap-lifestyle-${orientation}-${side}-hand-overlay\\.png`));
+    }
+  }
+  assert.doesNotMatch(css, /\.gallery-wrap__hands--(?:left|right)\s*\{[^}]*clip-path/s);
 });

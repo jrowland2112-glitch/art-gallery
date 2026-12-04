@@ -19,6 +19,12 @@ test('required Shopify app embeds remain enabled in versioned settings', async (
   assert.ok(enabledTypes.some((type) => type.startsWith('shopify://apps/forms/')));
 });
 
+test('brand favicon has a theme asset fallback', async () => {
+  const themeLayout = await text('layout/theme.liquid');
+  assert.match(themeLayout, /settings\.favicon/);
+  assert.match(themeLayout, /rowland-photography-favicon\.png/);
+});
+
 test('theme tooling excludes notification templates from Shopify operations', async () => {
   const shopifyIgnore = await text('.shopifyignore');
   const themeCheck = await text('.theme-check.yml');

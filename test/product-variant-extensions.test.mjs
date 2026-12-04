@@ -16,6 +16,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'aspen-icm',
     'bird-on-pier-color',
     'democrat-point-bw',
+    'flight-of-the-pelicans',
     'glade-creek-grist-mill',
     'the-geometry-of-light',
     'the-unhurried-west',
@@ -27,8 +28,8 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(variantsForProduct([], 'unapproved-product').length, 0);
 });
 
-test('12x18 paper-print extension is limited to the approved pilot products', () => {
-  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'democrat-point-bw']) {
+test('12x18 paper-print extension is limited to the approved products', () => {
+  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'democrat-point-bw', 'flight-of-the-pelicans']) {
     assert.equal(PRODUCT_VARIANT_EXTENSIONS[handle], PAPER_PRINT_12X18);
   }
   assert.equal(PAPER_PRINT_LUSTRE_12X18.price, '75.00');

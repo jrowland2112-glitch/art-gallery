@@ -54,6 +54,7 @@ export const PAPER_PRINT_12X18 = Object.freeze([
 export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'a-landscape-twice-told': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'bass-harbor-lighthouse': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
+  'river-hdr': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'an-elegy-in-amber': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'aspen-icm': Object.freeze([GALLERY_WRAP_40X60]),
   'ascending-toward-the-light': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),

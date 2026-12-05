@@ -23,6 +23,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'glade-creek-grist-mill',
     'plane-and-sunburst',
     'river-hdr',
+    'stream-in-woods',
     'the-geometry-of-light',
   ]);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'][2], GALLERY_WRAP_40X60);
@@ -34,6 +35,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['ascending-toward-the-light'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['the-geometry-of-light'][0], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['plane-and-sunburst'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['stream-in-woods'][2], GALLERY_WRAP_40X60);
   assert.equal(variantsForProduct([], 'unapproved-product').length, 0);
 });
 
@@ -55,6 +57,7 @@ test('12x18 paper-print extension is limited to the approved pilot products', ()
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['river-hdr'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['an-elegy-in-amber'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['plane-and-sunburst'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['stream-in-woods'].slice(0, 2), PAPER_PRINT_12X18);
 });
 
 test('40x60 extension preserves the approved WHCC configuration and price', () => {

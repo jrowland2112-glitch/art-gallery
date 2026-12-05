@@ -28,7 +28,7 @@ export async function auditConnectorReadiness({ client, catalogVariants, product
     query ActiveProductsForConnectorAudit {
       products(first: 250, query: "status:active", sortKey: TITLE) {
         nodes {
-          id title handle status
+          id title handle status productType
           source: metafield(namespace: "rowland", key: "source_object_key") { value }
           variants(first: 250) {
             nodes {
@@ -41,7 +41,9 @@ export async function auditConnectorReadiness({ client, catalogVariants, product
       }
     }
   `);
-  const products = data.products?.nodes || [];
+  const activeProducts = data.products?.nodes || [];
+  const products = activeProducts.filter((product) => !product.productType || product.productType === 'Fine Art Print');
+  const excludedProducts = activeProducts.length - products.length;
   const failures = [];
   let variants = 0;
 
@@ -77,7 +79,8 @@ export async function auditConnectorReadiness({ client, catalogVariants, product
     if (issues.length) failures.push({ handle: product.handle, title: product.title, issues });
   }
 
-  output.log(`Active products checked: ${products.length}`);
+  output.log(`Active fine-art products checked: ${products.length}`);
+  if (excludedProducts) output.log(`Non-WHCC products excluded: ${excludedProducts}`);
   output.log(`Variants checked: ${variants}`);
   if (failures.length) {
     for (const failure of failures) {
@@ -87,7 +90,7 @@ export async function auditConnectorReadiness({ client, catalogVariants, product
     throw new Error(`${failures.length} active product(s) are not ready for the custom WHCC connector.`);
   }
   output.log('All active products have a private source key and their complete approved WHCC mappings.');
-  return { products: products.length, variants, failures };
+  return { products: products.length, variants, failures, excludedProducts };
 }
 
 if (fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

@@ -104,3 +104,18 @@ test('readiness audit rejects a product-specific extension on any other product'
     output: { log() {}, error() {} },
   }), /not ready/);
 });
+
+test('readiness audit excludes products fulfilled outside WHCC', async () => {
+  const result = await auditConnectorReadiness({
+    client: client([{
+      title: 'Printify Puzzle', handle: 'printify-puzzle', productType: 'Puzzle', source: null,
+      variants: { nodes: [{ title: '500 pieces', whccMapping: null }] },
+    }]),
+    catalogVariants: catalog,
+    output: { log() {}, error() {} },
+  });
+  assert.deepEqual(
+    { products: result.products, variants: result.variants, excludedProducts: result.excludedProducts },
+    { products: 0, variants: 0, excludedProducts: 1 },
+  );
+});

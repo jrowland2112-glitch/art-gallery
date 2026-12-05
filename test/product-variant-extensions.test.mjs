@@ -26,6 +26,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'flight-of-the-pelicans',
     'gamecock-cottage',
     'glade-creek-grist-mill',
+    'grand-central-moment',
     'jenne-farm-classic',
     'moonrise-over-yosemite-valley',
     'morrainelake-canoes-focus-stacked',
@@ -61,8 +62,8 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(variantsForProduct([], 'unapproved-product').length, 0);
 });
 
-test('12x18 paper-print extension is limited to the approved pilot products', () => {
-  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'democrat-point-bw']) {
+test('12x18 paper-print extension is limited to the approved products', () => {
+  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'democrat-point-bw', 'grand-central-moment']) {
     assert.equal(PRODUCT_VARIANT_EXTENSIONS[handle], PAPER_PRINT_12X18);
   }
   assert.equal(PAPER_PRINT_LUSTRE_12X18.price, '75.00');
@@ -90,6 +91,8 @@ test('12x18 paper-print extension is limited to the approved pilot products', ()
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['flight-of-the-pelicans'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['the-poetry-of-water-and-stone'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['the-unhurried-west'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].length, 2);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].includes(GALLERY_WRAP_40X60), false);
 });
 
 test('40x60 extension preserves the approved WHCC configuration and price', () => {

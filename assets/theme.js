@@ -223,6 +223,45 @@
       if (!lightbox || !lightbox.open || !lightboxImg || !lightboxPreview || !lightboxWrap) return;
       lightboxImg.style.removeProperty('width');
       lightboxImg.style.removeProperty('height');
+      lightboxPreview.style.removeProperty('--paper-border-x');
+      lightboxPreview.style.removeProperty('--paper-border-y');
+
+      var lightboxStyle = window.getComputedStyle(lightbox);
+      var wrapStyle = window.getComputedStyle(lightboxWrap);
+      var horizontalSpace = parseFloat(lightboxStyle.paddingLeft) + parseFloat(lightboxStyle.paddingRight);
+      var verticalSpace = parseFloat(lightboxStyle.paddingTop) + parseFloat(lightboxStyle.paddingBottom)
+        + parseFloat(wrapStyle.paddingTop) + parseFloat(wrapStyle.paddingBottom);
+      var availableWidth = lightbox.clientWidth - (horizontalSpace || 0);
+      var availableHeight = lightbox.clientHeight - (verticalSpace || 0);
+
+      if (lightboxPreview.classList.contains('is-paper')) {
+        var paperSourceWidth = lightboxImg.naturalWidth || mainImg.naturalWidth || mainImg.width || 18;
+        var paperSourceHeight = lightboxImg.naturalHeight || mainImg.naturalHeight || mainImg.height || 12;
+        var paperPortrait = paperSourceHeight > paperSourceWidth;
+        var sheetWidth = paperPortrait ? 12 : 18;
+        var sheetHeight = paperPortrait ? 18 : 12;
+        var minimumBorder = 0.25;
+        var maximumArtWidth = sheetWidth - (2 * minimumBorder);
+        var maximumArtHeight = sheetHeight - (2 * minimumBorder);
+        var sourceRatio = paperSourceWidth / paperSourceHeight;
+        var artWidth = maximumArtWidth;
+        var artHeight = artWidth / sourceRatio;
+        if (artHeight > maximumArtHeight) {
+          artHeight = maximumArtHeight;
+          artWidth = artHeight * sourceRatio;
+        }
+        var borderX = (sheetWidth - artWidth) / 2;
+        var borderY = (sheetHeight - artHeight) / 2;
+        var paperScale = Math.min(availableWidth / sheetWidth, availableHeight / sheetHeight);
+        if (!Number.isFinite(paperScale) || paperScale <= 0) return;
+
+        lightboxPreview.style.setProperty('--paper-border-x', previewLength(borderX * paperScale, 'px'));
+        lightboxPreview.style.setProperty('--paper-border-y', previewLength(borderY * paperScale, 'px'));
+        lightboxImg.style.width = previewLength(artWidth * paperScale, 'px');
+        lightboxImg.style.height = previewLength(artHeight * paperScale, 'px');
+        return;
+      }
+
       if (!lightboxPreview.classList.contains('is-framed') || !lightboxPreview.classList.contains('has-mat')) return;
 
       var values = selected();
@@ -240,13 +279,6 @@
       var frameInches = 0.5625;
       var outerWidth = printWidth + (2 * matInches) + (2 * frameInches);
       var outerHeight = printHeight + (2 * matInches) + (2 * frameInches);
-      var lightboxStyle = window.getComputedStyle(lightbox);
-      var wrapStyle = window.getComputedStyle(lightboxWrap);
-      var horizontalSpace = parseFloat(lightboxStyle.paddingLeft) + parseFloat(lightboxStyle.paddingRight);
-      var verticalSpace = parseFloat(lightboxStyle.paddingTop) + parseFloat(lightboxStyle.paddingBottom)
-        + parseFloat(wrapStyle.paddingTop) + parseFloat(wrapStyle.paddingBottom);
-      var availableWidth = lightbox.clientWidth - (horizontalSpace || 0);
-      var availableHeight = lightbox.clientHeight - (verticalSpace || 0);
       var scale = Math.min(availableWidth / outerWidth, availableHeight / outerHeight);
       if (!Number.isFinite(scale) || scale <= 0) return;
 

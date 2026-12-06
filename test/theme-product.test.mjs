@@ -372,3 +372,23 @@ test('enlarged framed preview scales mat and frame to the selected physical size
   assert.ok(Math.abs((largeFrame / largeHeight) - (0.5625 / 24)) < 0.0001);
   assert.ok(largeHeight > firstHeight);
 });
+
+test('enlarged paper preview mirrors the minimum quarter-inch white border in the 12x18 print file', () => {
+  const dom = loadProduct();
+  const document = dom.window.document;
+  document.querySelector('[data-paper-finish-button]').click();
+  document.querySelector('[data-product-lightbox-open]').click();
+
+  const preview = document.querySelector('[data-product-lightbox-preview]');
+  const image = document.querySelector('[data-product-lightbox-image]');
+  const borderX = parseFloat(preview.style.getPropertyValue('--paper-border-x'));
+  const borderY = parseFloat(preview.style.getPropertyValue('--paper-border-y'));
+  const imageWidth = parseFloat(image.style.width);
+  const imageHeight = parseFloat(image.style.height);
+
+  assert.equal(preview.classList.contains('is-paper'), true);
+  assert.ok(Math.abs((borderY / imageHeight) - (0.25 / 11.5)) < 0.0001);
+  assert.ok(Math.abs((borderX / imageWidth) - (0.375 / 17.25)) < 0.0001);
+  assert.match(themeStyles, /\.frame-preview\.is-paper[\s\S]*background:\s*#fff/);
+  assert.match(themeStyles, /padding:\s*var\(--paper-border-y[\s\S]*var\(--paper-border-x/);
+});

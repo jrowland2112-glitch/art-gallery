@@ -12,6 +12,7 @@ import {
 
 test('40x60 gallery wrap extension is limited to explicitly approved products', () => {
   assert.deepEqual(Object.keys(PRODUCT_VARIANT_EXTENSIONS).sort(), [
+    'a-garden-forged-in-fire',
     'a-landscape-twice-told',
     'an-elegy-in-amber',
     'ascending-toward-the-light',
@@ -40,6 +41,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'times-square',
     'where-the-wind-can-wait',
   ]);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-garden-forged-in-fire'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-landscape-twice-told'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['bass-harbor-lighthouse'][2], GALLERY_WRAP_40X60);
@@ -76,6 +78,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.equal(PAPER_PRINT_PHOTO_RAG_12X18.requiresVariantSource, true);
   assert.equal(PAPER_PRINT_LUSTRE_12X18.whccSelections.surface, 'lustre');
   assert.equal(PAPER_PRINT_PHOTO_RAG_12X18.whccSelections.paper, 'photo_rag_matte');
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['a-garden-forged-in-fire'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['ascending-toward-the-light'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['a-landscape-twice-told'].slice(0, 2), PAPER_PRINT_12X18);

@@ -475,7 +475,9 @@ textarea { min-height: 9rem; resize: vertical; }
 .frame-preview.is-paper {
   --mat-color: #fff;
   --mat-width: clamp(7px, 1.35vw, 20px);
-  --frame-shadow: 0 12px 28px rgba(20,24,26,0.13), 0 0 0 1px rgba(55,49,42,0.15);
+  --frame-shadow: 0 12px 28px rgba(20,24,26,0.13);
+  padding: var(--paper-border-y, var(--mat-width)) var(--paper-border-x, var(--mat-width));
+  background: #fff;
 }
 .frame-preview img, .frame-preview svg { max-height: 70vh; width: auto; margin: 0 auto; }
 .frame-preview svg { width: min(100%, 32rem); aspect-ratio: 4 / 3; }

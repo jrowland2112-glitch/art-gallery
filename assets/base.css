@@ -479,6 +479,14 @@ textarea { min-height: 9rem; resize: vertical; }
   padding: var(--paper-border-y, var(--mat-width)) var(--paper-border-x, var(--mat-width));
   background: #fff;
 }
+.product-lightbox .frame-preview.is-paper {
+  box-sizing: content-box;
+  padding: 0;
+  border-style: solid;
+  border-color: #fff;
+  border-width: var(--paper-border-y, var(--mat-width)) var(--paper-border-x, var(--mat-width));
+  background: #fff;
+}
 .frame-preview img, .frame-preview svg { max-height: 70vh; width: auto; margin: 0 auto; }
 .frame-preview svg { width: min(100%, 32rem); aspect-ratio: 4 / 3; }
 .product__enlarge {

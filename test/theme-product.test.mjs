@@ -391,4 +391,9 @@ test('enlarged paper preview mirrors the minimum quarter-inch white border in th
   assert.ok(Math.abs((borderX / imageWidth) - (0.375 / 17.25)) < 0.0001);
   assert.match(themeStyles, /\.frame-preview\.is-paper[\s\S]*background:\s*#fff/);
   assert.match(themeStyles, /padding:\s*var\(--paper-border-y[\s\S]*var\(--paper-border-x/);
+  assert.match(themeStyles, /\.product-lightbox\s+\.frame-preview\.is-paper[\s\S]*padding:\s*0/);
+  assert.match(themeStyles, /border-color:\s*#fff/);
+  assert.match(themeStyles, /border-width:\s*var\(--paper-border-y[\s\S]*var\(--paper-border-x/);
+  assert.equal(preview.style.getPropertyValue('--frame-color'), '#fff');
+  assert.equal(preview.style.getPropertyValue('--mat-color'), '#fff');
 });

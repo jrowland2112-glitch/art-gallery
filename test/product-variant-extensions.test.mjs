@@ -64,6 +64,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['plane-and-sunburst'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['prominence'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['dance-of-the-banff-birches'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['democrat-point-bw'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['enchantment-wide'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['fallingwater'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['west-meadow-sunset-reflection-12-3-25'][2], GALLERY_WRAP_40X60);
@@ -81,7 +82,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
 });
 
 test('12x18 paper-print extension is limited to the approved products', () => {
-  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'democrat-point-bw', 'grand-central-moment']) {
+  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'grand-central-moment']) {
     assert.equal(PRODUCT_VARIANT_EXTENSIONS[handle], PAPER_PRINT_12X18);
   }
   assert.equal(PAPER_PRINT_LUSTRE_12X18.price, '75.00');
@@ -106,6 +107,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['plane-and-sunburst'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['prominence'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['dance-of-the-banff-birches'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['democrat-point-bw'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['enchantment-wide'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['fallingwater'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['west-meadow-sunset-reflection-12-3-25'].slice(0, 2), PAPER_PRINT_12X18);

@@ -10,33 +10,33 @@
 {
   "sections": {
     "latest": {
-      "type": "slideshow",
+      "type": "gallery-wall",
       "blocks": {
         "s1": {
-          "type": "slide",
+          "type": "artwork",
           "settings": {
             "image": "shopify://shop_images/morrainelake-canoes-focus-stacked-94acda900195.jpg",
-            "title": "Canoes on Lake Moraine",
-            "subtitle": "Lake Moraine · Banff",
-            "link": "shopify://products/morrainelake-canoes-focus-stacked"
+            "product": "morrainelake-canoes-focus-stacked",
+            "title": "",
+            "location": "Lake Moraine · Banff"
           }
         },
         "s2": {
-          "type": "slide",
+          "type": "artwork",
           "settings": {
             "image": "shopify://shop_images/through-the-window-of-time-26940a7d85ec.jpg",
-            "title": "Through the Window of Time",
-            "subtitle": "Arches National Park · Utah",
-            "link": "shopify://products/through-the-window-of-time"
+            "product": "through-the-window-of-time",
+            "title": "",
+            "location": "Arches National Park · Utah"
           }
         },
         "s3": {
-          "type": "slide",
+          "type": "artwork",
           "settings": {
             "image": "shopify://shop_images/quiet-defiance-39b72dc1bada.jpg",
-            "title": "Quiet Defiance",
-            "subtitle": "West Meadow Creek · Long Island",
-            "link": "shopify://products/quiet-defiance"
+            "product": "quiet-defiance",
+            "title": "",
+            "location": "West Meadow Creek · Long Island"
           }
         }
       },
@@ -48,9 +48,8 @@
       "settings": {
         "eyebrow": "Fine Art prints",
         "heading": "A moment. A <em>feeling</em>. A photograph.",
-        "ratio": "16 / 8.5",
-        "autoplay_seconds": 6,
-        "show_counter": true,
+        "wall_tone": "warm-white",
+        "autoplay_seconds": 7,
         "divider": true
       }
     },

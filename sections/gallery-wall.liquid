@@ -1,71 +1,121 @@
-<section class="section{% if section.settings.surface %} section--surface{% endif %}">
+<section class="section section--tight{% if section.settings.divider %} section--ruled{% endif %}">
   <div class="page-width">
-    {%- if section.settings.heading != blank or section.settings.text != blank -%}
-      <div class="section-header">
-        <div>
-          {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
-          {%- if section.settings.text != blank -%}<p class="muted" style="margin: .5rem 0 0">{{ section.settings.text }}</p>{%- endif -%}
-        </div>
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="intro-heading gallery-wall__heading">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--highlight">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h1 class="intro-heading__title">{{ section.settings.heading }}</h1>{%- endif -%}
       </div>
     {%- endif -%}
-    <div class="gallery-wall" style="--cols: {{ section.settings.columns }}; --cols-mobile: {{ section.settings.columns_mobile }};">
-      {%- for block in section.blocks -%}
-        {%- assign link = block.settings.link | default: block.settings.product.url -%}
-        <figure class="gallery-wall__item" {{ block.shopify_attributes }}>
-          {%- if link != blank -%}<a href="{{ link }}">{%- endif -%}
-          {%- if block.settings.image != blank -%}
-            {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 33vw, 100vw', widths: '400, 600, 900, 1200', alt: block.settings.image.alt | default: block.settings.title }}
-          {%- else -%}
-            {%- assign n = forloop.index | modulo: 2 | plus: 1 -%}
-            {%- assign placeholder_name = 'lifestyle-' | append: n -%}
-            {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
-          {%- if block.settings.title != blank or block.settings.caption != blank -%}
-            <figcaption>
-              {%- if block.settings.title != blank -%}<strong>{{ block.settings.title }}</strong>{%- endif -%}
-              {{ block.settings.caption }}
+
+    <div
+      class="gallery-wall gallery-wall--{{ section.settings.wall_tone }}"
+      data-gallery-wall
+      data-autoplay="{{ section.settings.autoplay_seconds }}"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured artwork gallery"
+    >
+      <div class="gallery-wall__ambient" aria-hidden="true"></div>
+      <div class="gallery-wall__track" aria-live="polite">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign featured_product = block.settings.product
+            assign artwork = block.settings.image | default: featured_product.featured_image
+            assign artwork_title = block.settings.title | default: featured_product.title
+            assign artwork_link = featured_product.url
+            assign orientation = 'landscape'
+            if artwork != blank and artwork.aspect_ratio < 1
+              assign orientation = 'portrait'
+            endif
+          -%}
+          <figure
+            class="gallery-wall__item gallery-wall__item--{{ orientation }}{% if forloop.first %} is-active{% elsif forloop.index == 2 %} is-next{% elsif forloop.last %} is-prev{% endif %}"
+            data-gallery-wall-item
+            data-index="{{ forloop.index0 }}"
+            aria-label="{{ forloop.index }} of {{ forloop.length }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="gallery-wall__spotlight" aria-hidden="true"><span></span></span>
+            {%- if artwork_link != blank -%}
+              <a class="gallery-wall__artwork-link" href="{{ artwork_link }}" aria-label="View {{ artwork_title | escape }}">
+            {%- else -%}
+              <div class="gallery-wall__artwork-link">
+            {%- endif -%}
+                <span class="gallery-wall__frame">
+                  <span class="gallery-wall__mat">
+                    {%- if artwork != blank -%}
+                      {{ artwork | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 31vw, 76vw', widths: '360, 540, 720, 960, 1200, 1600', alt: artwork.alt | default: artwork_title }}
+                    {%- else -%}
+                      {{ 'image' | placeholder_svg_tag: 'gallery-wall__placeholder' }}
+                    {%- endif -%}
+                  </span>
+                </span>
+            {%- if artwork_link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            <figcaption class="gallery-wall__caption">
+              {%- if artwork_title != blank -%}<span class="gallery-wall__title">{{ artwork_title | escape }}</span>{%- endif -%}
+              {%- if block.settings.location != blank -%}<span class="gallery-wall__location">{{ block.settings.location | escape }}</span>{%- endif -%}
             </figcaption>
-          {%- endif -%}
-          {%- if link != blank -%}</a>{%- endif -%}
-        </figure>
-      {%- endfor -%}
+          </figure>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.blocks.size > 1 -%}
+        <button class="gallery-wall__arrow gallery-wall__arrow--prev" type="button" data-gallery-wall-prev aria-label="Previous artwork">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <button class="gallery-wall__arrow gallery-wall__arrow--next" type="button" data-gallery-wall-next aria-label="Next artwork">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      {%- endif -%}
+      <span class="gallery-wall__baseboard" aria-hidden="true"></span>
     </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="gallery-wall__dots" role="tablist" aria-label="Choose featured artwork">
+        {%- for block in section.blocks -%}
+          <button type="button" data-gallery-wall-dot="{{ forloop.index0 }}" aria-label="Show {{ block.settings.title | default: block.settings.product.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Photo gallery",
+  "name": "Gallery wall carousel",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Gallery" },
-    { "type": "text", "id": "text", "label": "Description" },
-    { "type": "range", "id": "columns", "min": 2, "max": 4, "step": 1, "label": "Columns on desktop", "default": 3 },
-    { "type": "select", "id": "columns_mobile", "label": "Columns on phone", "default": "1", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" } ] },
-    { "type": "checkbox", "id": "surface", "label": "Use alternate background", "default": false }
+    { "type": "text", "id": "eyebrow", "label": "Small text above heading", "default": "Shop the Gallery" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "A moment. A <em>feeling</em>. A photograph.", "info": "Use the italic button to slant words" },
+    {
+      "type": "select", "id": "wall_tone", "label": "Gallery wall color", "default": "warm-white",
+      "options": [
+        { "value": "warm-white", "label": "Warm white" },
+        { "value": "soft-gray", "label": "Soft gray" }
+      ]
+    },
+    { "type": "range", "id": "autoplay_seconds", "min": 0, "max": 12, "step": 1, "unit": "s", "label": "Rotate featured artwork every", "default": 7, "info": "0 turns auto-rotation off" },
+    { "type": "checkbox", "id": "divider", "label": "Line above section", "default": true }
   ],
   "blocks": [
     {
-      "type": "photo",
-      "name": "Photo",
+      "type": "artwork",
+      "name": "Artwork",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo" },
-        { "type": "text", "id": "title", "label": "Title" },
-        { "type": "text", "id": "caption", "label": "Caption", "info": "e.g. location and year" },
-        { "type": "product", "id": "product", "label": "Link to print (optional)", "info": "Clicking the photo opens this print's page" },
-        { "type": "url", "id": "link", "label": "Or link to any page (optional)" }
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "image_picker", "id": "image", "label": "Artwork image override", "info": "Optional. Use the original photograph when the product's featured image includes a frame." },
+        { "type": "text", "id": "title", "label": "Title override", "info": "Leave blank to use the product title." },
+        { "type": "text", "id": "location", "label": "Photographed location", "default": "Location" }
       ]
     }
   ],
+  "max_blocks": 10,
   "presets": [
     {
-      "name": "Photo gallery",
+      "name": "Gallery wall carousel",
       "blocks": [
-        { "type": "photo", "settings": { "title": "Untitled I", "caption": "Location, 2026" } },
-        { "type": "photo", "settings": { "title": "Untitled II", "caption": "Location, 2026" } },
-        { "type": "photo", "settings": { "title": "Untitled III", "caption": "Location, 2026" } },
-        { "type": "photo", "settings": { "title": "Untitled IV", "caption": "Location, 2026" } },
-        { "type": "photo", "settings": { "title": "Untitled V", "caption": "Location, 2026" } },
-        { "type": "photo", "settings": { "title": "Untitled VI", "caption": "Location, 2026" } }
+        { "type": "artwork" },
+        { "type": "artwork" },
+        { "type": "artwork" }
       ]
     }
   ]

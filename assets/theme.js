@@ -217,6 +217,10 @@
         lightboxPreview.classList.toggle(className, stagePreview.classList.contains(className));
       });
       lightboxPreview.style.cssText = stagePreview.style.cssText;
+      if (lightboxPreview.classList.contains('is-paper')) {
+        lightboxPreview.style.setProperty('--frame-color', '#fff');
+        lightboxPreview.style.setProperty('--mat-color', '#fff');
+      }
     }
 
     function scaleProductLightbox() {

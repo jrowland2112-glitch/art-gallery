@@ -45,6 +45,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'the-poetry-of-water-and-stone',
     'the-unhurried-west',
     'times-square',
+    'washington-monument-framed',
     'west-meadow-fire-sunset',
     'west-meadow-sunset-reflection-12-3-25',
     'where-the-wind-can-wait',
@@ -82,11 +83,13 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['moonrise-over-yosemite-valley'][0], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['the-poetry-of-water-and-stone'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['the-unhurried-west'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['glade-creek-grist-mill'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'][2], GALLERY_WRAP_40X60);
   assert.equal(variantsForProduct([], 'unapproved-product').length, 0);
 });
 
 test('12x18 paper-print extension is limited to the approved products', () => {
-  for (const handle of ['glade-creek-grist-mill', 'bird-on-pier-color', 'grand-central-moment']) {
+  for (const handle of ['bird-on-pier-color', 'grand-central-moment']) {
     assert.equal(PRODUCT_VARIANT_EXTENSIONS[handle], PAPER_PRINT_12X18);
   }
   assert.equal(PAPER_PRINT_LUSTRE_12X18.price, '75.00');
@@ -126,6 +129,10 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['times-square'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['the-poetry-of-water-and-stone'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['the-unhurried-west'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['glade-creek-grist-mill'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['glade-creek-grist-mill'].length, 3);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'].length, 3);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].length, 2);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].includes(GALLERY_WRAP_40X60), false);
 });

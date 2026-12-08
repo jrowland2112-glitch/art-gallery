@@ -17,6 +17,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'an-elegy-in-amber',
     'ascending-toward-the-light',
     'aspen-icm',
+    'bandon-beach-sunset',
     'bass-harbor-lighthouse',
     'bear-in-water-looking-at-me-vertical-for-frame',
     'bermuda-sunset',
@@ -43,6 +44,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'molton-barn-apen-glow1',
     'moonrise-over-yosemite-valley',
     'morrainelake-canoes-focus-stacked',
+    'mountain-light',
     'natural-bridges-long-exposure',
     'path-into-the-woods',
     'plane-and-sunburst',
@@ -50,6 +52,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'prominence',
     'quiet-defiance',
     'reeds-against-sky',
+    'ricketts-glen-waterfall-vertical',
     'river-hdr',
     'stream-in-woods',
     'sunrise-at-wonderland',
@@ -63,9 +66,9 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'vertical-sailboat',
     'washington-monument-framed',
     'west-meadow-fire-sunset',
-    'west-meadow-sunset-reflection-12-3-25',
     'whale-tail',
     'where-the-wind-can-wait',
+    'wst-meadow-sunset-reflection-12-3-25',
   ]);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-garden-forged-in-fire'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'][2], GALLERY_WRAP_40X60);
@@ -96,7 +99,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['fallingwater'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['fire-and-light'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['frank-melville-mist'][2], GALLERY_WRAP_40X60);
-  assert.equal(PRODUCT_VARIANT_EXTENSIONS['west-meadow-sunset-reflection-12-3-25'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['wst-meadow-sunset-reflection-12-3-25'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['west-meadow-fire-sunset'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['stream-in-woods'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['sunrise-at-wonderland'][2], GALLERY_WRAP_40X60);
@@ -104,6 +107,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['where-the-wind-can-wait'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['gamecock-cottage'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['quiet-defiance'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['ricketts-glen-waterfall-vertical'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['morrainelake-canoes-focus-stacked'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['flight-of-the-pelicans'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['galadriel-s-path'][2], GALLERY_WRAP_40X60);
@@ -119,6 +123,8 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['whale-tail'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['through-the-window-of-time'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['mountain-light'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['bandon-beach-sunset'][2], GALLERY_WRAP_40X60);
   assert.equal(variantsForProduct([], 'unapproved-product').length, 0);
 });
 
@@ -163,7 +169,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['fallingwater'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['fire-and-light'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['frank-melville-mist'].slice(0, 2), PAPER_PRINT_12X18);
-  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['west-meadow-sunset-reflection-12-3-25'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['wst-meadow-sunset-reflection-12-3-25'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['west-meadow-fire-sunset'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['stream-in-woods'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['sunrise-at-wonderland'].slice(0, 2), PAPER_PRINT_12X18);
@@ -171,6 +177,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['where-the-wind-can-wait'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['gamecock-cottage'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['quiet-defiance'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['ricketts-glen-waterfall-vertical'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['morrainelake-canoes-focus-stacked'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['flight-of-the-pelicans'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['galadriel-s-path'].slice(0, 2), PAPER_PRINT_12X18);
@@ -183,6 +190,8 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['whale-tail'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['through-the-window-of-time'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['mountain-light'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['bandon-beach-sunset'].slice(0, 2), PAPER_PRINT_12X18);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['glade-creek-grist-mill'].length, 3);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'].length, 3);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].length, 2);

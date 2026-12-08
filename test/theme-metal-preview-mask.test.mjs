@@ -4,6 +4,7 @@ import test from 'node:test';
 
 const css = await readFile(new URL('../assets/base.css', import.meta.url), 'utf8');
 const productSection = await readFile(new URL('../sections/product.liquid', import.meta.url), 'utf8');
+const themeScript = await readFile(new URL('../assets/theme.js', import.meta.url), 'utf8');
 
 test('metal wall previews preserve hands without cutting the artwork panel', () => {
   assert.doesNotMatch(
@@ -43,4 +44,22 @@ test('gallery-wrap wall previews preserve both hands above the projected artwork
     }
   }
   assert.doesNotMatch(css, /\.gallery-wrap__hands--(?:left|right)\s*\{[^}]*clip-path/s);
+});
+
+test('enlarged metal edge previews discard the thumbnail projection before remeasuring', () => {
+  assert.match(
+    themeScript,
+    /function projectEnlargedMetalVisual\(visual\)[\s\S]*panel\.style\.transform = '';/,
+    'the cloned thumbnail matrix must be cleared before the lightbox is measured',
+  );
+  assert.match(
+    themeScript,
+    /requestAnimationFrame\(function \(\) \{\s*requestAnimationFrame\(function \(\) \{ projectMetalVisual\(visual\); \}\);\s*\}\);/,
+    'the enlarged projection must wait until the dialog has completed layout',
+  );
+  assert.match(
+    themeScript,
+    /metalLightbox\.showModal\(\);\s*projectEnlargedMetalVisual\(enlargedVisual\);/,
+    'metal lightboxes must use the enlarged projection path',
+  );
 });

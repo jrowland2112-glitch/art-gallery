@@ -88,6 +88,7 @@ export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'morrainelake-canoes-focus-stacked': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'flight-of-the-pelicans': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'moonrise-over-yosemite-valley': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
+  'natural-bridges-long-exposure': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'path-into-the-woods': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'bear-in-water-looking-at-me-vertical-for-frame': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'the-mall-nyc': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),

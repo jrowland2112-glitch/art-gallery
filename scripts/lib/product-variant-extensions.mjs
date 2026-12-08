@@ -107,6 +107,7 @@ export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'glade-creek-grist-mill': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'grand-canyon-layers': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'bird-on-pier-color': PAPER_PRINT_12X18,
+  'montauk-point-bw': PAPER_PRINT_12X18,
   'democrat-point-bw': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'washington-monument-framed': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'whale-tail': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),

@@ -43,6 +43,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'life-finds-a-way',
     'lower-antelope-canyon-wide',
     'molton-barn-apen-glow1',
+    'montauk-point-bw',
     'moonrise-over-yosemite-valley',
     'morrainelake-canoes-focus-stacked',
     'mountain-light',
@@ -131,7 +132,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
 });
 
 test('12x18 paper-print extension is limited to the approved products', () => {
-  for (const handle of ['bird-on-pier-color', 'grand-central-moment']) {
+  for (const handle of ['bird-on-pier-color', 'grand-central-moment', 'montauk-point-bw']) {
     assert.equal(PRODUCT_VARIANT_EXTENSIONS[handle], PAPER_PRINT_12X18);
   }
   assert.equal(PAPER_PRINT_LUSTRE_12X18.price, '75.00');
@@ -199,6 +200,8 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['washington-monument-framed'].length, 3);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].length, 2);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].includes(GALLERY_WRAP_40X60), false);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['montauk-point-bw'].length, 2);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['montauk-point-bw'].includes(GALLERY_WRAP_40X60), false);
 });
 
 test('40x60 extension preserves the approved WHCC configuration and price', () => {

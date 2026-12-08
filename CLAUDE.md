@@ -14,8 +14,8 @@ Until the store is transferred, Tristan is the acting owner and the remaining pl
 ### Current site content (built November 2026)
 
 - **Homepage:** Photo slideshow ("Latest work": grist mill, Vermont, Long Island), Journal highlight (two Story cards linked to blog posts), Instagram call-out (@jrowland).
-- **Header links** are theme blocks (Customize → Header): Shop → `/collections/all`, Blog → `/blogs/behind-the-lense`, About → `/pages/about`.
-- **Blog:** "Behind the Lense" (`behind-the-lense`), with posts `vermont` and `long-island`. The default "News" blog is unused.
+- **Header links** are theme blocks (Customize → Header): Shop → `/collections/all`, Blog → `/blogs/behind-the-lens`, About → `/pages/about`.
+- **Blog:** "Behind the Lens" (`behind-the-lens`), with posts `vermont` and `long-island`. The default "News" blog is unused.
 - **Pages:** About (template `page.about`) and Contact (template `page.contact`).
 - **Photos** live in Shopify Files: `gristmill.jpg`, `vermont.jpg`, `longi_slandf.jpg`.
 - **Commerce:** active products use the custom WHCC Live connector. Shopify Payments, the custom domain, product copy, About page, and Field Journal are configured. Treat the current Shopify state as authoritative and verify it before any operational change.

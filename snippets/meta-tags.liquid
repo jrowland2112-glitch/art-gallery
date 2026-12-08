@@ -4,7 +4,7 @@
 
 {%- liquid
   assign meta_title = page_title | default: shop.name
-  if request.page_type == 'blog' and blog.handle == 'behind-the-lense'
+  if request.page_type == 'blog' and blog.handle == 'behind-the-lens'
     assign meta_title = 'My Field Journal'
   endif
 

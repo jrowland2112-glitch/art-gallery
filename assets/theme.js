@@ -356,6 +356,26 @@
       ].join(',') + ')';
     }
 
+    function projectEnlargedMetalVisual(visual) {
+      if (!visual) return;
+      var panel = visual.querySelector('.metal-lifestyle__panel');
+      var scene = visual.querySelector('.metal-lifestyle__scene');
+
+      // cloneNode() carries the thumbnail's pixel-based inline matrix into the
+      // lightbox. Clear that stale matrix before measuring the enlarged visual,
+      // then wait for the dialog's second layout frame before projecting it.
+      if (panel) panel.style.transform = '';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { projectMetalVisual(visual); });
+      });
+
+      // Re-project once the mockup asset has decoded as an additional safeguard
+      // for cached and uncached images opening at different layout timings.
+      if (scene && !scene.complete) {
+        scene.addEventListener('load', function () { projectMetalVisual(visual); }, { once: true });
+      }
+    }
+
     function updateMetalRoomScale(values, variant) {
       if (!metalRoomVisual) return;
       var identity = values.filter(Boolean).join(' ') + ' ' + (variant && variant.title ? variant.title : '');
@@ -570,7 +590,7 @@
           var enlargedVisual = sourceVisual.cloneNode(true);
           metalLightboxContent.appendChild(enlargedVisual);
           metalLightbox.showModal();
-          requestAnimationFrame(function () { projectMetalVisual(enlargedVisual); });
+          projectEnlargedMetalVisual(enlargedVisual);
         });
       });
       metalLightboxClose.addEventListener('click', function () { metalLightbox.close(); });

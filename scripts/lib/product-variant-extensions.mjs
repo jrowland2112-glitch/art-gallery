@@ -98,6 +98,7 @@ export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'an-elegy-in-amber': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'aspen-icm': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'ascending-toward-the-light': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
+  'through-the-window-of-time': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'the-geometry-of-light': Object.freeze([GALLERY_WRAP_40X60]),
   'grand-central-moment': PAPER_PRINT_12X18,
   'glade-creek-grist-mill': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),

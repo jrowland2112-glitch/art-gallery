@@ -153,7 +153,7 @@
       paperFinishButton.className = 'option-choice-button paper-finish-button';
       paperFinishButton.setAttribute('data-paper-finish-button', '');
       paperFinishButton.setAttribute('aria-pressed', 'false');
-      paperFinishButton.innerHTML = '<span class="option-value__content"><strong>Paper</strong><small>Archival &amp; classic</small></span>';
+      paperFinishButton.innerHTML = '<span class="option-value__content"><strong>Paper</strong><small>Archival &amp; Classic</small></span>';
       var finishValues = finishGroup.querySelector('.option-values') || finishGroup;
       finishValues.insertBefore(paperFinishButton, finishValues.firstChild);
 

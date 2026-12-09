@@ -184,6 +184,7 @@ test('paper print choices use the 12x18 bordered-paper preview and correct varia
   const document = dom.window.document;
   const paperButton = document.querySelector('[data-paper-finish-button]');
   assert.equal(paperButton.querySelector('strong').textContent, 'Paper');
+  assert.equal(paperButton.querySelector('small').textContent, 'Archival & Classic');
   assert.equal(paperButton, document.querySelector('[data-option-kind="finish"] .option-choice-button'));
   paperButton.click();
   assert.equal(document.querySelector('input[name="id"]').value, '8');

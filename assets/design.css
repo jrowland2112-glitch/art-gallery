@@ -104,6 +104,20 @@ h1, h2, h3 { font-weight: 400; }
   line-height: 1.2;
   text-transform: uppercase;
 }
+.product__release-badge {
+  display: inline-block;
+  width: fit-content;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.28rem 0.58rem;
+  border: 1px solid #211d19;
+  background: #211d19;
+  color: #fff;
+  font-size: clamp(0.66rem, 1vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
 .slideshow__title {
   font-family: var(--font-heading); font-style: italic;
   font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.15;

@@ -161,7 +161,7 @@
       paperTypeGroup.className = 'option-group option-group--paper-type';
       paperTypeGroup.setAttribute('data-paper-type-group', '');
       paperTypeGroup.hidden = true;
-      paperTypeGroup.innerHTML = '<legend><span class="option-group__title">Choose your type</span><span class="option-group__selected" data-paper-type-selected></span></legend><div class="option-values" data-paper-type-values></div><p class="paper-print-size-note">Paper prints are currently available in 12\u00d718 size.</p>';
+      paperTypeGroup.innerHTML = '<legend><span class="option-group__step">02</span><span class="option-group__title">Choose your type</span><span class="option-group__selected" data-paper-type-selected></span></legend><div class="option-values" data-paper-type-values></div><p class="paper-print-size-note">Paper prints are currently available in 12\u00d718 size.</p>';
       var paperTypeValues = paperTypeGroup.querySelector('[data-paper-type-values]');
       paperFinishInputs.forEach(function (input) {
         var button = document.createElement('button');

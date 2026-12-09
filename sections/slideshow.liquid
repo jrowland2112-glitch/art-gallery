@@ -35,6 +35,7 @@
             {%- endif -%}
             <figcaption class="slideshow__caption">
               <span>
+                {%- if block.settings.badge != blank -%}<span class="slideshow__badge">{{ block.settings.badge }}</span>{%- endif -%}
                 {%- if block.settings.title != blank -%}<span class="slideshow__title">{{ block.settings.title }}</span>{%- endif -%}
                 {%- if block.settings.subtitle != blank -%}<span class="slideshow__subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
               </span>
@@ -87,6 +88,7 @@
       "name": "Photo",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Photo", "info": "Landscape, at least 2400px wide" },
+        { "type": "text", "id": "badge", "label": "Release label (optional)", "info": "For example: Just Released" },
         { "type": "text", "id": "title", "label": "Title", "default": "Photo title" },
         { "type": "text", "id": "subtitle", "label": "Location / subtitle", "default": "Location · State" },
         { "type": "url", "id": "link", "label": "Link (optional)", "info": "e.g. the print's product page" }

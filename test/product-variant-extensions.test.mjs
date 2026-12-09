@@ -70,6 +70,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'washington-monument-framed',
     'west-meadow-fire-sunset',
     'whale-tail',
+    'where-the-light-finds-the-sea',
     'where-the-wind-can-wait',
   ]);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-garden-forged-in-fire'][2], GALLERY_WRAP_40X60);
@@ -107,6 +108,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['sunrise-at-wonderland'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['the-architecture-of-eternity'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['where-the-wind-can-wait'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['where-the-light-finds-the-sea'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['gamecock-cottage'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['quiet-defiance'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['ricketts-glen-waterfall-vertical'][2], GALLERY_WRAP_40X60);
@@ -178,6 +180,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['sunrise-at-wonderland'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['the-architecture-of-eternity'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['where-the-wind-can-wait'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['where-the-light-finds-the-sea'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['gamecock-cottage'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['quiet-defiance'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['ricketts-glen-waterfall-vertical'].slice(0, 2), PAPER_PRINT_12X18);

@@ -92,6 +92,18 @@ h1, h2, h3 { font-weight: 400; }
   text-shadow: 0 1px 8px rgba(0,0,0,0.35);
 }
 .slideshow__caption > span:first-child { display: flex; flex-direction: column; }
+.slideshow__badge {
+  align-self: flex-start;
+  margin-bottom: 0.45rem;
+  padding: 0.28rem 0.58rem;
+  border: 1px solid rgba(255,255,255,0.8);
+  background: rgba(33,29,25,0.58);
+  font-size: clamp(0.66rem, 1vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
 .slideshow__title {
   font-family: var(--font-heading); font-style: italic;
   font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.15;

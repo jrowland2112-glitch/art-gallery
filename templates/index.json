@@ -12,6 +12,16 @@
     "latest": {
       "type": "slideshow",
       "blocks": {
+        "flower_fire": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/flower-fire-7042d9e4dc1d.jpg",
+            "badge": "Just Released",
+            "title": "Flower Fire",
+            "subtitle": "Long Island · New York",
+            "link": "shopify://products/flower-fire"
+          }
+        },
         "s1": {
           "type": "slide",
           "settings": {
@@ -41,6 +51,7 @@
         }
       },
       "block_order": [
+        "flower_fire",
         "s1",
         "s2",
         "s3"

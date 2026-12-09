@@ -166,7 +166,7 @@
       paperFinishInputs.forEach(function (input) {
         var button = document.createElement('button');
         var typeName = paperTypeName(input.value);
-        var typeCaption = typeName === 'Photo Rag Matte' ? 'Museum quality elegance' : 'Rich Color &amp; Clarity';
+        var typeCaption = typeName === 'Photo Rag Matte' ? 'Museum Quality Elegance' : 'Rich Color &amp; Clarity';
         button.type = 'button';
         button.className = 'option-choice-button';
         button.dataset.paperFinishValue = input.value;
@@ -727,10 +727,10 @@
 
       function finishCaption(value) {
         var lower = (value || '').toLowerCase();
-        if (/gallery\s*wrap|canvas/.test(lower)) return 'Texture & depth';
-        if (/metal|aluminum|aluminium/.test(lower)) return 'Clean & luminous';
-        if (/frame|matted/.test(lower)) return 'A timeless finish';
-        if (/paper|print/.test(lower)) return 'Archival & classic';
+        if (/gallery\s*wrap|canvas/.test(lower)) return 'Texture & Depth';
+        if (/metal|aluminum|aluminium/.test(lower)) return 'Clean & Luminous';
+        if (/frame|matted/.test(lower)) return 'A Timeless Finish';
+        if (/paper|print/.test(lower)) return 'Archival & Classic';
         return '';
       }
 
@@ -754,7 +754,7 @@
           content.appendChild(strong);
           if (name === 'finish' || name === 'paper-type') {
             var caption = finishCaption(value);
-            if (name === 'paper-type') caption = value === 'Photo Rag Matte' ? 'Museum quality elegance' : 'Rich Color & Clarity';
+            if (name === 'paper-type') caption = value === 'Photo Rag Matte' ? 'Museum Quality Elegance' : 'Rich Color & Clarity';
             if (caption) {
               var small = document.createElement('small');
               small.textContent = caption;

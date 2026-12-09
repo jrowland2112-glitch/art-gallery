@@ -332,6 +332,10 @@
       {%- elsif section.settings.show_vendor and product.vendor != blank -%}
         <span class="eyebrow">{{ product.vendor }}</span>
       {%- endif -%}
+      {%- assign just_released_handles = 'flower-fire,small-against-eternity,where-the-light-finds-the-sea,stillness-and-motion' | split: ',' -%}
+      {%- if just_released_handles contains product.handle -%}
+        <span class="product__release-badge">Just Released</span>
+      {%- endif -%}
       <h1>{{ product.title }}</h1>
       {%- if section.settings.show_vendor and product.vendor != blank and section.settings.show_collection -%}
         <p class="product__vendor">{{ product.vendor }}</p>

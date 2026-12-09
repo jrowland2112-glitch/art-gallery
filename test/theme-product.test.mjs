@@ -190,6 +190,7 @@ test('paper print choices use the 12x18 bordered-paper preview and correct varia
   assert.equal(document.querySelector('input[name="id"]').value, '8');
   assert.equal(paperButton.getAttribute('aria-pressed'), 'true');
   assert.equal(document.querySelector('[data-paper-type-group]').hidden, false);
+  assert.equal(document.querySelector('[data-paper-type-group] .option-group__step').textContent, '02');
   assert.equal(document.querySelector('[data-paper-type-group] .option-group__title').textContent, 'Choose your type');
   assert.equal(document.querySelector('[data-paper-finish-value="Paper Print - Lustre"] small').textContent, 'Rich Color & Clarity');
   assert.equal(document.querySelector('[data-paper-finish-value="Paper Print - Photo Rag Matte"] small').textContent, 'Museum Quality Elegance');

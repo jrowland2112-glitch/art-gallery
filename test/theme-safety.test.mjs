@@ -33,6 +33,18 @@ test('brand favicon has a theme asset fallback', async () => {
   assert.match(themeLayout, /rowland-photography-favicon\.png/);
 });
 
+test('homepage slideshow shows the paper-print starting price beside each subtitle', async () => {
+  const [section, templateSource] = await Promise.all([
+    text('sections/slideshow.liquid'),
+    text('templates/index.json'),
+  ]);
+  const template = parseShopifyJson(templateSource);
+
+  assert.equal(template.sections.latest.settings.price_note, '| Paper Prints starting at $75.00');
+  assert.match(section, /section\.settings\.price_note/);
+  assert.match(section, /"id": "price_note", "label": "Price note beside each subtitle"/);
+});
+
 test('theme tooling excludes notification templates from Shopify operations', async () => {
   const shopifyIgnore = await text('.shopifyignore');
   const themeCheck = await text('.theme-check.yml');

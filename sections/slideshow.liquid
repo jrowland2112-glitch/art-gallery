@@ -37,7 +37,7 @@
               <span>
                 {%- if block.settings.badge != blank -%}<span class="slideshow__badge">{{ block.settings.badge }}</span>{%- endif -%}
                 {%- if block.settings.title != blank -%}<span class="slideshow__title">{{ block.settings.title }}</span>{%- endif -%}
-                {%- if block.settings.subtitle != blank -%}<span class="slideshow__subtitle">{{ block.settings.subtitle }}</span>{%- endif -%}
+                {%- if block.settings.subtitle != blank or section.settings.price_note != blank -%}<span class="slideshow__subtitle">{{ block.settings.subtitle }}{%- if section.settings.price_note != blank -%}{% if block.settings.subtitle != blank %}{{ ' ' }}{% endif %}{{ section.settings.price_note }}{%- endif -%}</span>{%- endif -%}
               </span>
               {%- if section.settings.show_counter -%}<span class="slideshow__counter">{{ num }} / {{ total }}</span>{%- endif -%}
             </figcaption>
@@ -79,6 +79,7 @@
       ]
     },
     { "type": "range", "id": "autoplay_seconds", "min": 0, "max": 12, "step": 1, "unit": "s", "label": "Auto-advance every", "default": 6, "info": "0 turns auto-advance off" },
+    { "type": "text", "id": "price_note", "label": "Price note beside each subtitle" },
     { "type": "checkbox", "id": "show_counter", "label": "Show 01 / 03 counter", "default": true },
     { "type": "checkbox", "id": "divider", "label": "Line above section", "default": false }
   ],

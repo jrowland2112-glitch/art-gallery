@@ -25,12 +25,20 @@
             "label": "About",
             "link": "/pages/about"
           }
+        },
+        "business": {
+          "type": "link",
+          "settings": {
+            "label": "Art for Business",
+            "link": "/pages/art-for-business"
+          }
         }
       },
       "block_order": [
         "shop",
         "blog",
-        "about"
+        "about",
+        "business"
       ],
       "settings": {}
     }

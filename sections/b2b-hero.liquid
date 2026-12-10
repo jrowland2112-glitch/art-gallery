@@ -1,0 +1,19 @@
+{{ 'art-for-business.css' | asset_url | stylesheet_tag }}
+{%- assign hero_asset = section.settings.asset | strip -%}
+{%- assign hero_image = section.settings.image -%}
+{%- if hero_image == blank and section.settings.product != blank -%}{%- assign hero_image = section.settings.product.featured_image -%}{%- endif -%}
+<section class="b2b-page b2b-hero">
+  <div class="b2b-hero__media">
+    {%- if hero_asset != blank -%}<img src="{{ hero_asset | asset_url }}" alt="" loading="eager" fetchpriority="high" width="1671" height="941">{%- elsif hero_image != blank -%}{{ hero_image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '900, 1400, 2000, 2600, 3000' }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}
+  </div>
+  <div class="b2b-hero__content">
+    <span class="b2b-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <div class="b2b-rule"></div>
+    <div class="rte">{{ section.settings.text }}</div>
+    <a class="button" href="{{ section.settings.button_link | default: '#business-inquiry' }}">{{ section.settings.button_label }}</a>
+  </div>
+</section>
+{% schema %}
+{"name":"Business hero banner","settings":[{"type":"image_picker","id":"image","label":"Hero image"},{"type":"text","id":"asset","label":"Theme image filename (advanced)"},{"type":"product","id":"product","label":"Use this product image when no hero image is selected"},{"type":"text","id":"eyebrow","label":"Small heading","default":"Art for Business"},{"type":"text","id":"heading","label":"Heading","default":"Art That Makes Your Guests Feel at Home."},{"type":"richtext","id":"text","label":"Text","default":"<p>Fine art photography for hotels, inns, corporate spaces and thoughtfully designed environments.</p>"},{"type":"text","id":"button_label","label":"Button label","default":"Let's Discuss Your Space"},{"type":"url","id":"button_link","label":"Button link"}],"presets":[{"name":"Business hero banner"}]}
+{% endschema %}

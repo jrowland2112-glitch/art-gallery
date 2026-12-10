@@ -1,0 +1,21 @@
+{{ 'art-for-business.css' | asset_url | stylesheet_tag }}
+{%- assign background_image = section.settings.image -%}{%- if background_image == blank and section.settings.product != blank -%}{%- assign background_image = section.settings.product.featured_image -%}{%- endif -%}
+<section id="business-inquiry" class="b2b-page b2b-inquiry"><div class="b2b-inquiry__media">{%- if background_image != blank -%}{{ background_image | image_url: width: 2600 | image_tag: loading: 'lazy', sizes: '100vw', widths: '900, 1400, 2000, 2600' }}{%- endif -%}</div><div class="page-width"><div class="b2b-inquiry__grid">
+  <div class="b2b-inquiry__intro"><h2 class="b2b-section-title b2b-italic">{{ section.settings.heading }}</h2><div class="b2b-rule"></div><div class="rte">{{ section.settings.text }}</div></div>
+  <div class="b2b-inquiry__form"><h2>{{ section.settings.form_heading }}</h2>
+    {%- form 'contact', id: 'ArtForBusinessForm' -%}
+      <input type="hidden" name="contact[Inquiry type]" value="Art for Business">
+      {%- if form.posted_successfully? -%}<div class="form-message" tabindex="-1">Thank you. Your project inquiry has been received, and Joseph will be in touch soon.</div>{%- endif -%}
+      {%- if form.errors -%}<div class="form-message form-message--error">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="b2b-form-grid"><div class="field"><label for="B2B-name">Name</label><input id="B2B-name" type="text" name="contact[name]" autocomplete="name" required></div><div class="field"><label for="B2B-company">Company</label><input id="B2B-company" type="text" name="contact[Company]" autocomplete="organization"></div></div>
+      <div class="b2b-form-grid"><div class="field"><label for="B2B-email">Email</label><input id="B2B-email" type="email" name="contact[email]" autocomplete="email" required></div><div class="field"><label for="B2B-phone">Phone (optional)</label><input id="B2B-phone" type="tel" name="contact[phone]" autocomplete="tel"></div></div>
+      <div class="field"><label for="B2B-type">Type of business</label><select id="B2B-type" name="contact[Business type]" required><option value="" selected disabled>Select your industry</option><option>Hotel or resort</option><option>Boutique inn or bed and breakfast</option><option>Corporate or professional space</option><option>Interior designer or architect</option><option>Healthcare or wellness</option><option>Restaurant or hospitality</option><option>Other</option></select></div>
+      <fieldset class="b2b-radio-group"><legend>Estimated number of artworks</legend><div class="b2b-radio-options"><label><input type="radio" name="contact[Estimated artwork quantity]" value="1–5" required> 1–5</label><label><input type="radio" name="contact[Estimated artwork quantity]" value="6–20"> 6–20</label><label><input type="radio" name="contact[Estimated artwork quantity]" value="21–50"> 21–50</label><label><input type="radio" name="contact[Estimated artwork quantity]" value="50+"> 50+</label></div></fieldset>
+      <div class="field"><label for="B2B-project">Tell me a little about your project</label><textarea id="B2B-project" name="contact[body]" placeholder="Your space, vision, preferred artwork, timeline…" required></textarea></div>
+      <button class="button button--full" type="submit">{{ section.settings.button_label }}</button>
+    {%- endform -%}
+  </div>
+</div></div></section>
+{% schema %}
+{"name":"Business inquiry form","settings":[{"type":"image_picker","id":"image","label":"Background image"},{"type":"product","id":"product","label":"Use this product image when no background image is selected"},{"type":"text","id":"heading","label":"Heading","default":"Your Space. Your Vision."},{"type":"richtext","id":"text","label":"Introductory text","default":"<p>Whether you're furnishing a single office, refreshing a boutique hotel or developing a cohesive art collection across multiple properties, I can work with you to find the right artwork for your environment.</p>"},{"type":"text","id":"form_heading","label":"Form heading","default":"Tell Me About Your Project"},{"type":"text","id":"button_label","label":"Submit button label","default":"Let's Start a Conversation"}],"presets":[{"name":"Business inquiry form"}]}
+{% endschema %}

@@ -455,6 +455,29 @@
         </div>
       {%- endform -%}
 
+      {%- liquid
+        assign share_url = shop.url | append: product.url
+        assign share_subject = 'A work of art you might love: ' | append: product.title
+        assign share_body = 'I thought you might love this artwork from Rowland Photography: ' | append: product.title | append: ' — ' | append: share_url
+      -%}
+      <div class="product__share">
+        <a
+          class="product__share-link"
+          href="mailto:?subject={{ share_subject | url_encode }}&body={{ share_body | url_encode }}"
+          data-product-share
+          data-share-title="{{ product.title | escape }}"
+          data-share-url="{{ share_url | escape }}"
+        >
+          <svg class="product__share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="18" cy="5" r="2.5"></circle>
+            <circle cx="6" cy="12" r="2.5"></circle>
+            <circle cx="18" cy="19" r="2.5"></circle>
+            <path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"></path>
+          </svg>
+          <span>Send this to a Friend Who ❤️ Loves Art</span>
+        </a>
+      </div>
+
       <div class="product__accordions">
         <details class="accordion accordion--story">
           <summary>The Story Behind the Shot</summary>

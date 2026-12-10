@@ -881,6 +881,16 @@ textarea { min-height: 9rem; resize: vertical; }
 .product__buy { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; margin: 1.75rem 0 2rem; }
 .product__buy .shopify-payment-button, .product__buy-note { grid-column: 1 / -1; }
 .product__buy-note { color: var(--color-muted); font-size: 0.76rem; letter-spacing: 0.04em; margin: 0; text-align: center; }
+.product__share { margin: -0.65rem 0 2rem; text-align: center; }
+.product__share-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  color: var(--color-foreground); font-family: var(--font-heading); font-size: 0.95rem;
+  font-style: italic; line-height: 1.35; text-decoration-color: var(--color-border);
+  text-underline-offset: 0.3em;
+}
+.product__share-link:hover { color: var(--color-muted); text-decoration-color: currentColor; }
+.product__share-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.product__share-icon { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .qty { display: inline-flex; border: 1px solid var(--color-border); width: max-content; }
 .qty button { background: none; border: 0; width: 2.75rem; font-size: 1.1rem; cursor: pointer; color: inherit; }
 .qty input { width: 3rem; text-align: center; border: 0; padding: 0.6rem 0; -moz-appearance: textfield; }

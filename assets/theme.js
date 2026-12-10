@@ -52,6 +52,21 @@
     var form = root.querySelector('form[action*="/cart/add"]');
     if (!form) return;
     root.dataset.productReady = '1';
+    var shareLink = root.querySelector('[data-product-share]');
+    if (shareLink) {
+      shareLink.addEventListener('click', function (event) {
+        if (typeof navigator.share !== 'function') return;
+        event.preventDefault();
+        navigator.share({
+          title: shareLink.dataset.shareTitle,
+          text: 'I thought you might love this artwork from Rowland Photography.',
+          url: shareLink.dataset.shareUrl,
+        }).catch(function (error) {
+          if (error && error.name === 'AbortError') return;
+          window.location.href = shareLink.href;
+        });
+      });
+    }
     root.querySelectorAll('[data-swatch]').forEach(function (s) {
       var table = s.dataset.swatch === 'mat' ? MAT_COLORS : FRAME_COLORS;
       var color = lookup(table, s.dataset.swatchValue);

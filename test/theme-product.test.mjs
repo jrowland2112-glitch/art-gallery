@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 
 const themeScript = await readFile(new URL('../assets/theme.js', import.meta.url), 'utf8');
 const themeStyles = await readFile(new URL('../assets/base.css', import.meta.url), 'utf8');
+const productSection = await readFile(new URL('../sections/product.liquid', import.meta.url), 'utf8');
 
 const variants = [
   { id: 1, options: ['Framed', '12x18'], price: 24500, available: true, featured_image: { src: 'https://example.com/legacy-1-5.jpg', alt: 'Artwork in the WHCC Gallery Slim black frame with 1.5-inch double-white mat' } },
@@ -35,6 +36,7 @@ function productFixture(productVariants = variants) {
         ${option('Size', ['12x18', '16x24', '24x36', '40x60'], '12x18')}
         <button data-add-to-cart>Add to cart</button>
       </form>
+      <a href="mailto:?subject=Artwork" data-product-share data-share-title="Artwork" data-share-url="https://example.com/products/art">Send this to a Friend Who ❤️ Loves Art</a>
       <div data-price></div>
       <div class="frame-preview" data-frame-preview><img data-main-image src="https://example.com/art.jpg" alt="Artwork"></div>
       <p data-finish-caption>Finish preview</p>
@@ -64,8 +66,9 @@ function productFixture(productVariants = variants) {
   </body></html>`;
 }
 
-function loadProduct({ url = 'https://example.com/products/art?variant=1', productVariants = variants } = {}) {
+function loadProduct({ url = 'https://example.com/products/art?variant=1', productVariants = variants, navigatorShare } = {}) {
   const dom = new JSDOM(productFixture(productVariants), { url, runScripts: 'outside-only' });
+  if (navigatorShare) Object.defineProperty(dom.window.navigator, 'share', { configurable: true, value: navigatorShare });
   dom.window.requestAnimationFrame = (callback) => { callback(); return 1; };
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
@@ -76,6 +79,29 @@ function loadProduct({ url = 'https://example.com/products/art?variant=1', produ
   dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded', { bubbles: true }));
   return dom;
 }
+
+test('product share uses the native share sheet and retains an email fallback', async () => {
+  let payload;
+  const dom = loadProduct({
+    navigatorShare: async (details) => { payload = details; },
+  });
+  const shareLink = dom.window.document.querySelector('[data-product-share]');
+  const nativeEvent = new dom.window.MouseEvent('click', { bubbles: true, cancelable: true });
+  shareLink.dispatchEvent(nativeEvent);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(nativeEvent.defaultPrevented, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(payload)), {
+    title: 'Artwork',
+    text: 'I thought you might love this artwork from Rowland Photography.',
+    url: 'https://example.com/products/art',
+  });
+
+  const emailDom = loadProduct();
+  const emailLink = emailDom.window.document.querySelector('[data-product-share]');
+  assert.equal(typeof emailDom.window.navigator.share, 'undefined');
+  assert.match(emailLink.href, /^mailto:/);
+  assert.match(productSection, /Send this to a Friend Who ❤️ Loves Art/);
+});
 
 function loadLegacyProduct() {
   const legacyVariants = [

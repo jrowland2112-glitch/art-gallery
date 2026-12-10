@@ -29,9 +29,20 @@
 .b2b-heading-row h2 { margin: 0; font-size: 1rem; letter-spacing: .25em; text-transform: uppercase; white-space: nowrap; }
 .b2b-spaces__grid { display: grid; gap: 1.5rem; }
 .b2b-space-card__media { aspect-ratio: 4/3; overflow: hidden; background: var(--b2b-warm); }
+.b2b-space-card__open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .b2b-space-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.b2b-space-card__open:focus-visible { outline: 3px solid var(--b2b-bronze); outline-offset: 3px; }
 .b2b-space-card h3 { margin: .8rem 0 .3rem; font-size: 1.35rem; line-height: 1; }
 .b2b-space-card p { font-family: var(--font-heading); font-style: italic; line-height: 1.35; }
+.b2b-space-lightbox { width: auto; max-width: 96vw; max-height: 94vh; margin: auto; padding: 3.75rem 1rem 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; overflow: visible; background: #171513; color: #fff; }
+.b2b-space-lightbox::backdrop { background: rgba(20,19,18,.82); }
+.b2b-space-lightbox[open] { display: block; }
+.b2b-space-lightbox__close { position: absolute; top: .65rem; right: .65rem; display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: .45rem .75rem; border: 1px solid rgba(255,255,255,.75); border-radius: 3px; background: #fff; color: #241f1b; cursor: pointer; font: inherit; }
+.b2b-space-lightbox__close span[aria-hidden] { font-size: 1.4rem; line-height: .7; }
+.b2b-space-lightbox__close:hover { background: #241f1b; color: #fff; }
+.b2b-space-lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.b2b-space-lightbox__content { display: grid; place-items: center; }
+.b2b-space-lightbox__content img { display: block; width: auto; max-width: min(90vw, 1500px); height: auto; max-height: calc(94vh - 5rem); object-fit: contain; }
 .b2b-craft { padding: clamp(3.5rem, 7vw, 6rem) 0; border-block: 1px solid color-mix(in srgb, var(--b2b-gold), transparent 45%); background: #fbf8f3; }
 .b2b-craft__intro { margin-bottom: 2rem; text-align: center; }
 .b2b-craft__grid { display: grid; gap: 1.5rem; }

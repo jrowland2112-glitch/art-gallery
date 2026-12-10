@@ -65,3 +65,18 @@ test('Art for Business craftsmanship cards include the approved finish descripti
   assert.match(cards.metal.settings.text, /Exceptional clarity, luminous detail and a sleek, contemporary finish/);
   assert.match(css, /\.b2b-craft-card__text \{[^}]*font-size: \.9rem;/);
 });
+
+test('Spaces We Serve images expose an accessible lightbox', async () => {
+  const [section, css] = await Promise.all([
+    read('sections/b2b-spaces-served.liquid'),
+    read('assets/art-for-business.css'),
+  ]);
+
+  assert.match(section, /data-b2b-lightbox-open/);
+  assert.match(section, /aria-haspopup="dialog"/);
+  assert.match(section, /<dialog[^>]+data-b2b-lightbox/);
+  assert.match(section, /data-b2b-lightbox-close[^>]+aria-label="Close enlarged image"/);
+  assert.match(section, /art-for-business-spaces\.js/);
+  assert.match(css, /\.b2b-space-lightbox::backdrop/);
+  assert.match(css, /\.b2b-space-lightbox__close/);
+});

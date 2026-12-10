@@ -42,3 +42,12 @@ test('Art for Business page keeps the approved section order and inquiry fields'
   assert.equal(businessIndex, aboutIndex + 1);
   assert.equal(navBlocks[businessIndex].settings.link, '/pages/art-for-business');
 });
+
+test('Art for Business hero preserves the full responsive image on mobile', async () => {
+  const css = await read('assets/art-for-business.css');
+  const mobileRules = css.match(/@media \(max-width: 749px\) \{[\s\S]*?\n\}/)?.[0] ?? '';
+
+  assert.match(mobileRules, /\.b2b-hero \{ min-height: 0; display: block; \}/);
+  assert.match(mobileRules, /\.b2b-hero__media \{ position: relative; aspect-ratio: 16 \/ 9; \}/);
+  assert.match(mobileRules, /\.b2b-hero::after \{ content: none; \}/);
+});

@@ -1,4 +1,14 @@
 (function () {
+  function lockPageScroll() {
+    document.documentElement.classList.add('b2b-lightbox-open');
+  }
+
+  function unlockPageScroll() {
+    if (!document.querySelector('[data-b2b-lightbox][open]')) {
+      document.documentElement.classList.remove('b2b-lightbox-open');
+    }
+  }
+
   function initialize(section) {
     if (!section || section.dataset.b2bLightboxReady === 'true') return;
 
@@ -19,6 +29,7 @@
         image.alt = button.dataset.b2bLightboxAlt || '';
         lastTrigger = button;
         dialog.showModal();
+        lockPageScroll();
       });
     });
 
@@ -28,6 +39,7 @@
     });
     dialog.addEventListener('close', function () {
       image.removeAttribute('src');
+      unlockPageScroll();
       if (lastTrigger) lastTrigger.focus();
       lastTrigger = null;
     });

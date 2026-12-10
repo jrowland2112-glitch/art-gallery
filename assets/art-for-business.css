@@ -44,6 +44,7 @@
 .b2b-space-lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .b2b-space-lightbox__content { display: grid; place-items: center; }
 .b2b-space-lightbox__content img { display: block; width: auto; max-width: min(90vw, 1500px); height: auto; max-height: calc(94vh - 5rem); object-fit: contain; }
+html.b2b-lightbox-open, html.b2b-lightbox-open body { overflow: hidden; overscroll-behavior: none; }
 .b2b-craft { padding: var(--b2b-section-space) 0; border-block: 1px solid color-mix(in srgb, var(--b2b-gold), transparent 45%); background: #fbf8f3; }
 .b2b-craft__intro { margin-bottom: 2rem; text-align: center; }
 .b2b-craft__grid { display: grid; gap: 1.5rem; }

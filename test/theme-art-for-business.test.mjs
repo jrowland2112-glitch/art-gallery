@@ -80,3 +80,23 @@ test('Spaces We Serve images expose an accessible lightbox', async () => {
   assert.match(css, /\.b2b-space-lightbox::backdrop/);
   assert.match(css, /\.b2b-space-lightbox__close/);
 });
+
+test('Craftsmanship images use the shared accessible lightbox', async () => {
+  const section = await read('sections/b2b-craftsmanship.liquid');
+
+  assert.match(section, /data-b2b-lightbox-section/);
+  assert.match(section, /data-b2b-lightbox-open/);
+  assert.match(section, /aria-haspopup="dialog"/);
+  assert.match(section, /<dialog[^>]+data-b2b-lightbox/);
+  assert.match(section, /data-b2b-lightbox-close[^>]+aria-label="Close enlarged image"/);
+});
+
+test('Art for Business sections use a tighter consistent vertical rhythm', async () => {
+  const css = await read('assets/art-for-business.css');
+
+  assert.match(css, /--b2b-section-space: clamp\(2\.5rem, 4vw, 3\.75rem\)/);
+  assert.match(css, /\.b2b-sense \{ padding: var\(--b2b-section-space\) 0; \}/);
+  assert.match(css, /\.b2b-craft \{ padding: var\(--b2b-section-space\) 0;/);
+  assert.match(css, /\.b2b-inquiry \{[^}]*padding: var\(--b2b-section-space\) 0;/);
+  assert.match(css, /\.b2b-page \{ --b2b-section-space: 2\.25rem; \}/);
+});

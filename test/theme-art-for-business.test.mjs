@@ -52,6 +52,20 @@ test('Art for Business hero preserves the full responsive image on mobile', asyn
   assert.match(mobileRules, /\.b2b-hero::after \{ content: none; \}/);
 });
 
+test('Art for Business inquiry keeps the horse in frame', async () => {
+  const [templateSource, section, css] = await Promise.all([
+    read('templates/page.art-for-business.json'),
+    read('sections/b2b-inquiry-form.liquid'),
+    read('assets/art-for-business.css'),
+  ]);
+  const template = JSON.parse(templateSource);
+
+  assert.equal(template.sections.inquiry.settings.position_y, 100);
+  assert.match(section, /--b2b-inquiry-position-y: \{\{ section\.settings\.position_y \}\}%/);
+  assert.match(section, /"id":"position_y","label":"Vertical image position"/);
+  assert.match(css, /\.b2b-inquiry__media img \{ object-position: center var\(--b2b-inquiry-position-y, 50%\); \}/);
+});
+
 test('Art for Business craftsmanship cards include the approved finish descriptions', async () => {
   const [templateSource, css] = await Promise.all([
     read('templates/page.art-for-business.json'),

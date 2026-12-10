@@ -56,6 +56,7 @@
 .b2b-craft__note { max-width: 62rem; margin: 1.5rem auto 0; text-align: center; font-family: var(--font-heading); font-style: italic; }
 .b2b-inquiry { position: relative; padding: var(--b2b-section-space) 0; overflow: hidden; color: #fff; background: #40362e; }
 .b2b-inquiry__media, .b2b-inquiry__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.b2b-inquiry__media img { object-position: center var(--b2b-inquiry-position-y, 50%); }
 .b2b-inquiry::after { content: ''; position: absolute; inset: 0; background: rgba(27,22,18,.64); }
 .b2b-inquiry__grid { position: relative; z-index: 1; display: grid; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .b2b-inquiry__intro { max-width: 31rem; }

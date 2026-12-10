@@ -70,9 +70,10 @@
 }
 @media (min-width: 1050px) { .b2b-spaces__grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media (max-width: 749px) {
-  .b2b-hero { min-height: 650px; }
-  .b2b-hero::after { background: linear-gradient(0deg, rgba(18,14,11,.82), rgba(18,14,11,.18)); }
-  .b2b-hero__content { align-self: end; margin: 0; padding: 4rem var(--page-margin); }
+  .b2b-hero { min-height: 0; display: block; }
+  .b2b-hero__media { position: relative; aspect-ratio: 16 / 9; }
+  .b2b-hero::after { content: none; }
+  .b2b-hero__content { width: 100%; margin: 0; padding: 2rem var(--page-margin) 3rem; background: #33291f; }
   .b2b-heading-row { gap: .75rem; }
   .b2b-heading-row h2 { font-size: .82rem; white-space: normal; }
 }

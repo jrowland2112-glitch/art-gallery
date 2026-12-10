@@ -123,6 +123,7 @@ h1, h2, h3 { font-weight: 400; }
   font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.15;
 }
 .slideshow__subtitle { font-size: clamp(0.85rem, 1.3vw, 1.05rem); margin-top: 0.2rem; }
+.slideshow__price-note { font-style: italic; }
 .slideshow__counter { font-family: var(--font-heading); font-style: italic; font-size: 1.15rem; white-space: nowrap; }
 .slideshow__arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;

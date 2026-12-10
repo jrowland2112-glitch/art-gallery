@@ -34,14 +34,17 @@ test('brand favicon has a theme asset fallback', async () => {
 });
 
 test('homepage slideshow shows the paper-print starting price beside each subtitle', async () => {
-  const [section, templateSource] = await Promise.all([
+  const [section, templateSource, design] = await Promise.all([
     text('sections/slideshow.liquid'),
     text('templates/index.json'),
+    text('assets/design.css'),
   ]);
   const template = parseShopifyJson(templateSource);
 
   assert.equal(template.sections.latest.settings.price_note, '| Paper Prints starting at $75.00');
   assert.match(section, /section\.settings\.price_note/);
+  assert.match(section, /<em class="slideshow__price-note">{{ section\.settings\.price_note }}<\/em>/);
+  assert.match(design, /\.slideshow__price-note\s*{\s*font-style:\s*italic;/);
   assert.match(section, /"id": "price_note", "label": "Price note beside each subtitle"/);
 });
 

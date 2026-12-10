@@ -51,3 +51,12 @@ test('Art for Business hero preserves the full responsive image on mobile', asyn
   assert.match(mobileRules, /\.b2b-hero__media \{ position: relative; aspect-ratio: 16 \/ 9; \}/);
   assert.match(mobileRules, /\.b2b-hero::after \{ content: none; \}/);
 });
+
+test('Art for Business craftsmanship cards include the approved finish descriptions', async () => {
+  const template = JSON.parse(await read('templates/page.art-for-business.json'));
+  const cards = template.sections.craft.blocks;
+
+  assert.match(cards.framed.settings.text, /Timeless elegance with a refined, gallery-inspired presentation/);
+  assert.match(cards.wrap.settings.text, /Rich texture and a frameless presentation/);
+  assert.match(cards.metal.settings.text, /Exceptional clarity, luminous detail and a sleek, contemporary finish/);
+});

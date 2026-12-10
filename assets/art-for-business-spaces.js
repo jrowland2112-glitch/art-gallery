@@ -34,8 +34,8 @@
   }
 
   function initializeAll(root) {
-    if (root.matches && root.matches('[data-b2b-spaces-section]')) initialize(root);
-    root.querySelectorAll('[data-b2b-spaces-section]').forEach(initialize);
+    if (root.matches && root.matches('[data-b2b-lightbox-section]')) initialize(root);
+    root.querySelectorAll('[data-b2b-lightbox-section]').forEach(initialize);
   }
 
   function start() { initializeAll(document); }

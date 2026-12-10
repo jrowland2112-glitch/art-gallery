@@ -4,6 +4,7 @@
   --b2b-bronze: #9a6743;
   --b2b-gold: #bd966b;
   --b2b-ink: #241f1b;
+  --b2b-section-space: clamp(2.5rem, 4vw, 3.75rem);
   background: var(--b2b-cream);
   color: var(--b2b-ink);
 }
@@ -18,20 +19,20 @@
 .b2b-hero__content h1 { max-width: 10ch; font-size: clamp(2.7rem, 6vw, 5.4rem); }
 .b2b-hero__content p { max-width: 31rem; font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.55rem); font-style: italic; line-height: 1.35; }
 .b2b-hero .button { margin-top: .75rem; background: transparent; color: #fff; border-color: rgba(255,255,255,.8); }
-.b2b-sense { padding: clamp(4rem, 8vw, 7rem) 0; }
+.b2b-sense { padding: var(--b2b-section-space) 0; }
 .b2b-sense__grid { display: grid; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .b2b-sense__media { aspect-ratio: 3/2; overflow: hidden; }
 .b2b-sense__media img { width: 100%; height: 100%; object-fit: cover; }
 .b2b-sense__copy { max-width: 36rem; }
-.b2b-spaces { padding: 1rem 0 clamp(4rem, 8vw, 7rem); }
+.b2b-spaces { padding: .75rem 0 var(--b2b-section-space); }
 .b2b-heading-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; text-align: center; }
 .b2b-heading-row::before, .b2b-heading-row::after { content: ''; height: 1px; flex: 1; background: var(--b2b-gold); }
 .b2b-heading-row h2 { margin: 0; font-size: 1rem; letter-spacing: .25em; text-transform: uppercase; white-space: nowrap; }
 .b2b-spaces__grid { display: grid; gap: 1.5rem; }
 .b2b-space-card__media { aspect-ratio: 4/3; overflow: hidden; background: var(--b2b-warm); }
-.b2b-space-card__open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.b2b-space-card__open, .b2b-craft-card__open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .b2b-space-card__media img { width: 100%; height: 100%; object-fit: cover; }
-.b2b-space-card__open:focus-visible { outline: 3px solid var(--b2b-bronze); outline-offset: 3px; }
+.b2b-space-card__open:focus-visible, .b2b-craft-card__open:focus-visible { outline: 3px solid var(--b2b-bronze); outline-offset: 3px; }
 .b2b-space-card h3 { margin: .8rem 0 .3rem; font-size: 1.35rem; line-height: 1; }
 .b2b-space-card p { font-family: var(--font-heading); font-style: italic; line-height: 1.35; }
 .b2b-space-lightbox { width: auto; max-width: 96vw; max-height: 94vh; margin: auto; padding: 3.75rem 1rem 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; overflow: visible; background: #171513; color: #fff; }
@@ -43,7 +44,7 @@
 .b2b-space-lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .b2b-space-lightbox__content { display: grid; place-items: center; }
 .b2b-space-lightbox__content img { display: block; width: auto; max-width: min(90vw, 1500px); height: auto; max-height: calc(94vh - 5rem); object-fit: contain; }
-.b2b-craft { padding: clamp(3.5rem, 7vw, 6rem) 0; border-block: 1px solid color-mix(in srgb, var(--b2b-gold), transparent 45%); background: #fbf8f3; }
+.b2b-craft { padding: var(--b2b-section-space) 0; border-block: 1px solid color-mix(in srgb, var(--b2b-gold), transparent 45%); background: #fbf8f3; }
 .b2b-craft__intro { margin-bottom: 2rem; text-align: center; }
 .b2b-craft__grid { display: grid; gap: 1.5rem; }
 .b2b-craft-card { text-align: center; }
@@ -53,7 +54,7 @@
 .b2b-craft-card__text { max-width: 28rem; margin: .75rem auto 0; font-size: .9rem; line-height: 1.55; }
 .b2b-craft-card__text p { margin: 0; }
 .b2b-craft__note { max-width: 62rem; margin: 1.5rem auto 0; text-align: center; font-family: var(--font-heading); font-style: italic; }
-.b2b-inquiry { position: relative; padding: clamp(4rem, 8vw, 7rem) 0; overflow: hidden; color: #fff; background: #40362e; }
+.b2b-inquiry { position: relative; padding: var(--b2b-section-space) 0; overflow: hidden; color: #fff; background: #40362e; }
 .b2b-inquiry__media, .b2b-inquiry__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .b2b-inquiry::after { content: ''; position: absolute; inset: 0; background: rgba(27,22,18,.64); }
 .b2b-inquiry__grid { position: relative; z-index: 1; display: grid; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -83,6 +84,7 @@
 }
 @media (min-width: 1050px) { .b2b-spaces__grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media (max-width: 749px) {
+  .b2b-page { --b2b-section-space: 2.25rem; }
   .b2b-hero { min-height: 0; display: block; }
   .b2b-hero__media { position: relative; aspect-ratio: 16 / 9; }
   .b2b-hero::after { content: none; }

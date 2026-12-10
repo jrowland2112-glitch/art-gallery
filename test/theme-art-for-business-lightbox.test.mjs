@@ -5,9 +5,9 @@ import { JSDOM } from 'jsdom';
 
 const script = readFileSync(new URL('../assets/art-for-business-spaces.js', import.meta.url), 'utf8');
 
-test('Spaces We Serve lightbox opens, closes, and returns focus', () => {
+test('Art for Business image lightbox opens, closes, and returns focus', () => {
   const dom = new JSDOM(`
-    <section data-b2b-spaces-section>
+    <section data-b2b-lightbox-section>
       <button data-b2b-lightbox-open data-b2b-lightbox-src="https://example.com/large.jpg" data-b2b-lightbox-alt="Hotels &amp; Resorts"></button>
     </section>
     <dialog data-b2b-lightbox>

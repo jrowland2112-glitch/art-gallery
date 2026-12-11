@@ -52,7 +52,8 @@ h1, h2, h3 { font-weight: 400; }
   .site-header--with-cutoff .site-header__logo img { width: min(var(--logo-width, 280px), 48vw); }
   .site-header--with-cutoff .site-header__shipping-cutoff {
     grid-column: 1 / -1; grid-row: 2; flex-direction: row; gap: 0.25rem;
-    max-width: none; justify-self: center; font-size: clamp(0.58rem, 2.2vw, 0.68rem); text-align: center;
+    width: 100%; max-width: none; justify-content: center; justify-self: stretch;
+    font-size: clamp(0.48rem, 1.8vw, 0.62rem); letter-spacing: 0; text-align: center; white-space: nowrap;
   }
   .site-header__shipping-cutoff-heading::after { content: " —"; }
 }

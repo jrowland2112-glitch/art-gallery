@@ -87,6 +87,7 @@ test('homepage gallery announcement sits between the slideshow and Field Journal
   assert.match(styles, /\.gallery-announcement__heading\s*\{[^}]*font-weight:\s*700;/);
   assert.match(styles, /\.gallery-announcement__message\s*\{[^}]*max-width:\s*none;/);
   assert.match(styles, /padding:\s*clamp\(0\.65rem,\s*1\.25vw,\s*1\.1rem\)/);
+  assert.match(styles, /\.gallery-announcement__heading\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*1\s*\/\s*span\s*2;/s);
   assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.gallery-announcement\s*\{[^}]*grid-template-columns:\s*1fr;/);
 });
 

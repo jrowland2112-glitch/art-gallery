@@ -60,6 +60,8 @@ test('Art That Transcends shows product titles and the framed-print starting pri
   assert.match(section, /class="art-transcends__title"/);
   assert.match(section, /class="art-transcends__price"/);
   assert.match(styles, /\.art-transcends__caption\s*\{/);
+  assert.match(styles, /\.art-transcends__price\s*\{[^}]*font-style:\s*italic;/);
+  assert.match(styles, /\.art-transcends__tagline\s*\{[^}]*font-size:\s*clamp\(1\.35rem,\s*2\.2vw,\s*1\.8rem\);/s);
 });
 
 test('theme tooling excludes notification templates from Shopify operations', async () => {

@@ -64,7 +64,7 @@ test('Art That Transcends shows product titles and the framed-print starting pri
   assert.match(styles, /\.art-transcends__tagline\s*\{[^}]*font-size:\s*clamp\(1\.35rem,\s*2\.2vw,\s*1\.8rem\);/s);
 });
 
-test('homepage gallery announcement sits between the slideshow and Field Journal', async () => {
+test('homepage gallery announcement sits above the slideshow', async () => {
   const [section, styles, templateSource] = await Promise.all([
     text('sections/gallery-announcement.liquid'),
     text('assets/design.css'),
@@ -73,7 +73,7 @@ test('homepage gallery announcement sits between the slideshow and Field Journal
   const template = parseShopifyJson(templateSource);
   const settings = template.sections.gallery_announcement.settings;
 
-  assert.deepEqual(template.order.slice(0, 3), ['latest', 'gallery_announcement', 'journal']);
+  assert.deepEqual(template.order.slice(0, 3), ['gallery_announcement', 'latest', 'journal']);
   assert.equal(settings.finish, 'Canvas Gallery Wrap');
   assert.equal(settings.heading, 'New at the Gallery');
   assert.equal(settings.text, 'Transform your space with the striking presence of gallery-wrapped canvas. Now available for nearly every photograph in the collection.');

@@ -158,8 +158,8 @@
     }
   },
   "order": [
-    "latest",
     "gallery_announcement",
+    "latest",
     "journal",
     "art_transcends",
     "follow"

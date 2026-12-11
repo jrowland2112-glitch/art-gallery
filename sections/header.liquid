@@ -1,5 +1,9 @@
 {%- liquid
   assign menu = section.settings.menu
+  assign show_shipping_cutoff = false
+  if section.settings.show_christmas_cutoff and section.settings.christmas_cutoff_text != blank
+    assign show_shipping_cutoff = true
+  endif
 -%}
 {%- capture nav_links -%}
   {%- if section.settings.use_store_menu and menu != blank and menu.links.size > 0 -%}
@@ -19,22 +23,32 @@
   {%- endif -%}
 {%- endcapture -%}
 
-<header class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}">
+<header class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}{% if show_shipping_cutoff %} site-header--with-cutoff{% endif %}">
   <div class="page-width">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="{{ routes.root_url }}" style="--logo-width: {{ settings.logo_width }}px">
-        {%- if settings.logo != blank -%}
-          {%- assign logo_width_2x = settings.logo_width | times: 2 -%}
-          {{ settings.logo | image_url: width: logo_width_2x | image_tag: alt: shop.name }}
-        {%- else -%}
-          <img
-            src="{{ 'rowland-photography-logo.png' | asset_url }}"
-            width="912"
-            height="268"
-            alt="Rowland Photography"
-          >
+      <div class="site-header__brand">
+        <a class="site-header__logo" href="{{ routes.root_url }}" style="--logo-width: {{ settings.logo_width }}px">
+          {%- if settings.logo != blank -%}
+            {%- assign logo_width_2x = settings.logo_width | times: 2 -%}
+            {{ settings.logo | image_url: width: logo_width_2x | image_tag: alt: shop.name }}
+          {%- else -%}
+            <img
+              src="{{ 'rowland-photography-logo.png' | asset_url }}"
+              width="912"
+              height="268"
+              alt="Rowland Photography"
+            >
+          {%- endif -%}
+        </a>
+
+        {%- if show_shipping_cutoff -%}
+          <p class="site-header__shipping-cutoff">
+            {% render 'icon-holly' %}
+            <span>{{ section.settings.christmas_cutoff_text | escape }}</span>
+            {% render 'icon-holly' %}
+          </p>
         {%- endif -%}
-      </a>
+      </div>
 
       <nav class="site-header__nav" aria-label="Main">
         <ul>{{ nav_links }}</ul>
@@ -92,6 +106,9 @@
   "settings": [
     { "type": "text", "id": "wordmark_name", "label": "Logo name", "default": "Rowland", "info": "Shown in script when no logo image is uploaded (Theme settings → Logo)" },
     { "type": "text", "id": "wordmark_subtitle", "label": "Logo subtitle", "default": "Photography" },
+    { "type": "header", "content": "Christmas shipping notice" },
+    { "type": "checkbox", "id": "show_christmas_cutoff", "label": "Show Christmas shipping cutoff", "default": true },
+    { "type": "text", "id": "christmas_cutoff_text", "label": "Christmas shipping cutoff text", "default": "Christmas Shipping Cutoff is Monday, December 14th" },
     { "type": "header", "content": "Menu links", "info": "Add, rename, reorder, or remove the links on the left under Header (Menu link blocks)." },
     { "type": "checkbox", "id": "use_store_menu", "label": "Use a Shopify menu instead", "default": false, "info": "Only needed for advanced menus made in Content → Menus" },
     { "type": "link_list", "id": "menu", "label": "Shopify menu", "default": "main-menu" },

@@ -67,6 +67,17 @@
         "divider": true
       }
     },
+    "gallery_announcement": {
+      "type": "gallery-announcement",
+      "settings": {
+        "size": "40″ × 60″",
+        "finish": "Canvas Gallery Wrap",
+        "heading": "New at the Gallery",
+        "text": "Transform your space with the striking presence of gallery-wrapped canvas. Now available for nearly every photograph in the collection.",
+        "price": "$1,500",
+        "shipping": "Free Shipping"
+      }
+    },
     "journal": {
       "type": "journal-feature",
       "settings": {
@@ -147,6 +158,7 @@
     }
   },
   "order": [
+    "gallery_announcement",
     "latest",
     "journal",
     "art_transcends",

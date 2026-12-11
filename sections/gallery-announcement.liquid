@@ -1,0 +1,49 @@
+<section class="section gallery-announcement-section">
+  <div class="page-width">
+    <div class="gallery-announcement">
+      <div class="gallery-announcement__format">
+        {%- if section.settings.heading != blank -%}<h2 class="gallery-announcement__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        <span class="gallery-announcement__format-divider" aria-hidden="true"></span>
+        <div class="gallery-announcement__featured-size">
+          {%- if section.settings.size != blank -%}<p class="gallery-announcement__size">{{ section.settings.size | escape }}</p>{%- endif -%}
+          {%- if section.settings.finish != blank -%}<p class="gallery-announcement__finish">{{ section.settings.finish | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+
+      <span class="gallery-announcement__divider" aria-hidden="true"></span>
+
+      <div class="gallery-announcement__message">
+        {%- if section.settings.text != blank -%}
+          {%- capture collection_link -%}<a href="{{ routes.all_products_collection_url }}">collection</a>{%- endcapture -%}
+          <p class="gallery-announcement__text">{{ section.settings.text | escape | replace: 'collection', collection_link }}</p>
+        {%- endif -%}
+        {%- if section.settings.price != blank or section.settings.shipping != blank -%}
+          <p class="gallery-announcement__offer">
+            {%- if section.settings.price != blank -%}<span>{{ section.settings.price | escape }}</span>{%- endif -%}
+            {%- if section.settings.shipping != blank -%}
+              <span class="gallery-announcement__shipping-prefix">with</span>
+              <strong class="gallery-announcement__shipping">{{ section.settings.shipping | escape }}</strong>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gallery announcement",
+  "settings": [
+    { "type": "text", "id": "size", "label": "Featured size", "default": "40″ × 60″" },
+    { "type": "text", "id": "finish", "label": "Print finish", "default": "Canvas Gallery Wrap" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New at the Gallery" },
+    { "type": "textarea", "id": "text", "label": "Message", "default": "Transform your space with the striking presence of gallery-wrapped canvas. Now available for nearly every photograph in the collection." },
+    { "type": "text", "id": "price", "label": "Price", "default": "$1,500" },
+    { "type": "text", "id": "shipping", "label": "Shipping message", "default": "Free Shipping" }
+  ],
+  "presets": [
+    { "name": "Gallery announcement" }
+  ]
+}
+{% endschema %}

@@ -47,6 +47,23 @@ test('homepage slideshow shows the paper-print starting price beside each subtit
   assert.match(styles, /\.slideshow__price-note\s*\{[^}]*font-style:\s*italic;/);
 });
 
+test('Art That Transcends shows product titles and the framed-print starting price', async () => {
+  const [section, styles, templateSource] = await Promise.all([
+    text('sections/art-transcends.liquid'),
+    text('assets/design.css'),
+    text('templates/index.json'),
+  ]);
+  const template = parseShopifyJson(templateSource);
+
+  assert.equal(template.sections.art_transcends.settings.price_line, '12x18 Gallery Frame and Mat starting at $245');
+  assert.match(section, /block\.settings\.title \| default: featured_product\.title/);
+  assert.match(section, /class="art-transcends__title"/);
+  assert.match(section, /class="art-transcends__price"/);
+  assert.match(styles, /\.art-transcends__caption\s*\{/);
+  assert.match(styles, /\.art-transcends__price\s*\{[^}]*font-style:\s*italic;/);
+  assert.match(styles, /\.art-transcends__tagline\s*\{[^}]*font-size:\s*clamp\(1\.35rem,\s*2\.2vw,\s*1\.8rem\);/s);
+});
+
 test('theme tooling excludes notification templates from Shopify operations', async () => {
   const shopifyIgnore = await text('.shopifyignore');
   const themeCheck = await text('.theme-check.yml');

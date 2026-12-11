@@ -2,9 +2,12 @@
   <div class="page-width">
     <div class="gallery-announcement">
       <div class="gallery-announcement__format">
-        {%- if section.settings.size != blank -%}<p class="gallery-announcement__size">{{ section.settings.size | escape }}</p>{%- endif -%}
-        {%- if section.settings.finish != blank -%}<p class="gallery-announcement__finish">{{ section.settings.finish | escape }}</p>{%- endif -%}
         {%- if section.settings.heading != blank -%}<h2 class="gallery-announcement__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        <span class="gallery-announcement__format-divider" aria-hidden="true"></span>
+        <div class="gallery-announcement__featured-size">
+          {%- if section.settings.size != blank -%}<p class="gallery-announcement__size">{{ section.settings.size | escape }}</p>{%- endif -%}
+          {%- if section.settings.finish != blank -%}<p class="gallery-announcement__finish">{{ section.settings.finish | escape }}</p>{%- endif -%}
+        </div>
       </div>
 
       <span class="gallery-announcement__divider" aria-hidden="true"></span>

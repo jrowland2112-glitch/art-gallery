@@ -153,7 +153,8 @@ h1, h2, h3 { font-weight: 400; }
 }
 .gallery-announcement__format { text-align: center; }
 .gallery-announcement__size { margin: 0; font-family: var(--font-heading); font-size: clamp(2.25rem, 4.2vw, 3.5rem); line-height: 0.9; white-space: nowrap; }
-.gallery-announcement__heading { margin: 0.55rem 0 0; color: var(--color-highlight); font-family: var(--font-body); font-size: clamp(0.9rem, 1.3vw, 1.1rem); font-weight: 700; letter-spacing: 0.16em; line-height: 1.2; text-transform: uppercase; }
+.gallery-announcement__finish { margin: 0.4rem 0 0; font-family: var(--font-heading); font-size: clamp(1rem, 1.5vw, 1.25rem); font-style: italic; line-height: 1.15; }
+.gallery-announcement__heading { margin: 0.45rem 0 0; color: var(--color-highlight); font-family: var(--font-body); font-size: clamp(0.9rem, 1.3vw, 1.1rem); font-weight: 700; letter-spacing: 0.16em; line-height: 1.2; text-transform: uppercase; }
 .gallery-announcement__divider { align-self: stretch; width: 1px; background: rgba(255, 255, 255, 0.28); }
 .gallery-announcement__message { max-width: none; }
 .gallery-announcement__text { margin: 0; font-family: var(--font-heading); font-size: clamp(0.95rem, 1.35vw, 1.15rem); line-height: 1.35; }

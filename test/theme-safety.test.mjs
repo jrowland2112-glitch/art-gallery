@@ -43,8 +43,11 @@ test('header shows the editable Christmas shipping cutoff beside the logo', asyn
   assert.match(header, /show_christmas_cutoff/);
   assert.match(header, /"default": "Christmas Shipping Cutoff"/);
   assert.match(header, /"default": "Monday December 14th"/);
+  assert.match(header, /"default": "Christmas Shipping Cutoff 12\/14\/26"/);
   assert.doesNotMatch(header, /icon-holly/);
   assert.match(styles, /\.site-header__shipping-cutoff\s*\{[^}]*color:\s*#a32626;/s);
+  assert.match(header, /class="site-header__shipping-cutoff-mobile-bar"/);
+  assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.site-header__shipping-cutoff-mobile-bar\s*\{[^}]*display:\s*block;[^}]*width:\s*100vw;/s);
 });
 
 test('homepage slideshow shows the paper-print starting price beside each subtitle', async () => {

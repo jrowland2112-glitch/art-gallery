@@ -45,6 +45,7 @@ test('header shows the editable Christmas shipping cutoff beside the logo', asyn
   assert.match(header, /"default": "Monday December 14th"/);
   assert.doesNotMatch(header, /icon-holly/);
   assert.match(styles, /\.site-header__shipping-cutoff\s*\{[^}]*color:\s*#a32626;/s);
+  assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.site-header--with-cutoff \.site-header__brand\s*\{[^}]*flex-direction:\s*column;/s);
 });
 
 test('homepage slideshow shows the paper-print starting price beside each subtitle', async () => {

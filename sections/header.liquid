@@ -102,6 +102,9 @@
       </div>
     </div>
   </div>
+  {%- if show_shipping_cutoff and section.settings.christmas_cutoff_mobile_text != blank -%}
+    <p class="site-header__shipping-cutoff-mobile-bar">{{ section.settings.christmas_cutoff_mobile_text | escape }}</p>
+  {%- endif -%}
 </header>
 
 {% schema %}

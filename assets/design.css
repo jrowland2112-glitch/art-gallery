@@ -22,6 +22,7 @@ h1, h2, h3 { font-weight: 400; }
 .site-header__shipping-cutoff-heading { white-space: nowrap; }
 .site-header__shipping-cutoff-date { white-space: nowrap; }
 .site-header__shipping-cutoff-mobile { display: none; }
+.site-header__shipping-cutoff-mobile-bar { display: none; }
 .site-header__nav { justify-self: end; }
 .site-header__nav a,
 .site-header__icons a { text-transform: none; letter-spacing: 0; font-size: 1.08rem; }
@@ -47,18 +48,15 @@ h1, h2, h3 { font-weight: 400; }
   .site-header__icons { margin-left: 0; }
 }
 @media (max-width: 749px) {
-  .site-header--with-cutoff .site-header__inner { grid-template-rows: auto auto; padding-block: 0.45rem; }
-  .site-header--with-cutoff .site-header__brand { display: contents; }
-  .site-header--with-cutoff .site-header__logo { grid-column: 1; grid-row: 1; }
+  .site-header--with-cutoff .site-header__inner { border-bottom: 0; }
   .site-header--with-cutoff .site-header__logo img { width: min(var(--logo-width, 280px), 48vw); }
-  .site-header--with-cutoff .site-header__shipping-cutoff {
-    grid-column: 1 / -1; grid-row: 2; flex-direction: row; gap: 0.25rem;
-    width: 100%; max-width: none; justify-content: center; justify-self: stretch;
-    font-size: clamp(0.58rem, 2.2vw, 0.68rem); letter-spacing: 0; text-align: center; white-space: nowrap;
+  .site-header--with-cutoff .site-header__shipping-cutoff { display: none; }
+  .site-header__shipping-cutoff-mobile-bar {
+    display: block; width: 100vw; margin: 0; padding: 0.2rem var(--page-margin) 0.35rem;
+    border-bottom: 1px solid var(--color-border); color: #a32626;
+    font-size: clamp(0.58rem, 2.2vw, 0.68rem); font-weight: 700;
+    line-height: 1.2; text-align: center; white-space: nowrap;
   }
-  .site-header__shipping-cutoff-heading,
-  .site-header__shipping-cutoff-date { display: none; }
-  .site-header__shipping-cutoff-mobile { display: inline; }
 }
 
 .wordmark { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }

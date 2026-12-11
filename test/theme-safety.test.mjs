@@ -86,9 +86,11 @@ test('homepage gallery announcement sits between the slideshow and Field Journal
   assert.match(section, /class="gallery-announcement__finish"/);
   assert.match(styles, /\.gallery-announcement\s*\{[^}]*background:\s*#1f1b18;/s);
   assert.match(styles, /\.gallery-announcement__message\s*\{[^}]*max-width:\s*none;/);
-  assert.match(styles, /padding:\s*clamp\(0\.65rem,\s*1\.25vw,\s*1\.1rem\)/);
+  assert.match(styles, /--gallery-gold:\s*#d4b483;/);
+  assert.match(styles, /--gallery-champagne:\s*#e5c99b;/);
+  assert.match(styles, /--gallery-ivory:\s*#f2ede4;/);
   assert.match(section, /gallery-announcement__heading[\s\S]*gallery-announcement__format-divider[\s\S]*gallery-announcement__featured-size/);
-  assert.match(styles, /\.gallery-announcement__format\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.9fr\)\s*1px\s*minmax\(0,\s*1\.1fr\)/s);
+  assert.match(styles, /\.gallery-announcement__format\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*1px\s*minmax\(0,\s*1fr\)/s);
   assert.match(styles, /\.gallery-announcement__heading\s*\{[^}]*font-size:\s*clamp\(1\.1rem,\s*1\.65vw,\s*1\.45rem\);[^}]*font-weight:\s*800;/s);
   assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.gallery-announcement\s*\{[^}]*grid-template-columns:\s*1fr;/);
 });

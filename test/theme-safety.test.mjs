@@ -76,9 +76,11 @@ test('homepage gallery announcement sits between the slideshow and Field Journal
   assert.deepEqual(template.order.slice(0, 3), ['latest', 'gallery_announcement', 'journal']);
   assert.equal(settings.finish, 'Gallery Wrap');
   assert.equal(settings.heading, 'New at the Gallery');
-  assert.equal(settings.text, 'Make a bold, room-grabbing statement with dramatic Gallery-wrap canvas, now offered on nearly every image in the collection.');
+  assert.equal(settings.text, 'Transform your space with the striking presence of gallery-wrapped canvas. Now available for nearly every photograph in the collection, with select pieces offered in dramatic 40 × 60-inch formats.');
   assert.equal(settings.price, '$1,500');
-  assert.equal(settings.shipping, 'with Free Shipping');
+  assert.equal(settings.shipping, 'Free Shipping');
+  assert.match(section, /gallery-announcement__shipping-prefix[^>]*>with</);
+  assert.match(section, /<strong class="gallery-announcement__shipping">/);
   assert.match(section, /"presets":\s*\[/);
   assert.match(section, /class="gallery-announcement__finish"/);
   assert.match(styles, /\.gallery-announcement\s*\{[^}]*background:\s*#1f1b18;/s);

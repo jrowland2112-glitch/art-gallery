@@ -33,6 +33,20 @@ test('brand favicon has a theme asset fallback', async () => {
   assert.match(themeLayout, /rowland-photography-favicon\.png/);
 });
 
+test('header shows the editable Christmas shipping cutoff beside the logo', async () => {
+  const [header, styles] = await Promise.all([
+    text('sections/header.liquid'),
+    text('assets/design.css'),
+  ]);
+
+  assert.match(header, /class="site-header__brand"/);
+  assert.match(header, /show_christmas_cutoff/);
+  assert.match(header, /"default": "Christmas Shipping Cutoff"/);
+  assert.match(header, /"default": "Monday December 14th"/);
+  assert.doesNotMatch(header, /icon-holly/);
+  assert.match(styles, /\.site-header__shipping-cutoff\s*\{[^}]*color:\s*#a32626;/s);
+});
+
 test('homepage slideshow shows the paper-print starting price beside each subtitle', async () => {
   const [section, styles, templateSource] = await Promise.all([
     text('sections/slideshow.liquid'),

@@ -46,11 +46,15 @@ h1, h2, h3 { font-weight: 400; }
   .site-header__icons { margin-left: 0; }
 }
 @media (max-width: 749px) {
-  .site-header--with-cutoff .site-header__brand { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+  .site-header--with-cutoff .site-header__inner { grid-template-rows: auto auto; padding-block: 0.45rem; }
+  .site-header--with-cutoff .site-header__brand { display: contents; }
+  .site-header--with-cutoff .site-header__logo { grid-column: 1; grid-row: 1; }
   .site-header--with-cutoff .site-header__logo img { width: min(var(--logo-width, 280px), 48vw); }
   .site-header--with-cutoff .site-header__shipping-cutoff {
-    align-items: flex-start; max-width: none; font-size: clamp(0.58rem, 2.2vw, 0.68rem); text-align: left;
+    grid-column: 1 / -1; grid-row: 2; flex-direction: row; gap: 0.25rem;
+    max-width: none; justify-self: center; font-size: clamp(0.58rem, 2.2vw, 0.68rem); text-align: center;
   }
+  .site-header__shipping-cutoff-heading::after { content: " —"; }
 }
 
 .wordmark { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }

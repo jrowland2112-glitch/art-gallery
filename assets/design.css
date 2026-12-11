@@ -144,7 +144,7 @@ h1, h2, h3 { font-weight: 400; }
 .slideshow__dots button[aria-current="true"] { background: var(--color-highlight); }
 
 /* ---------- Gallery announcement ---------- */
-.gallery-announcement-section { --section-pad: clamp(1rem, 2vw, 1.75rem); padding-top: 0; }
+.gallery-announcement-section { --section-pad: clamp(1rem, 2vw, 1.75rem); padding-top: clamp(0.65rem, 1.2vw, 1rem); }
 .gallery-announcement {
   --gallery-gold: #d4b483;
   display: grid; grid-template-columns: minmax(24rem, 1.1fr) 1px minmax(0, 1.35fr);

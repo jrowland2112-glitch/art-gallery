@@ -88,6 +88,7 @@ test('homepage gallery announcement sits above the slideshow', async () => {
   assert.match(styles, /\.gallery-announcement\s*\{[^}]*background:\s*#1f1b18;/s);
   assert.match(styles, /\.gallery-announcement__message\s*\{[^}]*max-width:\s*none;/);
   assert.match(styles, /--gallery-gold:\s*#d4b483;/);
+  assert.match(styles, /\.gallery-announcement-section\s*\{[^}]*padding-top:\s*clamp\(0\.65rem,\s*1\.2vw,\s*1rem\);/s);
   assert.doesNotMatch(styles, /\.gallery-announcement[^}]*var\(--color-highlight\)/s);
   assert.match(section, /gallery-announcement__heading[\s\S]*gallery-announcement__format-divider[\s\S]*gallery-announcement__featured-size/);
   assert.match(styles, /\.gallery-announcement__format\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.9fr\)\s*1px\s*minmax\(0,\s*1\.1fr\)/s);

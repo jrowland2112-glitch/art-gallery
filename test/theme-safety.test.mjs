@@ -34,17 +34,16 @@ test('brand favicon has a theme asset fallback', async () => {
 });
 
 test('header shows the editable Christmas shipping cutoff beside the logo', async () => {
-  const [header, holly, styles] = await Promise.all([
+  const [header, styles] = await Promise.all([
     text('sections/header.liquid'),
-    text('snippets/icon-holly.liquid'),
     text('assets/design.css'),
   ]);
 
   assert.match(header, /class="site-header__brand"/);
   assert.match(header, /show_christmas_cutoff/);
-  assert.match(header, /Christmas Shipping Cutoff is Monday, December 14th/);
-  assert.equal((header.match(/render 'icon-holly'/g) || []).length, 2);
-  assert.match(holly, /site-header__holly-berry/);
+  assert.match(header, /"default": "Christmas Shipping Cutoff"/);
+  assert.match(header, /"default": "Monday December 14th"/);
+  assert.doesNotMatch(header, /icon-holly/);
   assert.match(styles, /\.site-header__shipping-cutoff\s*\{[^}]*color:\s*#a32626;/s);
 });
 

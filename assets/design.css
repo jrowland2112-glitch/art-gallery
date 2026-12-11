@@ -13,15 +13,14 @@ h1, h2, h3 { font-weight: 400; }
 .site-header__logo img { display: block; max-height: 5.25rem; object-fit: contain; mix-blend-mode: multiply; }
 .site-header__brand { display: flex; align-items: center; gap: clamp(0.8rem, 1.5vw, 1.25rem); min-width: 0; }
 .site-header__shipping-cutoff {
-  display: flex; align-items: center; justify-content: center; gap: 0.3rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05rem;
   max-width: 11rem; margin: 0; color: #a32626;
   font-size: clamp(0.62rem, 0.75vw, 0.72rem); font-weight: 700;
   letter-spacing: 0.015em; line-height: 1.25; text-align: center;
 }
 .site-header__shipping-cutoff span { min-width: 0; }
-.site-header__holly { flex: 0 0 auto; width: 1rem; height: 0.75rem; overflow: visible; }
-.site-header__holly-leaf { fill: #456b3f; }
-.site-header__holly-berry { fill: #b3262e; }
+.site-header__shipping-cutoff-heading { white-space: nowrap; }
+.site-header__shipping-cutoff-date { white-space: nowrap; }
 .site-header__nav { justify-self: end; }
 .site-header__nav a,
 .site-header__icons a { text-transform: none; letter-spacing: 0; font-size: 1.08rem; }
@@ -44,7 +43,6 @@ h1, h2, h3 { font-weight: 400; }
   .site-header__logo img { width: min(var(--logo-width, 280px), 60vw); max-height: 4.5rem; }
   .site-header--with-cutoff .site-header__logo img { width: min(var(--logo-width, 280px), 42vw); }
   .site-header__shipping-cutoff { max-width: 9rem; font-size: clamp(0.56rem, 2vw, 0.66rem); }
-  .site-header__holly { width: 0.8rem; height: 0.65rem; }
   .site-header__icons { margin-left: 0; }
 }
 

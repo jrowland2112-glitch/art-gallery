@@ -14,7 +14,7 @@
 
       <div class="gallery-announcement__message">
         {%- if section.settings.text != blank -%}
-          {%- capture collection_link -%}<a href="{{ routes.all_products_collection_url }}">collection</a>{%- endcapture -%}
+          {%- capture collection_link -%}<a href="{{ routes.all_products_collection_url }}">GALLERY</a>{%- endcapture -%}
           <p class="gallery-announcement__text">{{ section.settings.text | escape | replace: 'collection', collection_link }}</p>
         {%- endif -%}
         {%- if section.settings.price != blank or section.settings.shipping != blank -%}

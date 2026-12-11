@@ -98,7 +98,7 @@ test('homepage gallery announcement sits above the slideshow', async () => {
   assert.equal(settings.shipping, 'Free Shipping');
   assert.match(section, /gallery-announcement__shipping-prefix[^>]*>with</);
   assert.match(section, /<strong class="gallery-announcement__shipping">/);
-  assert.match(section, /<a href="\{\{ routes\.all_products_collection_url \}\}">collection<\/a>/);
+  assert.match(section, /<a href="\{\{ routes\.all_products_collection_url \}\}">GALLERY<\/a>/);
   assert.match(styles, /\.gallery-announcement__text a\s*\{[^}]*text-transform:\s*uppercase;/s);
   assert.match(section, /"presets":\s*\[/);
   assert.match(section, /class="gallery-announcement__finish"/);

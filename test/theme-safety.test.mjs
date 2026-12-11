@@ -64,6 +64,25 @@ test('Art That Transcends shows product titles and the framed-print starting pri
   assert.match(styles, /\.art-transcends__tagline\s*\{[^}]*font-size:\s*clamp\(1\.35rem,\s*2\.2vw,\s*1\.8rem\);/s);
 });
 
+test('homepage gallery announcement sits between the slideshow and Field Journal', async () => {
+  const [section, styles, templateSource] = await Promise.all([
+    text('sections/gallery-announcement.liquid'),
+    text('assets/design.css'),
+    text('templates/index.json'),
+  ]);
+  const template = parseShopifyJson(templateSource);
+  const settings = template.sections.gallery_announcement.settings;
+
+  assert.deepEqual(template.order.slice(0, 3), ['latest', 'gallery_announcement', 'journal']);
+  assert.equal(settings.heading, 'New at the Gallery');
+  assert.equal(settings.text, 'Make a bold, room-grabbing statement with dramatic Gallery-wrap canvas, now offered on nearly every image in the collection.');
+  assert.equal(settings.price, '$1,500');
+  assert.equal(settings.shipping, 'with Free Shipping');
+  assert.match(section, /"presets":\s*\[/);
+  assert.match(styles, /\.gallery-announcement\s*\{[^}]*background:\s*#1f1b18;/s);
+  assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.gallery-announcement\s*\{[^}]*grid-template-columns:\s*1fr;/);
+});
+
 test('theme tooling excludes notification templates from Shopify operations', async () => {
   const shopifyIgnore = await text('.shopifyignore');
   const themeCheck = await text('.theme-check.yml');

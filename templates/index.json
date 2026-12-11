@@ -67,6 +67,16 @@
         "divider": true
       }
     },
+    "gallery_announcement": {
+      "type": "gallery-announcement",
+      "settings": {
+        "size": "40″ × 60″",
+        "heading": "New at the Gallery",
+        "text": "Make a bold, room-grabbing statement with dramatic Gallery-wrap canvas, now offered on nearly every image in the collection.",
+        "price": "$1,500",
+        "shipping": "with Free Shipping"
+      }
+    },
     "journal": {
       "type": "journal-feature",
       "settings": {
@@ -148,6 +158,7 @@
   },
   "order": [
     "latest",
+    "gallery_announcement",
     "journal",
     "art_transcends",
     "follow"

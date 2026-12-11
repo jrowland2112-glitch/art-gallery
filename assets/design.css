@@ -147,20 +147,20 @@ h1, h2, h3 { font-weight: 400; }
 .gallery-announcement-section { --section-pad: clamp(1rem, 2vw, 1.75rem); padding-top: 0; }
 .gallery-announcement {
   display: grid; grid-template-columns: minmax(13rem, 0.85fr) 1px minmax(0, 1.35fr);
-  align-items: center; gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  padding: clamp(1.35rem, 2.5vw, 2.25rem) clamp(1.5rem, 4vw, 4rem);
+  align-items: center; gap: clamp(1.25rem, 3vw, 3rem);
+  padding: clamp(0.9rem, 1.7vw, 1.5rem) clamp(1.5rem, 4vw, 4rem);
   background: #1f1b18; color: #fff;
 }
 .gallery-announcement__format { text-align: center; }
-.gallery-announcement__size { margin: 0; font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95; white-space: nowrap; }
-.gallery-announcement__heading { margin: 0.85rem 0 0; color: var(--color-highlight); font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.28em; line-height: 1.3; text-transform: uppercase; }
+.gallery-announcement__size { margin: 0; font-family: var(--font-heading); font-size: clamp(2.25rem, 4.2vw, 3.5rem); line-height: 0.9; white-space: nowrap; }
+.gallery-announcement__heading { margin: 0.55rem 0 0; color: var(--color-highlight); font-family: var(--font-body); font-size: clamp(0.9rem, 1.3vw, 1.1rem); font-weight: 700; letter-spacing: 0.16em; line-height: 1.2; text-transform: uppercase; }
 .gallery-announcement__divider { align-self: stretch; width: 1px; background: rgba(255, 255, 255, 0.28); }
-.gallery-announcement__message { max-width: 34rem; }
-.gallery-announcement__text { margin: 0; font-family: var(--font-heading); font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.4; }
+.gallery-announcement__message { max-width: none; }
+.gallery-announcement__text { margin: 0; font-family: var(--font-heading); font-size: clamp(0.95rem, 1.35vw, 1.15rem); line-height: 1.35; }
 .gallery-announcement__offer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; margin: 0.65rem 0 0; font-family: var(--font-heading); font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; }
 .gallery-announcement__offer em { color: var(--color-highlight); font-size: 0.62em; }
 @media (max-width: 749px) {
-  .gallery-announcement { grid-template-columns: 1fr; gap: 1.15rem; padding: 1.5rem 1.25rem; text-align: center; }
+  .gallery-announcement { grid-template-columns: 1fr; gap: 0.85rem; padding: 1.1rem 1.25rem; text-align: center; }
   .gallery-announcement__divider { width: 100%; height: 1px; }
   .gallery-announcement__message { max-width: none; }
   .gallery-announcement__offer { justify-content: center; }

@@ -82,6 +82,7 @@ test('homepage gallery announcement sits between the slideshow and Field Journal
   assert.match(section, /gallery-announcement__shipping-prefix[^>]*>with</);
   assert.match(section, /<strong class="gallery-announcement__shipping">/);
   assert.match(section, /<a href="\{\{ routes\.all_products_collection_url \}\}">collection<\/a>/);
+  assert.match(styles, /\.gallery-announcement__text a\s*\{[^}]*text-transform:\s*uppercase;/s);
   assert.match(section, /"presets":\s*\[/);
   assert.match(section, /class="gallery-announcement__finish"/);
   assert.match(styles, /\.gallery-announcement\s*\{[^}]*background:\s*#1f1b18;/s);

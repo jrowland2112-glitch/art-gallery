@@ -28,6 +28,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'christine-falls',
     'close-up-mill-10-20-26',
     'columns-of-commerce',
+    'conviction',
     'couple-under-sunset-robert-moses-2-21-26',
     'dance-of-the-banff-birches',
     'democrat-point-bw',
@@ -86,6 +87,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['christine-falls'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['close-up-mill-10-20-26'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['columns-of-commerce'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['conviction'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['couple-under-sunset-robert-moses-2-21-26'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['river-hdr'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['reeds-against-sky'][2], GALLERY_WRAP_40X60);
@@ -159,6 +161,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['christine-falls'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['close-up-mill-10-20-26'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['columns-of-commerce'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['conviction'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['couple-under-sunset-robert-moses-2-21-26'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['river-hdr'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['reeds-against-sky'].slice(0, 2), PAPER_PRINT_12X18);

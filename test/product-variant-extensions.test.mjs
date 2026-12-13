@@ -21,6 +21,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'bass-harbor-lighthouse',
     'bear-in-water-looking-at-me-vertical-for-frame',
     'bermuda-sunset',
+    'between-the-sun-and-moon',
     'bird-on-pier-color',
     'brooklyn-bridge-wires',
     'canoes-on-lake-moraine',
@@ -81,6 +82,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['bass-harbor-lighthouse'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['bear-in-water-looking-at-me-vertical-for-frame'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['bermuda-sunset'][2], GALLERY_WRAP_40X60);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['between-the-sun-and-moon'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['brooklyn-bridge-wires'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['capitola-wharf'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['christine-falls'][2], GALLERY_WRAP_40X60);
@@ -154,6 +156,7 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['bass-harbor-lighthouse'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['bear-in-water-looking-at-me-vertical-for-frame'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['bermuda-sunset'].slice(0, 2), PAPER_PRINT_12X18);
+  assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['between-the-sun-and-moon'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['brooklyn-bridge-wires'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['capitola-wharf'].slice(0, 2), PAPER_PRINT_12X18);
   assert.deepEqual(PRODUCT_VARIANT_EXTENSIONS['christine-falls'].slice(0, 2), PAPER_PRINT_12X18);

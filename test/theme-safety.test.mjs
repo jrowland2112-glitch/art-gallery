@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('Just Released product badge remains limited to the four approved products', async () => {
+test('Just Released product badge remains limited to the five approved products', async () => {
   const product = await readFile(new URL('../sections/product.liquid', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../assets/design.css', import.meta.url), 'utf8');
-  assert.match(product, /flower-fire,small-against-eternity,where-the-light-finds-the-sea,stillness-and-motion/);
+  assert.match(product, /flower-fire,small-against-eternity,where-the-light-finds-the-sea,stillness-and-motion,a-familiar-light/);
   assert.match(product, /<span class="product__release-badge">Just Released<\/span>/);
   assert.match(styles, /\.product__release-badge\s*\{/);
 });

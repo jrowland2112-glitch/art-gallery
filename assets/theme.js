@@ -962,7 +962,7 @@
       var finishNote = root.querySelector('[data-finish-note]');
       if (finishNote) {
         finishNote.textContent = isPaper
-          ? 'The full photograph is preserved with at least a 1/2-inch white border for easier matting and framing.'
+          ? 'The full photograph is preserved with an approximately ⅜-inch or wider white border for easier matting and framing.'
           : finishNote.dataset.defaultNote;
       }
     }

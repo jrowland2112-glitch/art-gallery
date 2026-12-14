@@ -52,6 +52,7 @@ export const PAPER_PRINT_12X18 = Object.freeze([
 ]);
 
 export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
+  'a-familiar-light': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'a-garden-forged-in-fire': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'galadriel-s-path': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'times-square': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),

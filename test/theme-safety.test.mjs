@@ -64,6 +64,21 @@ test('homepage slideshow shows the paper-print starting price beside each subtit
   assert.match(styles, /\.slideshow__price-note\s*\{[^}]*font-style:\s*italic;/);
 });
 
+test('homepage slideshow leads with A Familiar Light and its Montauk location', async () => {
+  const template = parseShopifyJson(await text('templates/index.json'));
+  const slideshow = template.sections.latest;
+  const firstBlockId = slideshow.block_order[0];
+  const firstSlide = slideshow.blocks[firstBlockId].settings;
+
+  assert.equal(firstBlockId, 'a_familiar_light');
+  assert.equal(firstSlide.image, 'shopify://shop_images/a-familiar-light-12b97dc80f6c.jpg');
+  assert.equal(firstSlide.badge, 'Just Released');
+  assert.equal(firstSlide.title, 'A Familiar Light');
+  assert.equal(firstSlide.subtitle, 'Montauk Point, Long Island');
+  assert.equal(firstSlide.link, 'shopify://products/a-familiar-light');
+  assert.equal(slideshow.settings.price_note, '| Paper Prints starting at $75.00');
+});
+
 test('Art That Transcends shows product titles and the framed-print starting price', async () => {
   const [section, styles, templateSource] = await Promise.all([
     text('sections/art-transcends.liquid'),

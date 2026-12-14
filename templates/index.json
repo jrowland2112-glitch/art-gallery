@@ -12,14 +12,14 @@
     "latest": {
       "type": "slideshow",
       "blocks": {
-        "flower_fire": {
+        "a_familiar_light": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/flower-fire-7042d9e4dc1d.jpg",
+            "image": "shopify://shop_images/a-familiar-light-12b97dc80f6c.jpg",
             "badge": "Just Released",
-            "title": "Flower Fire",
-            "subtitle": "Long Island · New York",
-            "link": "shopify://products/flower-fire"
+            "title": "A Familiar Light",
+            "subtitle": "Montauk Point, Long Island",
+            "link": "shopify://products/a-familiar-light"
           }
         },
         "s1": {
@@ -52,7 +52,7 @@
         }
       },
       "block_order": [
-        "flower_fire",
+        "a_familiar_light",
         "s1",
         "s2",
         "s3"

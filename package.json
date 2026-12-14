@@ -10,6 +10,7 @@
     "connector:audit": "node scripts/connector-readiness.mjs",
     "products:map-whcc": "node scripts/apply-whcc-product-mappings.mjs",
     "products:sync-active-whcc": "node scripts/sync-active-whcc-mappings.mjs",
+    "products:migrate-paper-borders": "node scripts/migrate-paper-print-borders.mjs",
     "connector:test": "node --test test/connector-*.test.mjs",
     "connector:dev": "wrangler dev --config connector/wrangler.example.toml",
     "theme:check": "shopify theme check --fail-level error",

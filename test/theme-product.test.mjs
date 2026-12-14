@@ -224,7 +224,7 @@ test('paper print choices use the 12x18 bordered-paper preview and correct varia
   assert.match(document.querySelector('.paper-print-size-note').textContent, /currently available in 12\u00d718 size/);
   assert.equal(document.querySelector('[data-frame-preview]').classList.contains('is-paper'), true);
   assert.match(document.querySelector('[data-finish-caption]').textContent, /white border preview/);
-  assert.match(document.querySelector('[data-finish-note]').textContent, /at least a 1\/4-inch white border/);
+  assert.match(document.querySelector('[data-finish-note]').textContent, /at least a 1\/2-inch white border/);
   assert.deepEqual([...document.querySelector('[data-mobile-size-select]').options].map((option) => option.value), ['12x18']);
 
   document.querySelector('[data-paper-finish-value="Paper Print - Photo Rag Matte"]').click();
@@ -401,7 +401,7 @@ test('enlarged framed preview scales mat and frame to the selected physical size
   assert.ok(largeHeight > firstHeight);
 });
 
-test('enlarged paper preview mirrors the minimum quarter-inch white border in the 12x18 print file', () => {
+test('enlarged paper preview mirrors the minimum half-inch white border in the 12x18 print file', () => {
   const dom = loadProduct();
   const document = dom.window.document;
   document.querySelector('[data-paper-finish-button]').click();
@@ -415,8 +415,8 @@ test('enlarged paper preview mirrors the minimum quarter-inch white border in th
   const imageHeight = parseFloat(image.style.height);
 
   assert.equal(preview.classList.contains('is-paper'), true);
-  assert.ok(Math.abs((borderY / imageHeight) - (0.25 / 11.5)) < 0.0001);
-  assert.ok(Math.abs((borderX / imageWidth) - (0.375 / 17.25)) < 0.0001);
+  assert.ok(Math.abs((borderY / imageHeight) - (0.5 / 11)) < 0.0001);
+  assert.ok(Math.abs((borderX / imageWidth) - (0.75 / 16.5)) < 0.0001);
   assert.match(themeStyles, /\.frame-preview\.is-paper[\s\S]*background:\s*#fff/);
   assert.match(themeStyles, /padding:\s*var\(--paper-border-y[\s\S]*var\(--paper-border-x/);
   assert.match(themeStyles, /\.product-lightbox\s+\.frame-preview\.is-paper[\s\S]*padding:\s*0/);

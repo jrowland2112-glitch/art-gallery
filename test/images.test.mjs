@@ -7,6 +7,7 @@ import test from 'node:test';
 import sharp from 'sharp';
 
 import {
+  PAPER_PRINT_BORDER_PIXELS,
   PRINT_MAX_BYTES,
   assessPrintResolution,
   prepareBorderedPaperPrint,
@@ -92,8 +93,11 @@ test('creates a 12x18 paper file with an embedded white border without cropping 
     assert.deepEqual([prepared.width, prepared.height], [5400, 3600]);
     assert.equal(prepared.metadata.density, 300);
     assert.equal(prepared.metadata.hasProfile, true);
+    assert.equal(PAPER_PRINT_BORDER_PIXELS, 150);
     const corners = await sharp(output).extract({ left: 0, top: 0, width: 10, height: 10 }).raw().toBuffer();
     assert.ok([...corners].every((channel) => channel >= 250));
+    const topCenter = await sharp(output).extract({ left: 2695, top: 0, width: 10, height: 150 }).raw().toBuffer();
+    assert.ok([...topCenter].every((channel) => channel >= 250));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

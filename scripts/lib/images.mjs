@@ -7,7 +7,7 @@ export const PRINT_MAX_BYTES = 39 * 1024 * 1024;
 export const MINIMUM_PRINT_PPI = 150;
 export const PREFERRED_PRINT_PPI = 300;
 export const PAPER_PRINT_SIZE = Object.freeze({ long: 5400, short: 3600 });
-export const PAPER_PRINT_BORDER_PIXELS = 75;
+export const PAPER_PRINT_BORDER_PIXELS = 150;
 
 function orientedDimensions(width, height) {
   return { long: Math.max(width, height), short: Math.min(width, height) };
@@ -92,10 +92,10 @@ export async function preparePrintImage(record, cacheDir, options = {}) {
 
 /**
  * Produces a 12x18-inch, 300-PPI paper-print file with the photograph preserved
- * in full and surrounded by at least a quarter-inch white border. A strict
- * quarter inch on every side would crop a native 3:2 photograph; centering the
- * full image instead yields 0.25 inch on the short edges and 0.375 inch on the
- * long edges.
+ * in full and surrounded by at least a half-inch white border. WHCC enlarges
+ * photographic prints during production, so its published 12x18 guidance is
+ * safer than the previous quarter-inch minimum. A native 3:2 photograph is
+ * centered with 0.5 inch on the short edges and 0.75 inch on the long edges.
  */
 export async function prepareBorderedPaperPrint(record, output) {
   const source = sharp(record.filename, { failOn: 'warning' }).rotate();

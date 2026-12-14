@@ -259,7 +259,7 @@
         var paperPortrait = paperSourceHeight > paperSourceWidth;
         var sheetWidth = paperPortrait ? 12 : 18;
         var sheetHeight = paperPortrait ? 18 : 12;
-        var minimumBorder = 0.25;
+        var minimumBorder = 0.5;
         var maximumArtWidth = sheetWidth - (2 * minimumBorder);
         var maximumArtHeight = sheetHeight - (2 * minimumBorder);
         var sourceRatio = paperSourceWidth / paperSourceHeight;
@@ -962,7 +962,7 @@
       var finishNote = root.querySelector('[data-finish-note]');
       if (finishNote) {
         finishNote.textContent = isPaper
-          ? 'The full photograph is preserved with at least a 1/4-inch white border for easier matting and framing.'
+          ? 'The full photograph is preserved with at least a 1/2-inch white border for easier matting and framing.'
           : finishNote.dataset.defaultNote;
       }
     }

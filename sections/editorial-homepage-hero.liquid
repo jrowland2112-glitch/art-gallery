@@ -1,0 +1,74 @@
+{%- liquid
+  assign featured_product = section.settings.product
+  assign hero_image = section.settings.image
+  assign hero_link = featured_product.url | default: routes.all_products_collection_url
+-%}
+
+<section class="editorial-homepage editorial-hero-section">
+  <div class="page-width">
+    <div class="editorial-hero">
+      <div class="editorial-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h1 class="editorial-hero__heading">
+          <span>{{ section.settings.heading_line_1 }}</span>
+          <em>{{ section.settings.heading_line_2 }}</em>
+          <span>{{ section.settings.heading_line_3 }}</span>
+        </h1>
+        {%- if section.settings.text != blank -%}<div class="editorial-hero__text rte">{{ section.settings.text }}</div>{%- endif -%}
+        <div class="editorial-hero__actions">
+          <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+          {%- if section.settings.secondary_label != blank -%}
+            <a class="editorial-text-link" href="{{ section.settings.secondary_link | default: '/pages/about' }}">{{ section.settings.secondary_label }}</a>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.price_note != blank -%}<p class="editorial-hero__price-note">{{ section.settings.price_note }}</p>{%- endif -%}
+      </div>
+
+      <div class="editorial-hero__visual">
+        <a class="editorial-hero__media" href="{{ hero_link }}" aria-label="View {{ featured_product.title | default: section.settings.caption_title | escape }}">
+          {%- if hero_image != blank -%}
+            {{ hero_image | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 64vw, 100vw', widths: '600, 900, 1200, 1600, 2000, 2200', alt: featured_product.title | default: section.settings.caption_title }}
+          {%- elsif section.settings.image_asset != blank -%}
+            <img src="{{ section.settings.image_asset | asset_url }}" width="1440" height="811" loading="eager" fetchpriority="high" alt="{{ featured_product.title | default: section.settings.caption_title | escape }} shown as a large gallery wrap in a bedroom">
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </a>
+        <div class="editorial-hero__caption">
+          <span><em>{{ featured_product.title | default: section.settings.caption_title }}</em>{% if section.settings.caption_detail != blank %} · {{ section.settings.caption_detail }}{% endif %}</span>
+          <a href="{{ hero_link }}">View print</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial-proof" aria-label="Gallery highlights">
+      <span>Original photography by Joseph Rowland</span>
+      <span>Four museum-quality print formats</span>
+      <span>Select works available up to 40″ × 60″</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial homepage hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Room image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image filename (advanced)", "default": "homepage-morning-mist-room.jpg" },
+    { "type": "product", "id": "product", "label": "Featured product" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Fine art photography by Joseph Rowland" },
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "A moment." },
+    { "type": "text", "id": "heading_line_2", "label": "Heading line 2 (italic)", "default": "A feeling." },
+    { "type": "text", "id": "heading_line_3", "label": "Heading line 3", "default": "A photograph." },
+    { "type": "richtext", "id": "text", "label": "Introduction", "default": "<p>From the quiet beauty of familiar places to the drama of the natural world. Bring a piece of that moment home.</p>" },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "Explore the gallery" },
+    { "type": "url", "id": "button_link", "label": "Primary link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary link label", "default": "Meet the artist" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link" },
+    { "type": "text", "id": "price_note", "label": "Price note", "default": "Paper prints from $75." },
+    { "type": "text", "id": "caption_title", "label": "Fallback image title", "default": "Morning Mist" },
+    { "type": "text", "id": "caption_detail", "label": "Image detail", "default": "40 × 60 Gallery Wrap shown in a room visualization" }
+  ],
+  "presets": [{ "name": "Editorial homepage hero" }]
+}
+{% endschema %}

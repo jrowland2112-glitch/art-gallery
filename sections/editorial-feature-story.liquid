@@ -1,0 +1,47 @@
+{%- liquid
+  assign featured_product = section.settings.product
+  assign feature_image = section.settings.image | default: featured_product.featured_image
+  assign feature_link = featured_product.url | default: routes.all_products_collection_url
+-%}
+
+<section class="editorial-homepage editorial-section editorial-section--ruled">
+  <div class="page-width">
+    <div class="editorial-feature">
+      <a class="editorial-feature__media" href="{{ feature_link }}" aria-label="View {{ featured_product.title | default: section.settings.heading | escape }}">
+        {%- if feature_image != blank -%}
+          {{ feature_image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 62vw, 100vw', widths: '600, 900, 1200, 1600, 1800', alt: featured_product.title | default: section.settings.heading }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+      <div class="editorial-feature__copy">
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2>{{ featured_product.title | default: section.settings.heading }}</h2>
+        {%- if section.settings.location != blank -%}<p class="editorial-feature__location">{{ section.settings.location }}</p>{%- endif -%}
+        {%- if section.settings.quote != blank -%}<p class="editorial-feature__quote"><em>{{ section.settings.quote }}</em></p>{%- endif -%}
+        <div class="rte">{{ section.settings.text }}</div>
+        {%- if section.settings.formats != blank -%}<p class="editorial-feature__formats">{{ section.settings.formats }}</p>{%- endif -%}
+        {%- if featured_product != blank -%}<p class="editorial-feature__price">Paper prints from {{ featured_product.price_min | money }}.</p>{%- endif -%}
+        <a class="button" href="{{ feature_link }}">{{ section.settings.button_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial feature story",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Featured product" },
+    { "type": "image_picker", "id": "image", "label": "Image override" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The artist’s selection · New release" },
+    { "type": "text", "id": "heading", "label": "Fallback heading", "default": "A Familiar Light" },
+    { "type": "text", "id": "location", "label": "Location", "default": "Montauk Point, Long Island" },
+    { "type": "text", "id": "quote", "label": "Italic introduction", "default": "Some places feel like coming home." },
+    { "type": "richtext", "id": "text", "label": "Story", "default": "<p>As a child, my father would gather us into the family station wagon and drive east to Montauk. Decades later, standing on those same rocks, I still feel that same sense of wonder.</p>" },
+    { "type": "text", "id": "formats", "label": "Formats", "default": "Available as paper, framed, metal and gallery-wrapped canvas." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Discover this photograph" }
+  ],
+  "presets": [{ "name": "Editorial feature story" }]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+<section class="editorial-homepage editorial-section editorial-section--ruled">
+  <div class="page-width">
+    <div class="editorial-business">
+      <div class="editorial-business__copy">
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.heading }}</h2>
+        <div class="rte">{{ section.settings.text }}</div>
+        <a class="button" href="{{ section.settings.button_link | default: '/pages/art-for-business' }}">{{ section.settings.button_label }}</a>
+        {%- if section.settings.disclaimer != blank -%}<p class="editorial-business__disclaimer">{{ section.settings.disclaimer }}</p>{%- endif -%}
+      </div>
+      <a class="editorial-business__media" href="{{ section.settings.button_link | default: '/pages/art-for-business' }}" aria-label="Explore art for business">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 62vw, 100vw', widths: '600, 900, 1200, 1600, 1800', alt: section.settings.heading }}
+        {%- elsif section.settings.image_asset != blank -%}
+          <img src="{{ section.settings.image_asset | asset_url }}" width="1600" height="1067" loading="lazy" alt="New York Stock Exchange artwork displayed in a professional lobby">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial business",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image filename (advanced)", "default": "art-for-business-corporate.jpg" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Art for business" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Art that transforms a space." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Give guests, clients and colleagues a moment of discovery. Fine art photography for hospitality, offices and thoughtfully designed interiors.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Explore art for business" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "disclaimer", "label": "Image note", "default": "Artwork shown in an illustrative interior." }
+  ],
+  "presets": [{ "name": "Editorial business feature" }]
+}
+{% endschema %}

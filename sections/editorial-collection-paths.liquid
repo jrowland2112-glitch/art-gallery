@@ -1,0 +1,60 @@
+<section id="homepage-collections" class="editorial-homepage editorial-section editorial-section--ruled">
+  <div class="page-width">
+    <div class="editorial-section__header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      <a class="editorial-text-link" href="{{ routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>
+    </div>
+
+    <div class="editorial-paths">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign path_product = block.settings.product
+          assign path_image = block.settings.image | default: path_product.featured_image
+          assign path_link = block.settings.link | default: routes.all_products_collection_url
+        -%}
+        <a class="editorial-path" href="{{ path_link }}" {{ block.shopify_attributes }}>
+          <div class="editorial-path__media">
+            {%- if path_image != blank -%}
+              {{ path_image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, (min-width: 600px) 50vw, 100vw', widths: '400, 600, 800, 1000', alt: block.settings.title }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.subtitle }}</p>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial gallery paths",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Explore the gallery" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your next view." },
+    { "type": "text", "id": "text", "label": "Supporting text", "default": "Distinct collections, connected by light, place and feeling." },
+    { "type": "text", "id": "link_label", "label": "Gallery link", "default": "View all photographs" }
+  ],
+  "blocks": [
+    {
+      "type": "path",
+      "name": "Gallery path",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product used for image" },
+        { "type": "image_picker", "id": "image", "label": "Image override" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Collection title" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Collection description" },
+        { "type": "url", "id": "link", "label": "Filtered gallery link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Editorial gallery paths", "blocks": [{ "type": "path" }, { "type": "path" }, { "type": "path" }, { "type": "path" }] }]
+}
+{% endschema %}

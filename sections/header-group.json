@@ -12,6 +12,13 @@
             "link": "/collections/all"
           }
         },
+        "collections": {
+          "type": "link",
+          "settings": {
+            "label": "Collections",
+            "link": "/#homepage-collections"
+          }
+        },
         "blog": {
           "type": "link",
           "settings": {
@@ -36,11 +43,17 @@
       },
       "block_order": [
         "shop",
+        "collections",
         "blog",
         "about",
         "business"
       ],
-      "settings": {}
+      "settings": {
+        "show_search": true,
+        "show_instagram": false,
+        "show_cart": true,
+        "sticky": false
+      }
     }
   },
   "order": [

@@ -367,8 +367,11 @@ h1, h2, h3 { font-weight: 400; }
 .editorial-curated-card__price { font-style: italic; }
 
 .editorial-formats-section { background: color-mix(in srgb, var(--editorial-surface) 55%, var(--color-background)); }
-.editorial-formats__intro { max-width: 48rem; margin: 0 auto clamp(2rem, 4vw, 3.25rem); text-align: center; }
-.editorial-formats__intro h2 { font-size: calc(clamp(2rem, 3.8vw, 3.25rem) * var(--heading-scale)); }
+.editorial-formats__intro { max-width: 72rem; margin: 0 auto clamp(2rem, 4vw, 3.25rem); text-align: center; }
+.editorial-formats__intro h2 {
+  font-size: calc(clamp(1.9rem, 3vw, 3rem) * var(--heading-scale));
+  white-space: nowrap;
+}
 .editorial-formats__intro p { color: var(--color-muted); }
 .editorial-formats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
 .editorial-format { color: inherit; text-decoration: none; }
@@ -428,6 +431,7 @@ h1, h2, h3 { font-weight: 400; }
   .editorial-journal-grid { grid-template-columns: 1fr; }
   .editorial-feature__copy,
   .editorial-business__copy { padding: 2rem 1.25rem; }
+  .editorial-formats__intro h2 { white-space: normal; }
   .editorial-journal-card__media { aspect-ratio: 16 / 9; }
 }
 

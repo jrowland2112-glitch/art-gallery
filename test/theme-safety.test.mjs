@@ -4,10 +4,18 @@ import { readFile } from 'node:fs/promises';
 
 test('Just Released product badge remains limited to the five approved products', async () => {
   const product = await readFile(new URL('../sections/product.liquid', import.meta.url), 'utf8');
+  const collection = await readFile(new URL('../sections/collection.liquid', import.meta.url), 'utf8');
+  const productCard = await readFile(new URL('../snippets/product-card.liquid', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../assets/design.css', import.meta.url), 'utf8');
   assert.match(product, /flower-fire,small-against-eternity,where-the-light-finds-the-sea,stillness-and-motion,a-familiar-light/);
   assert.match(product, /<span class="product__release-badge">Just Released<\/span>/);
+  assert.match(productCard, /flower-fire,small-against-eternity,where-the-light-finds-the-sea,stillness-and-motion,a-familiar-light/);
+  assert.match(productCard, /if show_release_badge and just_released_handles contains product\.handle/);
+  assert.match(productCard, /product__release-badge card__release-badge">Just Released/);
+  assert.match(collection, /collection\.handle == 'all'/);
+  assert.match(collection, /show_release_badge: show_gallery_release_badges/);
   assert.match(styles, /\.product__release-badge\s*\{/);
+  assert.match(styles, /\.card__release-badge\s*\{/);
 });
 
 async function text(path) {

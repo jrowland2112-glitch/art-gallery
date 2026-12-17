@@ -7,6 +7,7 @@
   @param {number} [index] - Placeholder number when no product is given
   @param {boolean} [placeholder] - Force a placeholder card even when a global product exists
   @param {boolean} [framed] - Present the artwork with a black frame and double white mat
+  @param {boolean} [show_release_badge] - Show the Just Released badge for approved new releases
 {% enddoc %}
 
 {%- if product != blank and placeholder != true -%}
@@ -23,6 +24,11 @@
       assign card_ratio = card_image.aspect_ratio
     endif
     assign card_orientation = 'square'
+    assign just_released_handles = 'flower-fire,small-against-eternity,where-the-light-finds-the-sea,stillness-and-motion,a-familiar-light' | split: ','
+    assign is_just_released = false
+    if show_release_badge and just_released_handles contains product.handle
+      assign is_just_released = true
+    endif
     if card_image
       if card_image.aspect_ratio > 1.1
         assign card_orientation = 'landscape'
@@ -42,6 +48,7 @@
       {%- endif -%}
     </div>
     <div class="card__info">
+      {%- if is_just_released -%}<span class="product__release-badge card__release-badge">Just Released</span>{%- endif -%}
       <h3 class="card__title">{{ product.title }}</h3>
       <div class="card__meta">
         {%- if product.price_varies -%}From {% endif -%}{{ product.price_min | money }}

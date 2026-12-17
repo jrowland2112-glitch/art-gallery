@@ -81,9 +81,11 @@
         {%- endif -%}
       </div>
 
+      {%- assign show_gallery_release_badges = false -%}
+      {%- if collection.handle == 'all' -%}{%- assign show_gallery_release_badges = true -%}{%- endif -%}
       <div class="grid{% if collection.handle == 'all' %} shop-results__grid{% endif %}" style="--cols: {{ section.settings.columns }}; --cols-mobile: {{ section.settings.columns_mobile }};">
         {%- for product in collection.products -%}
-          {% render 'product-card', product: product, ratio: section.settings.ratio, contain: section.settings.contain %}
+          {% render 'product-card', product: product, ratio: section.settings.ratio, contain: section.settings.contain, show_release_badge: show_gallery_release_badges %}
         {%- else -%}
           {%- for i in (1..6) -%}
             {% render 'product-card', index: i, ratio: section.settings.ratio %}

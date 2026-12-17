@@ -121,6 +121,7 @@ h1, h2, h3 { font-weight: 400; }
   line-height: 1.2;
   text-transform: uppercase;
 }
+.card__release-badge { margin: 0 0 0.55rem; }
 .slideshow__title {
   font-family: var(--font-heading); font-style: italic;
   font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.15;

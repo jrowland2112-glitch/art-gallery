@@ -75,10 +75,10 @@
     "print_formats": {
       "type": "editorial-print-formats",
       "blocks": {
-        "paper": { "type": "format", "settings": { "image_asset": "gallery-front-black-and-white.jpg", "title": "Fine art paper", "text": "A beautiful way to collect photography and frame it to suit your home. From $75.", "link": "/collections/all" } },
-        "framed": { "type": "format", "settings": { "image_asset": "art-for-business-craft-framed.png", "title": "Framed prints", "text": "Classic, gallery-inspired elegance, with room for the photograph to breathe.", "link": "/collections/all" } },
-        "wrap": { "type": "format", "settings": { "image_asset": "art-for-business-craft-gallery-wrap.png", "title": "Gallery wraps", "text": "Rich texture and a clean, frameless finish for immersive statement pieces.", "link": "/collections/all" } },
-        "metal": { "type": "format", "settings": { "image_asset": "art-for-business-craft-metal.png", "title": "Metal prints", "text": "Exceptional clarity and a striking, contemporary finish.", "link": "/collections/all" } }
+        "paper": { "type": "format", "settings": { "image_asset": "homepage-fine-art-paper.jpg", "title": "Fine art paper", "text": "A beautiful way to collect photography and frame it to suit your home.", "price": "Paper starting at $75", "link": "/collections/all" } },
+        "framed": { "type": "format", "settings": { "image_asset": "art-for-business-craft-framed.png", "title": "Framed prints", "text": "Classic, gallery-inspired elegance, with room for the photograph to breathe.", "price": "Framed starting at $245", "link": "/collections/all" } },
+        "wrap": { "type": "format", "settings": { "image_asset": "art-for-business-craft-gallery-wrap.png", "title": "Gallery wraps", "text": "Rich texture and a clean, frameless finish for immersive statement pieces.", "price": "Gallery Wrap starting at $225", "link": "/collections/all" } },
+        "metal": { "type": "format", "settings": { "image_asset": "art-for-business-craft-metal.png", "title": "Metal prints", "text": "Exceptional clarity and a striking, contemporary finish.", "price": "Metal starting at $275", "link": "/collections/all" } }
       },
       "block_order": ["paper", "framed", "wrap", "metal"],
       "settings": {

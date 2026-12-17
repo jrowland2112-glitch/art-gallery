@@ -20,6 +20,7 @@
           </div>
           <h3>{{ block.settings.title }}</h3>
           <p>{{ block.settings.text }}</p>
+          {%- if block.settings.price != blank -%}<p class="editorial-format__price">{{ block.settings.price }}</p>{%- endif -%}
         </a>
       {%- endfor -%}
     </div>
@@ -47,6 +48,7 @@
         { "type": "text", "id": "image_asset", "label": "Theme image filename (advanced)" },
         { "type": "text", "id": "title", "label": "Title", "default": "Print format" },
         { "type": "textarea", "id": "text", "label": "Description", "default": "Describe the finish and the feeling it brings to a room." },
+        { "type": "text", "id": "price", "label": "Starting price" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }

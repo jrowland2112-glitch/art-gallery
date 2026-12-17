@@ -367,9 +367,9 @@ h1, h2, h3 { font-weight: 400; }
 .editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 4 / 3; }
 .editorial-curated-card__frame { display: block; box-sizing: border-box; padding: clamp(12px, 2.2vw, 36px); border: clamp(7px, 1vw, 16px) solid #242422; background: #fff; box-shadow: inset 0 0 0 1px #d6d3cc, 0 0.75rem 1.6rem rgba(37, 31, 26, 0.18); transition: transform 0.4s ease; }
 .editorial-curated-card__frame--landscape { width: 92%; }
-.editorial-curated-card__frame--portrait { width: min(50%, 15rem); padding: clamp(10px, 1.5vw, 22px); }
+.editorial-curated-card__frame--portrait { width: min(56%, 17rem); padding: clamp(10px, 1.25vw, 18px); }
 .editorial-curated-card__frame img,
-.editorial-curated-card__frame svg { display: block; box-sizing: border-box; width: 100%; height: auto; border: clamp(4px, 0.45vw, 8px) solid #fff; outline: 1px solid rgba(55, 49, 42, 0.24); object-fit: contain; }
+.editorial-curated-card__frame svg { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: auto; border: clamp(4px, 0.45vw, 8px) solid #fff; outline: 1px solid rgba(55, 49, 42, 0.24); object-fit: contain; }
 .editorial-curated-card:hover .editorial-curated-card__frame { transform: scale(1.012); }
 .editorial-curated-card__copy,
 .editorial-curated-card--supporting .editorial-curated-card__copy { padding: clamp(0.9rem, 1.6vw, 1.25rem) clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2vw, 1.5rem); }

@@ -98,6 +98,7 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   assert.match(styles, /\.editorial-curated-card--supporting\s*\{[^}]*display:\s*block/s);
   assert.match(styles, /\.editorial-curated-card__media\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
   assert.match(styles, /\.editorial-curated-card__frame\s*\{[^}]*border:/s);
+  assert.match(styles, /\.editorial-curated-card__frame--portrait\s*\{[^}]*width:\s*min\(56%,\s*17rem\)/s);
   assert.match(styles, /\.editorial-curated-card__frame img,[\s\S]*border:[^;]*solid #fff/);
   assert.match(feature, /featured_product\.price_min \| money/);
   assert.match(curated, /24500 \| money/);

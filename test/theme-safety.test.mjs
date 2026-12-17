@@ -84,8 +84,11 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   );
   assert.equal(template.sections.curated_prints.settings.eyebrow, "The Collector's Edit");
   assert.equal(template.sections.curated_prints.settings.heading, 'Three photographs. Three distinct moods.');
+  assert.equal(template.sections.curated_prints.blocks.prominence.settings.subtitle, 'Grand Teton National Park');
+  assert.equal(template.sections.curated_prints.blocks.sea_light.settings.subtitle, 'Olympic National Park');
   assert.match(curated, /editorial-curated-card--featured/);
   assert.match(curated, /editorial-curated-card--supporting/);
+  assert.match(curated, /editorial-curated-card--landscape/);
   assert.match(feature, /featured_product\.price_min \| money/);
   assert.match(curated, /featured_product\.price_min \| money/);
 });

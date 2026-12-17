@@ -12,7 +12,7 @@
     <div class="editorial-curated-grid">
       {%- for block in section.blocks -%}
         {%- assign featured_product = block.settings.product -%}
-        <a class="editorial-curated-card{% if forloop.first %} editorial-curated-card--featured{% else %} editorial-curated-card--supporting{% endif %}" href="{{ featured_product.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+        <a class="editorial-curated-card{% if forloop.first %} editorial-curated-card--featured{% else %} editorial-curated-card--supporting{% endif %}{% if featured_product.featured_image.aspect_ratio > 1.1 %} editorial-curated-card--landscape{% endif %}" href="{{ featured_product.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
           <div class="editorial-curated-card__media{% if featured_product.featured_image.aspect_ratio < 0.9 %} editorial-curated-card__media--portrait{% endif %}">
             {%- if featured_product.featured_image != blank -%}
               {{ featured_product.featured_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 58vw, (min-width: 750px) 50vw, 100vw', widths: '400, 600, 900, 1200, 1600', alt: featured_product.title }}

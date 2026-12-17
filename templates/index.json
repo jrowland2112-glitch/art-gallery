@@ -9,159 +9,121 @@
  */
 {
   "sections": {
-    "latest": {
-      "type": "slideshow",
-      "blocks": {
-        "a_familiar_light": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/a-familiar-light-12b97dc80f6c.jpg",
-            "badge": "Just Released",
-            "title": "A Familiar Light",
-            "subtitle": "Montauk Point, Long Island",
-            "link": "shopify://products/a-familiar-light"
-          }
-        },
-        "s1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/morrainelake-canoes-focus-stacked-94acda900195.jpg",
-            "title": "Canoes on Lake Moraine",
-            "subtitle": "Lake Moraine · Banff",
-            "link": "shopify://products/canoes-on-lake-moraine"
-          }
-        },
-        "s2": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/where-the-light-finds-the-sea-f20c0b8e96b2.jpg",
-            "badge": "Just Released",
-            "title": "Where the Light Finds the Sea",
-            "subtitle": "Olympic National Park, Washington",
-            "link": "shopify://products/where-the-light-finds-the-sea"
-          }
-        },
-        "s3": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/quiet-defiance-39b72dc1bada.jpg",
-            "title": "Quiet Defiance",
-            "subtitle": "West Meadow Creek · Long Island",
-            "link": "shopify://products/quiet-defiance"
-          }
-        }
-      },
-      "block_order": [
-        "a_familiar_light",
-        "s1",
-        "s2",
-        "s3"
-      ],
+    "editorial_hero": {
+      "type": "editorial-homepage-hero",
       "settings": {
-        "eyebrow": "Fine Art prints",
-        "heading": "A moment. A <em>feeling</em>. A photograph.",
-        "ratio": "16 / 8.5",
-        "autoplay_seconds": 6,
-        "price_note": "| Paper Prints starting at $75.00",
-        "show_counter": true,
-        "divider": true
+        "image_asset": "homepage-morning-mist-room.jpg",
+        "product": "frank-melville-mist",
+        "eyebrow": "Fine art photography by Joseph Rowland",
+        "heading_line_1": "A moment.",
+        "heading_line_2": "A feeling.",
+        "heading_line_3": "A photograph.",
+        "text": "<p>From the quiet beauty of familiar places to the drama of the natural world. Bring a piece of that moment home.</p>",
+        "button_label": "Explore the gallery",
+        "button_link": "/collections/all",
+        "secondary_label": "Meet the artist",
+        "secondary_link": "/pages/about",
+        "price_note": "Paper prints from $75.",
+        "caption_title": "Morning Mist",
+        "caption_detail": "40 × 60 Gallery Wrap shown in a room visualization"
       }
     },
-    "gallery_announcement": {
-      "type": "gallery-announcement",
+    "gallery_paths": {
+      "type": "editorial-collection-paths",
+      "blocks": {
+        "island": { "type": "path", "settings": { "product": "a-familiar-light", "title": "The Island I Call Home", "subtitle": "Long Island & Montauk", "link": "/collections/all/long-island" } },
+        "wild": { "type": "path", "settings": { "product": "moonrise-over-yosemite-valley", "title": "Into the Wild", "subtitle": "Mountains & wilderness", "link": "/collections/all/subject-mountains-canyons" } },
+        "sea": { "type": "path", "settings": { "product": "where-the-light-finds-the-sea", "title": "Where Land Meets Sea", "subtitle": "Coastlines & oceans", "link": "/collections/all/subject-coast-ocean" } },
+        "geometry": { "type": "path", "settings": { "product": "the-works-of-man", "title": "The Geometry of Light", "subtitle": "Cities & architecture", "link": "/collections/all/subject-cities-architecture" } }
+      },
+      "block_order": ["island", "wild", "sea", "geometry"],
       "settings": {
-        "size": "40″ × 60″",
-        "finish": "Canvas Gallery Wrap",
-        "heading": "New at the Gallery",
-        "text": "Transform your space with the striking presence of gallery-wrapped canvas. Now available for nearly every photograph in the collection.",
-        "price": "$1,500",
-        "shipping": "Free Shipping"
+        "eyebrow": "Explore the gallery",
+        "heading": "Find your next view.",
+        "text": "Distinct collections, connected by light, place and feeling.",
+        "link_label": "View all photographs"
+      }
+    },
+    "feature_story": {
+      "type": "editorial-feature-story",
+      "settings": {
+        "product": "a-familiar-light",
+        "eyebrow": "The artist’s selection · New release",
+        "heading": "A Familiar Light",
+        "location": "Montauk Point, Long Island",
+        "quote": "Some places feel like coming home.",
+        "text": "<p>As a child, my father would gather us into the family station wagon and drive east to Montauk. Decades later, standing on those same rocks, I still feel that same sense of wonder.</p>",
+        "formats": "Available as paper, framed, metal and gallery-wrapped canvas.",
+        "button_label": "Discover this photograph"
+      }
+    },
+    "curated_prints": {
+      "type": "editorial-curated-prints",
+      "blocks": {
+        "prominence": { "type": "print", "settings": { "product": "prominence", "fallback_title": "Prominence", "subtitle": "Mountain landscape" } },
+        "wonderland": { "type": "print", "settings": { "product": "sunrise-at-wonderland", "fallback_title": "Sunrise at Wonderland", "subtitle": "Acadia National Park" } },
+        "sea_light": { "type": "print", "settings": { "product": "where-the-light-finds-the-sea", "fallback_title": "Where the Light Finds the Sea", "subtitle": "Coastal landscape" } }
+      },
+      "block_order": ["prominence", "wonderland", "sea_light"],
+      "settings": {
+        "eyebrow": "From the gallery",
+        "heading": "Moments worth keeping.",
+        "text": "A selection of photographs to live with and return to.",
+        "link_label": "Shop the gallery"
+      }
+    },
+    "print_formats": {
+      "type": "editorial-print-formats",
+      "blocks": {
+        "paper": { "type": "format", "settings": { "image_asset": "homepage-fine-art-paper.jpg", "title": "Fine art paper", "text": "A beautiful way to collect photography and frame it to suit your home.", "price": "Paper starting at $75", "link": "/collections/all" } },
+        "framed": { "type": "format", "settings": { "image_asset": "art-for-business-craft-framed.png", "title": "Framed prints", "text": "Classic, gallery-inspired elegance, with room for the photograph to breathe.", "price": "Framed starting at $245", "link": "/collections/all" } },
+        "wrap": { "type": "format", "settings": { "image_asset": "art-for-business-craft-gallery-wrap.png", "title": "Gallery wraps", "text": "Rich texture and a clean, frameless finish for immersive statement pieces.", "price": "Gallery Wrap starting at $225", "link": "/collections/all" } },
+        "metal": { "type": "format", "settings": { "image_asset": "art-for-business-craft-metal.png", "title": "Metal prints", "text": "Exceptional clarity and a striking, contemporary finish.", "price": "Metal starting at $275", "link": "/collections/all" } }
+      },
+      "block_order": ["paper", "framed", "wrap", "metal"],
+      "settings": {
+        "eyebrow": "Make it yours",
+        "heading": "Choose the presentation that feels right.",
+        "text": "Every photograph tells a story; how you display it is yours to decide.",
+        "button_label": "Choose your photograph",
+        "button_link": "/collections/all"
+      }
+    },
+    "about_artist": {
+      "type": "image-with-text",
+      "settings": {
+        "image_asset": "about-joseph-photographer.jpg",
+        "image_position": "left",
+        "vertical_alignment": "center",
+        "eyebrow": "Meet the photographer",
+        "heading": "Behind the lens.",
+        "text": "<p>My love of photography began in high school with a Pentax K1000 and hours spent watching images emerge in the darkroom. Today, I chase extraordinary light and quiet moments—from familiar Long Island shores to places far from home.</p><p>To me, the joy is taking a piece of that place and sharing it with others.</p>",
+        "button_label": "More about Joseph",
+        "button_link": "/pages/about",
+        "surface": false
+      }
+    },
+    "business": {
+      "type": "editorial-business-feature",
+      "settings": {
+        "image_asset": "homepage-art-for-business-rustic-lobby.jpg",
+        "eyebrow": "Art for business",
+        "heading": "Art that transforms a space.",
+        "text": "<p>Give guests, clients and colleagues a moment of discovery. Fine art photography for hospitality, offices and thoughtfully designed interiors.</p>",
+        "button_label": "Explore art for business",
+        "button_link": "/pages/art-for-business",
+        "disclaimer": "Artwork shown in an illustrative interior."
       }
     },
     "journal": {
-      "type": "journal-feature",
+      "type": "editorial-journal",
       "settings": {
-        "eyebrow": "",
-        "heading": "My Field Journal",
-        "text": "<p>Chasing light. Wandering beautiful places. Finding poetry in the ordinary. A collection of stories, reflections, and fleeting moments from a life spent looking through the lens, along with a few musings on the art of photography, the joy of creating, and the endless pursuit of that perfect image.</p>",
-        "link_label": "Explore My Field Journal",
-        "link": "",
         "blog": "behind-the-lens",
-        "divider": true
-      }
-    },
-    "art_transcends": {
-      "type": "art-transcends",
-      "blocks": {
-        "enchantment": {
-          "type": "artwork",
-          "settings": {
-            "product": "enchantment-wide"
-          }
-        },
-        "stillness": {
-          "type": "artwork",
-          "settings": {
-            "product": "capitola-wharf"
-          }
-        },
-        "grist_mill": {
-          "type": "artwork",
-          "settings": {
-            "product": "glade-creek-grist-mill",
-            "image": "shopify://shop_images/01a1b80c-3854-77a8-8976-da2692d4e135.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "enchantment",
-        "stillness",
-        "grist_mill"
-      ],
-      "settings": {
-        "heading": "Art That Transcends",
-        "price_line": "12x18 Gallery Frame and Mat starting at $245",
-        "divider": true
-      }
-    },
-    "follow": {
-      "type": "social-cta",
-      "blocks": {
-        "instafeed_app_block_RcrfbP": {
-          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
-          "settings": {
-            "title": "",
-            "title_color": "",
-            "title_size_v2": 0,
-            "alignment": "center",
-            "instafeed_margin_top": 0,
-            "instafeed_margin_bottom": 0,
-            "instafeed_margin_sides": 0,
-            "show_instagram_link": false,
-            "link_alignment": "left",
-            "link_color": "#000000",
-            "background_color": "",
-            "feed_id": "",
-            "html_area": ""
-          }
-        }
-      },
-      "block_order": [
-        "instafeed_app_block_RcrfbP"
-      ],
-      "settings": {
-        "heading": "Follow the light.",
-        "label": "Instagram · @jrowland",
-        "link": "",
-        "divider": true
+        "eyebrow": "My Field Journal",
+        "heading": "The stories behind the photographs.",
+        "link_label": "Read the journal"
       }
     }
   },
-  "order": [
-    "gallery_announcement",
-    "latest",
-    "journal",
-    "art_transcends",
-    "follow"
-  ]
+  "order": ["editorial_hero", "gallery_paths", "feature_story", "curated_prints", "print_formats", "about_artist", "business", "journal"]
 }

@@ -44,87 +44,82 @@ test('header omits the expired Christmas shipping cutoff', async () => {
   assert.doesNotMatch(styles, /shipping-cutoff|site-header--with-cutoff/i);
 });
 
-test('homepage slideshow shows the paper-print starting price beside each subtitle', async () => {
-  const [section, styles, templateSource] = await Promise.all([
-    text('sections/slideshow.liquid'),
+test('editorial homepage leads with Morning Mist and accurate gallery claims', async () => {
+  const [hero, styles, templateSource] = await Promise.all([
+    text('sections/editorial-homepage-hero.liquid'),
     text('assets/design.css'),
     text('templates/index.json'),
   ]);
   const template = parseShopifyJson(templateSource);
+  const settings = template.sections.editorial_hero.settings;
 
-  assert.equal(template.sections.latest.settings.price_note, '| Paper Prints starting at $75.00');
-  assert.match(section, /<em class="slideshow__price-note">\{\{ section\.settings\.price_note \}\}<\/em>/);
-  assert.match(section, /"id": "price_note", "label": "Price note beside each subtitle"/);
-  assert.match(styles, /\.slideshow__price-note\s*\{[^}]*font-style:\s*italic;/);
+  assert.equal(settings.product, 'frank-melville-mist');
+  assert.equal(settings.image_asset, 'homepage-morning-mist-room.jpg');
+  assert.equal(settings.caption_title, 'Morning Mist');
+  assert.equal(settings.price_note, 'Paper prints from $75.');
+  assert.match(hero, /Four museum-quality print formats/);
+  assert.match(hero, /Select works available up to 40″ × 60″/);
+  assert.match(styles, /\.editorial-hero\s*\{[^}]*grid-template-columns:/s);
+  assert.match(styles, /@media \(max-width: 989px\)[\s\S]*?\.editorial-hero\s*\{\s*grid-template-columns:\s*1fr;/);
 });
 
-test('homepage slideshow leads with A Familiar Light and its Montauk location', async () => {
-  const [templateSource, styles] = await Promise.all([
+test('editorial homepage uses real products, filtered gallery paths, and live prices', async () => {
+  const [feature, curated, templateSource] = await Promise.all([
+    text('sections/editorial-feature-story.liquid'),
+    text('sections/editorial-curated-prints.liquid'),
     text('templates/index.json'),
-    text('assets/design.css'),
   ]);
   const template = parseShopifyJson(templateSource);
-  const slideshow = template.sections.latest;
-  const firstBlockId = slideshow.block_order[0];
-  const firstSlide = slideshow.blocks[firstBlockId].settings;
 
-  assert.equal(firstBlockId, 'a_familiar_light');
-  assert.equal(firstSlide.image, 'shopify://shop_images/a-familiar-light-12b97dc80f6c.jpg');
-  assert.equal(firstSlide.badge, 'Just Released');
-  assert.equal(firstSlide.title, 'A Familiar Light');
-  assert.equal(firstSlide.subtitle, 'Montauk Point, Long Island');
-  assert.equal(firstSlide.link, 'shopify://products/a-familiar-light');
-  assert.equal(slideshow.settings.price_note, '| Paper Prints starting at $75.00');
-  assert.match(styles, /@media \(max-width: 749px\)\s*\{\s*\.slideshow\s*\{\s*aspect-ratio:\s*16\s*\/\s*9;/);
+  assert.deepEqual(template.order, [
+    'editorial_hero', 'gallery_paths', 'feature_story', 'curated_prints',
+    'print_formats', 'about_artist', 'business', 'journal',
+  ]);
+  assert.equal(template.sections.feature_story.settings.product, 'a-familiar-light');
+  assert.equal(template.sections.gallery_paths.blocks.island.settings.link, '/collections/all/long-island');
+  assert.equal(template.sections.gallery_paths.blocks.geometry.settings.link, '/collections/all/subject-cities-architecture');
+  assert.deepEqual(
+    template.sections.curated_prints.block_order.map((id) => template.sections.curated_prints.blocks[id].settings.product),
+    ['prominence', 'sunrise-at-wonderland', 'where-the-light-finds-the-sea'],
+  );
+  assert.match(feature, /featured_product\.price_min \| money/);
+  assert.match(curated, /featured_product\.price_min \| money/);
 });
 
-test('Art That Transcends shows product titles and the framed-print starting price', async () => {
-  const [section, styles, templateSource] = await Promise.all([
-    text('sections/art-transcends.liquid'),
-    text('assets/design.css'),
+test('homepage explains all four print formats and retains artist, business, and journal paths', async () => {
+  const [formats, business, journal, theme, templateSource, headerSource] = await Promise.all([
+    text('sections/editorial-print-formats.liquid'),
+    text('sections/editorial-business-feature.liquid'),
+    text('sections/editorial-journal.liquid'),
+    text('assets/theme.js'),
     text('templates/index.json'),
+    text('sections/header-group.json'),
   ]);
   const template = parseShopifyJson(templateSource);
+  const header = parseShopifyJson(headerSource).sections.header;
+  const formatTitles = template.sections.print_formats.block_order.map(
+    (id) => template.sections.print_formats.blocks[id].settings.title,
+  );
 
-  assert.equal(template.sections.art_transcends.settings.price_line, '12x18 Gallery Frame and Mat starting at $245');
-  assert.match(section, /block\.settings\.title \| default: featured_product\.title/);
-  assert.match(section, /class="art-transcends__title"/);
-  assert.match(section, /class="art-transcends__price"/);
-  assert.match(styles, /\.art-transcends__caption\s*\{/);
-  assert.match(styles, /\.art-transcends__price\s*\{[^}]*font-style:\s*italic;/);
-  assert.match(styles, /\.art-transcends__tagline\s*\{[^}]*font-size:\s*clamp\(1\.35rem,\s*2\.2vw,\s*1\.8rem\);/s);
-});
-
-test('homepage gallery announcement sits above the slideshow', async () => {
-  const [section, styles, templateSource] = await Promise.all([
-    text('sections/gallery-announcement.liquid'),
-    text('assets/design.css'),
-    text('templates/index.json'),
-  ]);
-  const template = parseShopifyJson(templateSource);
-  const settings = template.sections.gallery_announcement.settings;
-
-  assert.deepEqual(template.order.slice(0, 3), ['gallery_announcement', 'latest', 'journal']);
-  assert.equal(settings.finish, 'Canvas Gallery Wrap');
-  assert.equal(settings.heading, 'New at the Gallery');
-  assert.equal(settings.text, 'Transform your space with the striking presence of gallery-wrapped canvas. Now available for nearly every photograph in the collection.');
-  assert.equal(settings.price, '$1,500');
-  assert.equal(settings.shipping, 'Free Shipping');
-  assert.match(section, /gallery-announcement__shipping-prefix[^>]*>with</);
-  assert.match(section, /<strong class="gallery-announcement__shipping">/);
-  assert.match(section, /<a href="\{\{ routes\.all_products_collection_url \}\}">GALLERY<\/a>/);
-  assert.match(styles, /\.gallery-announcement__text a\s*\{[^}]*text-transform:\s*uppercase;/s);
-  assert.match(section, /"presets":\s*\[/);
-  assert.match(section, /class="gallery-announcement__finish"/);
-  assert.match(styles, /\.gallery-announcement\s*\{[^}]*background:\s*#1f1b18;/s);
-  assert.match(styles, /\.gallery-announcement__message\s*\{[^}]*max-width:\s*none;/);
-  assert.match(styles, /--gallery-gold:\s*#d4b483;/);
-  assert.match(styles, /\.gallery-announcement-section\s*\{[^}]*padding-top:\s*clamp\(0\.65rem,\s*1\.2vw,\s*1rem\);/s);
-  assert.doesNotMatch(styles, /\.gallery-announcement[^}]*var\(--color-highlight\)/s);
-  assert.match(section, /gallery-announcement__heading[\s\S]*gallery-announcement__format-divider[\s\S]*gallery-announcement__featured-size/);
-  assert.match(styles, /\.gallery-announcement__format\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.9fr\)\s*1px\s*minmax\(0,\s*1\.1fr\)/s);
-  assert.match(styles, /\.gallery-announcement__heading\s*\{[^}]*font-size:\s*clamp\(1\.1rem,\s*1\.65vw,\s*1\.45rem\);[^}]*font-weight:\s*800;/s);
-  assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.gallery-announcement\s*\{[^}]*grid-template-columns:\s*1fr;/);
+  assert.deepEqual(formatTitles, ['Fine art paper', 'Framed prints', 'Gallery wraps', 'Metal prints']);
+  assert.deepEqual(
+    template.sections.print_formats.block_order.map((id) => template.sections.print_formats.blocks[id].settings.price),
+    ['Paper starting at $75', 'Framed starting at $245', 'Gallery Wrap starting at $225', 'Metal starting at $275'],
+  );
+  assert.equal(template.sections.print_formats.blocks.paper.settings.image_asset, 'homepage-fine-art-paper.jpg');
+  assert.equal(template.sections.about_artist.settings.button_link, '/pages/about');
+  assert.equal(template.sections.business.settings.button_link, '/pages/art-for-business');
+  assert.equal(template.sections.business.settings.image_asset, 'homepage-art-for-business-rustic-lobby.jpg');
+  assert.equal(template.sections.journal.settings.blog, 'behind-the-lens');
+  assert.equal(header.settings.show_cart, true);
+  assert.equal(header.blocks.collections.settings.link, '/#homepage-collections');
+  assert.match(formats, /routes\.all_products_collection_url/);
+  assert.match(business, /Artwork shown in an illustrative interior/);
+  assert.match(journal, /journal\.articles limit: 9/);
+  assert.match(journal, /data-journal-track/);
+  assert.match(journal, /data-journal-prev/);
+  assert.match(journal, /data-journal-next/);
+  assert.match(theme, /querySelectorAll\('\[data-journal-card\]'\)/);
 });
 
 test('theme tooling excludes notification templates from Shopify operations', async () => {

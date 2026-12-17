@@ -15,7 +15,7 @@
         <div class="journal-feature__posts" data-journal-track tabindex="0" aria-label="Latest Field Journal posts">
         {%- if blog != blank and blog.articles_count > 0 -%}
           {%- for article in blog.articles limit: 5 -%}
-            <a class="journal-card" href="{{ article.url }}">
+            <a class="journal-card" href="{{ article.url }}" data-journal-card>
               <div class="journal-card__media">
                 {%- if article.image -%}
                   {{ article.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 600, 800, 1000', alt: article.image.alt | default: article.title }}
@@ -35,7 +35,7 @@
               assign card_title = block.settings.title | default: a.title
               assign card_url = block.settings.link | default: a.url | default: blog.url | default: '/blogs/news'
             -%}
-            <a class="journal-card" href="{{ card_url }}" {{ block.shopify_attributes }}>
+            <a class="journal-card" href="{{ card_url }}" data-journal-card {{ block.shopify_attributes }}>
               <div class="journal-card__media">
                 {%- if card_image != blank -%}
                   {{ card_image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 600, 800, 1000', alt: card_title }}
@@ -53,7 +53,7 @@
             {%- assign idx = i | minus: 1 -%}
             {%- assign n = i | modulo: 2 | plus: 1 -%}
             {%- assign placeholder_name = 'lifestyle-' | append: n -%}
-            <a class="journal-card" href="{{ blog.url | default: '/blogs/news' }}">
+            <a class="journal-card" href="{{ blog.url | default: '/blogs/news' }}" data-journal-card>
               <div class="journal-card__media">{{ placeholder_name | placeholder_svg_tag: 'placeholder-svg' }}</div>
               <p class="journal-card__title">{{ sample_titles[idx] }}</p>
             </a>

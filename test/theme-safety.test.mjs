@@ -64,9 +64,10 @@ test('editorial homepage leads with Morning Mist and accurate gallery claims', a
 });
 
 test('editorial homepage uses real products, filtered gallery paths, and live prices', async () => {
-  const [feature, curated, templateSource] = await Promise.all([
+  const [feature, curated, styles, templateSource] = await Promise.all([
     text('sections/editorial-feature-story.liquid'),
     text('sections/editorial-curated-prints.liquid'),
+    text('assets/design.css'),
     text('templates/index.json'),
   ]);
   const template = parseShopifyJson(templateSource);
@@ -84,13 +85,25 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   );
   assert.equal(template.sections.curated_prints.settings.eyebrow, "The Collector's Edit");
   assert.equal(template.sections.curated_prints.settings.heading, 'Three photographs. Three distinct moods.');
+  assert.equal(template.sections.curated_prints.settings.text, 'Selected for their light, atmosphere and sense of place—each is presented in my personal favorite format: a framed and matted print.');
   assert.equal(template.sections.curated_prints.blocks.prominence.settings.subtitle, 'Grand Teton National Park');
   assert.equal(template.sections.curated_prints.blocks.sea_light.settings.subtitle, 'Olympic National Park');
   assert.match(curated, /editorial-curated-card--featured/);
   assert.match(curated, /editorial-curated-card--supporting/);
   assert.match(curated, /editorial-curated-card--landscape/);
+  assert.match(curated, /editorial-curated-card__frame/);
+  assert.match(curated, /Framed &amp; matted prints from/);
+  assert.doesNotMatch(curated, /if forloop\.first[^\n]*featured_label/);
+  assert.match(styles, /\.editorial-curated-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,/s);
+  assert.match(styles, /\.editorial-curated-card--supporting\s*\{[^}]*display:\s*block/s);
+  assert.match(styles, /\.editorial-curated-card__media\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
+  assert.match(styles, /\.editorial-curated-card__media\s*\{[^}]*background:\s*transparent/s);
+  assert.match(styles, /\.editorial-curated-card__copy,[\s\S]*text-align:\s*center/);
+  assert.match(styles, /\.editorial-curated-card__frame\s*\{[^}]*border:/s);
+  assert.match(styles, /\.editorial-curated-card__frame--portrait\s*\{[^}]*width:\s*min\(56%,\s*17rem\)/s);
+  assert.match(styles, /\.editorial-curated-card__frame img,[\s\S]*border:[^;]*solid #fff/);
   assert.match(feature, /featured_product\.price_min \| money/);
-  assert.match(curated, /featured_product\.price_min \| money/);
+  assert.match(curated, /24500 \| money/);
 });
 
 test('homepage explains all four print formats and retains artist, business, and journal paths', async () => {

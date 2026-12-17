@@ -108,6 +108,7 @@ test('homepage explains all four print formats and retains artist, business, and
   assert.equal(template.sections.print_formats.blocks.paper.settings.image_asset, 'homepage-fine-art-paper.jpg');
   assert.equal(template.sections.about_artist.settings.button_link, '/pages/about');
   assert.equal(template.sections.business.settings.button_link, '/pages/art-for-business');
+  assert.equal(template.sections.business.settings.image_asset, 'homepage-art-for-business-rustic-lobby.jpg');
   assert.equal(template.sections.journal.settings.blog, 'behind-the-lens');
   assert.equal(header.settings.show_cart, true);
   assert.equal(header.blocks.collections.settings.link, '/#homepage-collections');

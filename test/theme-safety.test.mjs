@@ -95,6 +95,7 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   assert.match(curated, /Framed &amp; matted prints from/);
   assert.match(styles, /editorial-curated-card--supporting\.editorial-curated-card--landscape\s*\{[^}]*1\.15fr[^}]*0\.85fr/s);
   assert.match(styles, /\.editorial-curated-card__frame\s*\{[^}]*border:/s);
+  assert.match(styles, /\.editorial-curated-card__frame img,[\s\S]*border:[^;]*solid #fff/);
   assert.match(feature, /featured_product\.price_min \| money/);
   assert.match(curated, /24500 \| money/);
 });

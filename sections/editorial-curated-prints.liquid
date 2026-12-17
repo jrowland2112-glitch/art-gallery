@@ -23,7 +23,6 @@
             </span>
           </div>
           <div class="editorial-curated-card__copy">
-            {%- if forloop.first -%}<span class="eyebrow">{{ section.settings.featured_label }}</span>{%- endif -%}
             <h3>{{ featured_product.title | default: block.settings.fallback_title }}</h3>
             {%- if block.settings.subtitle != blank -%}<p>{{ block.settings.subtitle }}</p>{%- endif -%}
             {%- if featured_product != blank -%}<p class="editorial-curated-card__price">Framed &amp; matted prints from {{ 24500 | money }}</p>{%- endif -%}

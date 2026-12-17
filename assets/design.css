@@ -357,27 +357,23 @@ h1, h2, h3 { font-weight: 400; }
 
 .editorial-curated-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(21rem, 0.75fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
 }
-.editorial-curated-card { color: inherit; text-decoration: none; }
-.editorial-curated-card--featured { grid-row: 1 / span 2; }
+.editorial-curated-card { display: block; background: var(--editorial-surface); color: inherit; text-decoration: none; }
+.editorial-curated-card--featured { grid-row: auto; }
 .editorial-curated-card--supporting { display: block; background: var(--editorial-surface); }
-.editorial-curated-card__media { display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; padding: clamp(0.75rem, 1.7vw, 1.5rem); background: var(--editorial-surface); }
-.editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 3 / 2; }
-.editorial-curated-card--supporting .editorial-curated-card__media--portrait { aspect-ratio: 1 / 1; }
+.editorial-curated-card__media { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; padding: clamp(0.75rem, 1.7vw, 1.5rem); background: var(--editorial-surface); }
+.editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 4 / 3; }
 .editorial-curated-card__frame { display: block; box-sizing: border-box; padding: clamp(12px, 2.2vw, 36px); border: clamp(7px, 1vw, 16px) solid #242422; background: #fff; box-shadow: inset 0 0 0 1px #d6d3cc, 0 0.75rem 1.6rem rgba(37, 31, 26, 0.18); transition: transform 0.4s ease; }
 .editorial-curated-card__frame--landscape { width: 92%; }
-.editorial-curated-card__frame--portrait { width: min(64%, 18rem); padding: clamp(10px, 1.5vw, 22px); }
+.editorial-curated-card__frame--portrait { width: min(50%, 15rem); padding: clamp(10px, 1.5vw, 22px); }
 .editorial-curated-card__frame img,
 .editorial-curated-card__frame svg { display: block; box-sizing: border-box; width: 100%; height: auto; border: clamp(4px, 0.45vw, 8px) solid #fff; outline: 1px solid rgba(55, 49, 42, 0.24); object-fit: contain; }
 .editorial-curated-card:hover .editorial-curated-card__frame { transform: scale(1.012); }
-.editorial-curated-card__copy { padding-top: 0.85rem; }
+.editorial-curated-card__copy,
 .editorial-curated-card--supporting .editorial-curated-card__copy { padding: clamp(0.9rem, 1.6vw, 1.25rem) clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2vw, 1.5rem); }
-.editorial-curated-card__copy .eyebrow { display: block; margin-bottom: 0.55rem; color: var(--color-highlight); }
 .editorial-curated-card h3 { margin: 0.85rem 0 0.2rem; font-size: clamp(1.25rem, 2vw, 1.55rem); }
-.editorial-curated-card__copy .eyebrow + h3 { margin-top: 0; font-size: clamp(1.65rem, 2.8vw, 2.35rem); }
 .editorial-curated-card p { margin: 0.1rem 0; color: var(--color-muted); font-size: 0.9rem; }
 .editorial-curated-card__price { font-style: italic; }
 
@@ -455,7 +451,7 @@ h1, h2, h3 { font-weight: 400; }
   .editorial-business { grid-template-columns: 1fr; }
   .editorial-feature__media,
   .editorial-business__media { min-height: 0; aspect-ratio: 16 / 9; }
-  .editorial-curated-grid { grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr); }
+  .editorial-curated-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .editorial-journal-card { flex-basis: calc((100% - var(--editorial-journal-gap)) / 2); }
 }
 
@@ -474,8 +470,7 @@ h1, h2, h3 { font-weight: 400; }
   .editorial-curated-grid { display: block; }
   .editorial-curated-card { display: block; margin-bottom: 1.5rem; }
   .editorial-curated-card--supporting { display: block; }
-  .editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 3 / 2; }
-  .editorial-curated-card--supporting .editorial-curated-card__media--portrait { aspect-ratio: 1 / 1; }
+  .editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 4 / 3; }
   .editorial-feature__copy,
   .editorial-business__copy { padding: 2rem 1.25rem; }
   .editorial-formats__intro h2 { white-space: normal; }
@@ -487,6 +482,5 @@ h1, h2, h3 { font-weight: 400; }
   .editorial-paths,
   .editorial-formats { grid-template-columns: 1fr; }
   .editorial-curated-card--supporting { display: block; }
-  .editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 3 / 2; }
-  .editorial-curated-card--supporting .editorial-curated-card__media--portrait { aspect-ratio: 1 / 1; }
+  .editorial-curated-card--supporting .editorial-curated-card__media { height: auto; aspect-ratio: 4 / 3; }
 }

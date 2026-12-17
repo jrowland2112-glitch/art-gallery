@@ -93,8 +93,10 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   assert.match(curated, /editorial-curated-card--landscape/);
   assert.match(curated, /editorial-curated-card__frame/);
   assert.match(curated, /Framed &amp; matted prints from/);
+  assert.doesNotMatch(curated, /if forloop\.first[^\n]*featured_label/);
+  assert.match(styles, /\.editorial-curated-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,/s);
   assert.match(styles, /\.editorial-curated-card--supporting\s*\{[^}]*display:\s*block/s);
-  assert.match(styles, /\.editorial-curated-card--supporting \.editorial-curated-card__media--portrait\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s);
+  assert.match(styles, /\.editorial-curated-card__media\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/s);
   assert.match(styles, /\.editorial-curated-card__frame\s*\{[^}]*border:/s);
   assert.match(styles, /\.editorial-curated-card__frame img,[\s\S]*border:[^;]*solid #fff/);
   assert.match(feature, /featured_product\.price_min \| money/);

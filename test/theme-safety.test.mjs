@@ -85,14 +85,18 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   );
   assert.equal(template.sections.curated_prints.settings.eyebrow, "The Collector's Edit");
   assert.equal(template.sections.curated_prints.settings.heading, 'Three photographs. Three distinct moods.');
+  assert.equal(template.sections.curated_prints.settings.text, 'Selected for their light, atmosphere and sense of place—each is presented in my personal favorite format: a framed and matted print.');
   assert.equal(template.sections.curated_prints.blocks.prominence.settings.subtitle, 'Grand Teton National Park');
   assert.equal(template.sections.curated_prints.blocks.sea_light.settings.subtitle, 'Olympic National Park');
   assert.match(curated, /editorial-curated-card--featured/);
   assert.match(curated, /editorial-curated-card--supporting/);
   assert.match(curated, /editorial-curated-card--landscape/);
+  assert.match(curated, /editorial-curated-card__frame/);
+  assert.match(curated, /Framed &amp; matted prints from/);
   assert.match(styles, /editorial-curated-card--supporting\.editorial-curated-card--landscape\s*\{[^}]*1\.15fr[^}]*0\.85fr/s);
+  assert.match(styles, /\.editorial-curated-card__frame\s*\{[^}]*border:/s);
   assert.match(feature, /featured_product\.price_min \| money/);
-  assert.match(curated, /featured_product\.price_min \| money/);
+  assert.match(curated, /24500 \| money/);
 });
 
 test('homepage explains all four print formats and retains artist, business, and journal paths', async () => {

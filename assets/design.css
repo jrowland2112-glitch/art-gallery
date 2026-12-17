@@ -365,13 +365,14 @@ h1, h2, h3 { font-weight: 400; }
 .editorial-curated-card--featured { grid-row: 1 / span 2; }
 .editorial-curated-card--supporting { display: grid; grid-template-columns: minmax(8rem, 0.9fr) minmax(0, 1.1fr); background: var(--editorial-surface); }
 .editorial-curated-card--supporting.editorial-curated-card--landscape { grid-template-columns: minmax(0, 1.15fr) minmax(11rem, 0.85fr); }
-.editorial-curated-card__media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--editorial-surface); }
+.editorial-curated-card__media { display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; padding: clamp(0.75rem, 1.7vw, 1.5rem); background: var(--editorial-surface); }
 .editorial-curated-card--supporting .editorial-curated-card__media { height: 100%; aspect-ratio: auto; }
-.editorial-curated-card__media img,
-.editorial-curated-card__media svg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease; }
-.editorial-curated-card__media--portrait img { object-fit: contain; padding: 1rem; }
-.editorial-curated-card--supporting.editorial-curated-card--landscape .editorial-curated-card__media img { object-fit: contain; }
-.editorial-curated-card:hover img { transform: scale(1.02); }
+.editorial-curated-card__frame { display: block; box-sizing: border-box; padding: clamp(0.55rem, 1.2vw, 1.05rem); border: clamp(4px, 0.55vw, 8px) solid #211f1b; background: #fff; box-shadow: 0 0.75rem 1.6rem rgba(37, 31, 26, 0.16); transition: transform 0.4s ease; }
+.editorial-curated-card__frame--landscape { width: 92%; aspect-ratio: 3 / 2; }
+.editorial-curated-card__frame--portrait { width: min(72%, 22rem); aspect-ratio: 2 / 3; }
+.editorial-curated-card__frame img,
+.editorial-curated-card__frame svg { display: block; width: 100%; height: 100%; object-fit: cover; outline: 1px solid rgba(37, 31, 26, 0.12); }
+.editorial-curated-card:hover .editorial-curated-card__frame { transform: scale(1.012); }
 .editorial-curated-card__copy { padding-top: 0.85rem; }
 .editorial-curated-card--supporting .editorial-curated-card__copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1rem, 2vw, 1.5rem); }
 .editorial-curated-card--supporting.editorial-curated-card--landscape .editorial-curated-card__copy { padding-right: clamp(1.5rem, 3vw, 2.25rem); }

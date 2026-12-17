@@ -372,7 +372,7 @@ h1, h2, h3 { font-weight: 400; }
 .editorial-curated-card__frame svg { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: auto; border: clamp(4px, 0.45vw, 8px) solid #fff; outline: 1px solid rgba(55, 49, 42, 0.24); object-fit: contain; }
 .editorial-curated-card:hover .editorial-curated-card__frame { transform: scale(1.012); }
 .editorial-curated-card__copy,
-.editorial-curated-card--supporting .editorial-curated-card__copy { padding: clamp(0.9rem, 1.6vw, 1.25rem) clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2vw, 1.5rem); }
+.editorial-curated-card--supporting .editorial-curated-card__copy { padding: clamp(0.9rem, 1.6vw, 1.25rem) clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2vw, 1.5rem); text-align: center; }
 .editorial-curated-card h3 { margin: 0.85rem 0 0.2rem; font-size: clamp(1.25rem, 2vw, 1.55rem); }
 .editorial-curated-card p { margin: 0.1rem 0; color: var(--color-muted); font-size: 0.9rem; }
 .editorial-curated-card__price { font-style: italic; }

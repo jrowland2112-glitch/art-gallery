@@ -80,8 +80,12 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   assert.equal(template.sections.gallery_paths.blocks.geometry.settings.link, '/collections/all/subject-cities-architecture');
   assert.deepEqual(
     template.sections.curated_prints.block_order.map((id) => template.sections.curated_prints.blocks[id].settings.product),
-    ['prominence', 'sunrise-at-wonderland', 'where-the-light-finds-the-sea'],
+    ['sunrise-at-wonderland', 'prominence', 'where-the-light-finds-the-sea'],
   );
+  assert.equal(template.sections.curated_prints.settings.eyebrow, "The Collector's Edit");
+  assert.equal(template.sections.curated_prints.settings.heading, 'Three photographs. Three distinct moods.');
+  assert.match(curated, /editorial-curated-card--featured/);
+  assert.match(curated, /editorial-curated-card--supporting/);
   assert.match(feature, /featured_product\.price_min \| money/);
   assert.match(curated, /featured_product\.price_min \| money/);
 });

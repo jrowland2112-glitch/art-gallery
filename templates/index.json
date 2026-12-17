@@ -64,12 +64,13 @@
         "wonderland": { "type": "print", "settings": { "product": "sunrise-at-wonderland", "fallback_title": "Sunrise at Wonderland", "subtitle": "Acadia National Park" } },
         "sea_light": { "type": "print", "settings": { "product": "where-the-light-finds-the-sea", "fallback_title": "Where the Light Finds the Sea", "subtitle": "Coastal landscape" } }
       },
-      "block_order": ["prominence", "wonderland", "sea_light"],
+      "block_order": ["wonderland", "prominence", "sea_light"],
       "settings": {
-        "eyebrow": "From the gallery",
-        "heading": "Moments worth keeping.",
-        "text": "A selection of photographs to live with and return to.",
-        "link_label": "Shop the gallery"
+        "eyebrow": "The Collector's Edit",
+        "heading": "Three photographs. Three distinct moods.",
+        "text": "Selected for their light, atmosphere and sense of place.",
+        "featured_label": "Featured selection",
+        "link_label": "View the full collection"
       }
     },
     "print_formats": {

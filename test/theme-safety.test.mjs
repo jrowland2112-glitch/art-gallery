@@ -64,9 +64,10 @@ test('editorial homepage leads with Morning Mist and accurate gallery claims', a
 });
 
 test('editorial homepage uses real products, filtered gallery paths, and live prices', async () => {
-  const [feature, curated, templateSource] = await Promise.all([
+  const [feature, curated, styles, templateSource] = await Promise.all([
     text('sections/editorial-feature-story.liquid'),
     text('sections/editorial-curated-prints.liquid'),
+    text('assets/design.css'),
     text('templates/index.json'),
   ]);
   const template = parseShopifyJson(templateSource);
@@ -89,6 +90,7 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   assert.match(curated, /editorial-curated-card--featured/);
   assert.match(curated, /editorial-curated-card--supporting/);
   assert.match(curated, /editorial-curated-card--landscape/);
+  assert.match(styles, /editorial-curated-card--supporting\.editorial-curated-card--landscape\s*\{[^}]*1\.15fr[^}]*0\.85fr/s);
   assert.match(feature, /featured_product\.price_min \| money/);
   assert.match(curated, /featured_product\.price_min \| money/);
 });

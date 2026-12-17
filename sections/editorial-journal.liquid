@@ -1,22 +1,32 @@
 {%- assign journal = section.settings.blog -%}
 
 <section class="editorial-homepage editorial-section editorial-section--ruled">
-  <div class="page-width">
+  <div class="page-width" data-journal-carousel>
     <div class="editorial-section__header">
       <div>
         <span class="eyebrow">{{ section.settings.eyebrow }}</span>
         <h2>{{ section.settings.heading }}</h2>
       </div>
-      <a class="editorial-text-link" href="{{ journal.url | default: '/blogs/behind-the-lens' }}">{{ section.settings.link_label }}</a>
+      <div class="editorial-journal__actions">
+        <a class="editorial-text-link" href="{{ journal.url | default: '/blogs/behind-the-lens' }}">{{ section.settings.link_label }}</a>
+        <div class="editorial-journal__controls" aria-label="Browse Field Journal entries">
+          <button type="button" class="editorial-journal__arrow" data-journal-prev aria-label="Show previous Field Journal entry">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="editorial-journal__arrow" data-journal-next aria-label="Show next Field Journal entry">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="editorial-journal-grid">
+    <div class="editorial-journal-track" data-journal-track tabindex="0" aria-label="Latest Field Journal entries">
       {%- if journal != blank and journal.articles_count > 0 -%}
-        {%- for article in journal.articles limit: 2 -%}
-          <a class="editorial-journal-card" href="{{ article.url }}">
+        {%- for article in journal.articles limit: 9 -%}
+          <a class="editorial-journal-card" href="{{ article.url }}" data-journal-card>
             <div class="editorial-journal-card__media">
               {%- if article.image != blank -%}
-                {{ article.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: article.image.alt | default: article.title }}
+                {{ article.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw', widths: '500, 700, 900, 1200, 1400', alt: article.image.alt | default: article.title }}
               {%- else -%}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
               {%- endif -%}
@@ -27,10 +37,10 @@
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
-          <a class="editorial-journal-card" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          <a class="editorial-journal-card" href="{{ block.settings.link | default: '#' }}" data-journal-card {{ block.shopify_attributes }}>
             <div class="editorial-journal-card__media">
               {%- if block.settings.image != blank -%}
-                {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: block.settings.title }}
+                {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw', widths: '500, 700, 900, 1200, 1400', alt: block.settings.title }}
               {%- else -%}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
               {%- endif -%}
@@ -65,7 +75,7 @@
       ]
     }
   ],
-  "max_blocks": 2,
-  "presets": [{ "name": "Editorial journal", "blocks": [{ "type": "fallback" }, { "type": "fallback" }] }]
+  "max_blocks": 9,
+  "presets": [{ "name": "Editorial journal", "blocks": [{ "type": "fallback" }, { "type": "fallback" }, { "type": "fallback" }] }]
 }
 {% endschema %}

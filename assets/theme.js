@@ -1157,7 +1157,7 @@
     var prev = root.querySelector('[data-journal-prev]');
     var next = root.querySelector('[data-journal-next]');
     if (!track || !prev || !next) return;
-    var cards = Array.prototype.slice.call(track.querySelectorAll('.journal-card'));
+    var cards = Array.prototype.slice.call(track.querySelectorAll('[data-journal-card]'));
 
     if (cards.length < 2) {
       prev.hidden = true;
@@ -1170,6 +1170,15 @@
       var gap = parseFloat(styles.columnGap || styles.gap) || 0;
       return cards[0].getBoundingClientRect().width + gap;
     }
+
+    function updateControls() {
+      var canScroll = track.scrollWidth > track.clientWidth + 2;
+      prev.hidden = !canScroll;
+      next.hidden = !canScroll;
+    }
+
+    updateControls();
+    window.addEventListener('resize', updateControls);
 
     prev.addEventListener('click', function () {
       var max = Math.max(0, track.scrollWidth - track.clientWidth);

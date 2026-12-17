@@ -87,10 +87,11 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
 });
 
 test('homepage explains all four print formats and retains artist, business, and journal paths', async () => {
-  const [formats, business, journal, templateSource, headerSource] = await Promise.all([
+  const [formats, business, journal, theme, templateSource, headerSource] = await Promise.all([
     text('sections/editorial-print-formats.liquid'),
     text('sections/editorial-business-feature.liquid'),
     text('sections/editorial-journal.liquid'),
+    text('assets/theme.js'),
     text('templates/index.json'),
     text('sections/header-group.json'),
   ]);
@@ -114,7 +115,11 @@ test('homepage explains all four print formats and retains artist, business, and
   assert.equal(header.blocks.collections.settings.link, '/#homepage-collections');
   assert.match(formats, /routes\.all_products_collection_url/);
   assert.match(business, /Artwork shown in an illustrative interior/);
-  assert.match(journal, /journal\.articles limit: 2/);
+  assert.match(journal, /journal\.articles limit: 9/);
+  assert.match(journal, /data-journal-track/);
+  assert.match(journal, /data-journal-prev/);
+  assert.match(journal, /data-journal-next/);
+  assert.match(theme, /querySelectorAll\('\[data-journal-card\]'\)/);
 });
 
 test('theme tooling excludes notification templates from Shopify operations', async () => {

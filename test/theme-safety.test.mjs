@@ -64,7 +64,7 @@ test('editorial homepage leads with Morning Mist and accurate gallery claims', a
   assert.equal(settings.product, 'frank-melville-mist');
   assert.equal(settings.image_asset, 'homepage-morning-mist-room.jpg');
   assert.equal(settings.caption_title, 'Morning Mist');
-  assert.equal(settings.price_note, 'Paper prints from $75.');
+  assert.equal(settings.price_note, '');
   assert.match(hero, /Four museum-quality print formats/);
   assert.match(hero, /Select works available up to 40″ × 60″/);
   assert.match(styles, /\.editorial-hero\s*\{[^}]*grid-template-columns:/s);

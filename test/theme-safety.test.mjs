@@ -59,6 +59,7 @@ test('editorial homepage leads with Morning Mist and accurate gallery claims', a
   assert.equal(settings.price_note, 'Paper prints from $75.');
   assert.match(hero, /Four museum-quality print formats/);
   assert.match(hero, /Select works available up to 40″ × 60″/);
+  assert.match(hero, /<span>Free Shipping<\/span>/);
   assert.match(styles, /\.editorial-hero\s*\{[^}]*grid-template-columns:/s);
   assert.match(styles, /@media \(max-width: 989px\)[\s\S]*?\.editorial-hero\s*\{\s*grid-template-columns:\s*1fr;/);
 });

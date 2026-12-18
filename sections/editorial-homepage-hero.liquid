@@ -14,7 +14,8 @@
           <em>{{ section.settings.heading_line_2 }}</em>
           <span>{{ section.settings.heading_line_3 }}</span>
         </h1>
-        {%- if section.settings.text != blank -%}<div class="editorial-hero__text rte">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="editorial-hero__text editorial-hero__text--desktop rte">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.mobile_text != blank -%}<p class="editorial-hero__text editorial-hero__text--mobile">{{ section.settings.mobile_text }}</p>{%- endif -%}
         <div class="editorial-hero__actions">
           <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
           {%- if section.settings.secondary_label != blank -%}
@@ -35,16 +36,17 @@
           {%- endif -%}
         </a>
         <div class="editorial-hero__caption">
-          <span><em>{{ featured_product.title | default: section.settings.caption_title }}</em>{% if section.settings.caption_detail != blank %} · {{ section.settings.caption_detail }}{% endif %}</span>
+          <span><em>{{ featured_product.title | default: section.settings.caption_title }}</em>{% if section.settings.caption_detail != blank %}<span class="editorial-hero__caption-detail"> · {{ section.settings.caption_detail }}</span>{% endif %}</span>
           <a href="{{ hero_link }}">View print</a>
         </div>
       </div>
     </div>
 
     <div class="editorial-proof" aria-label="Gallery highlights">
-      <span>Original photography by Joseph Rowland</span>
-      <span>Four museum-quality print formats</span>
-      <span>Select works available up to 40″ × 60″</span>
+      <span class="editorial-proof__desktop">Original photography by Joseph Rowland</span>
+      <span class="editorial-proof__desktop">Four museum-quality print formats</span>
+      <span class="editorial-proof__desktop">Select works available up to 40″ × 60″</span>
+      <span class="editorial-proof__mobile">Original photography · Four print formats · Select works to 40″ × 60″</span>
     </div>
   </div>
 </section>
@@ -61,6 +63,7 @@
     { "type": "text", "id": "heading_line_2", "label": "Heading line 2 (italic)", "default": "A feeling." },
     { "type": "text", "id": "heading_line_3", "label": "Heading line 3", "default": "A photograph." },
     { "type": "richtext", "id": "text", "label": "Introduction", "default": "<p>From the quiet beauty of familiar places to the drama of the natural world. Bring a piece of that moment home.</p>" },
+    { "type": "text", "id": "mobile_text", "label": "Mobile introduction", "default": "Bring the quiet beauty of extraordinary places home." },
     { "type": "text", "id": "button_label", "label": "Primary button", "default": "Explore the gallery" },
     { "type": "url", "id": "button_link", "label": "Primary link" },
     { "type": "text", "id": "secondary_label", "label": "Secondary link label", "default": "Meet the artist" },

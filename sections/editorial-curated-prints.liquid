@@ -1,4 +1,4 @@
-<section class="editorial-homepage editorial-section editorial-section--ruled">
+<section class="editorial-homepage editorial-section editorial-section--ruled editorial-curated-section">
   <div class="page-width">
     <div class="editorial-section__header">
       <div>
@@ -9,7 +9,8 @@
       <a class="editorial-text-link" href="{{ routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>
     </div>
 
-    <div class="editorial-curated-grid">
+    <p class="visually-hidden" id="CollectorSwipe-{{ section.id }}">Swipe horizontally or use the Tab key to browse all three photographs.</p>
+    <div class="editorial-curated-grid" data-curated-track tabindex="0" role="region" aria-label="Collector's Edit photographs" aria-describedby="CollectorSwipe-{{ section.id }}">
       {%- for block in section.blocks -%}
         {%- assign featured_product = block.settings.product -%}
         <a class="editorial-curated-card{% if forloop.first %} editorial-curated-card--featured{% else %} editorial-curated-card--supporting{% endif %}{% if featured_product.featured_image.aspect_ratio > 1.1 %} editorial-curated-card--landscape{% endif %}" href="{{ featured_product.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>

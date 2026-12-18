@@ -19,6 +19,7 @@
         "heading_line_2": "A feeling.",
         "heading_line_3": "A photograph.",
         "text": "<p>From the quiet beauty of familiar places to the drama of the natural world. Bring a piece of that moment home.</p>",
+        "mobile_text": "Bring the quiet beauty of extraordinary places home.",
         "button_label": "Explore the gallery",
         "button_link": "/collections/all",
         "secondary_label": "Meet the artist",
@@ -53,6 +54,7 @@
         "location": "Montauk Point, Long Island",
         "quote": "Some places feel like coming home.",
         "text": "<p>As a child, my father would gather us into the family station wagon and drive east to Montauk. Decades later, standing on those same rocks, I still feel that same sense of wonder.</p>",
+        "mobile_text": "Some places feel like coming home. Childhood trips with my father made Montauk special; decades later, the lighthouse still fills me with that same sense of wonder.",
         "formats": "Available as paper, framed, metal and gallery-wrapped canvas.",
         "button_label": "Discover this photograph"
       }

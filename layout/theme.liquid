@@ -15,7 +15,7 @@
     {{ content_for_header }}
   </head>
 
-  <body>
+  <body class="template-{{ template.name | handle }}">
     <a class="skip-link" href="#main">Skip to content</a>
     {% sections 'header-group' %}
 

@@ -4,7 +4,7 @@
   assign feature_link = featured_product.url | default: routes.all_products_collection_url
 -%}
 
-<section class="editorial-homepage editorial-section editorial-section--ruled">
+<section class="editorial-homepage editorial-section editorial-section--ruled editorial-feature-section">
   <div class="page-width">
     <div class="editorial-feature">
       <a class="editorial-feature__media" href="{{ feature_link }}" aria-label="View {{ featured_product.title | default: section.settings.heading | escape }}">
@@ -18,8 +18,11 @@
         <span class="eyebrow">{{ section.settings.eyebrow }}</span>
         <h2>{{ featured_product.title | default: section.settings.heading }}</h2>
         {%- if section.settings.location != blank -%}<p class="editorial-feature__location">{{ section.settings.location }}</p>{%- endif -%}
-        {%- if section.settings.quote != blank -%}<p class="editorial-feature__quote"><em>{{ section.settings.quote }}</em></p>{%- endif -%}
-        <div class="rte">{{ section.settings.text }}</div>
+        <div class="editorial-feature__story--desktop">
+          {%- if section.settings.quote != blank -%}<p class="editorial-feature__quote"><em>{{ section.settings.quote }}</em></p>{%- endif -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        </div>
+        {%- if section.settings.mobile_text != blank -%}<p class="editorial-feature__story--mobile">{{ section.settings.mobile_text }}</p>{%- endif -%}
         {%- if section.settings.formats != blank -%}<p class="editorial-feature__formats">{{ section.settings.formats }}</p>{%- endif -%}
         {%- if featured_product != blank -%}<p class="editorial-feature__price">Paper prints from {{ featured_product.price_min | money }}.</p>{%- endif -%}
         <a class="button" href="{{ feature_link }}">{{ section.settings.button_label }}</a>
@@ -39,6 +42,7 @@
     { "type": "text", "id": "location", "label": "Location", "default": "Montauk Point, Long Island" },
     { "type": "text", "id": "quote", "label": "Italic introduction", "default": "Some places feel like coming home." },
     { "type": "richtext", "id": "text", "label": "Story", "default": "<p>As a child, my father would gather us into the family station wagon and drive east to Montauk. Decades later, standing on those same rocks, I still feel that same sense of wonder.</p>" },
+    { "type": "textarea", "id": "mobile_text", "label": "Mobile story", "default": "Some places feel like coming home. Childhood trips with my father made Montauk special; decades later, the lighthouse still fills me with that same sense of wonder." },
     { "type": "text", "id": "formats", "label": "Formats", "default": "Available as paper, framed, metal and gallery-wrapped canvas." },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Discover this photograph" }
   ],

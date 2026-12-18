@@ -150,6 +150,35 @@ test('homepage explains all four print formats and retains artist, business, and
   assert.match(theme, /querySelectorAll\('\[data-journal-card\]'\)/);
 });
 
+test('mobile homepage stays compact, photograph-led, and fully navigable', async () => {
+  const [layout, hero, feature, curated, styles, theme, templateSource] = await Promise.all([
+    text('layout/theme.liquid'),
+    text('sections/editorial-homepage-hero.liquid'),
+    text('sections/editorial-feature-story.liquid'),
+    text('sections/editorial-curated-prints.liquid'),
+    text('assets/design.css'),
+    text('assets/theme.js'),
+    text('templates/index.json'),
+  ]);
+  const template = parseShopifyJson(templateSource);
+
+  assert.match(layout, /<body class="template-\{\{ template\.name \| handle \}\}">/);
+  assert.equal(template.sections.editorial_hero.settings.mobile_text, 'Bring the quiet beauty of extraordinary places home.');
+  assert.match(hero, /editorial-hero__text--mobile/);
+  assert.match(hero, /editorial-proof__mobile/);
+  assert.match(feature, /editorial-feature__story--mobile/);
+  assert.match(curated, /data-curated-track/);
+  assert.match(curated, /tabindex="0" role="region"/);
+  assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.editorial-hero__visual\s*\{\s*order:\s*-1;/);
+  assert.match(styles, /#homepage-collections[\s\S]*?\.editorial-paths\s*\{\s*grid-template-columns:\s*repeat\(2,/);
+  assert.match(styles, /\.editorial-curated-grid\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?scroll-snap-type:\s*x mandatory;/);
+  assert.match(styles, /\.editorial-formats\s*\{\s*grid-template-columns:\s*repeat\(2,/);
+  assert.match(styles, /\.editorial-journal-card:first-child\s*\{\s*display:\s*block;/);
+  assert.match(styles, /\.template-index \.site-footer__project-inquiry\s*\{\s*display:\s*none;/);
+  assert.match(theme, /function initCuratedCarousel/);
+  assert.match(theme, /event\.key === 'ArrowRight'/);
+});
+
 test('theme tooling excludes notification templates from Shopify operations', async () => {
   const shopifyIgnore = await text('.shopifyignore');
   const themeCheck = await text('.theme-check.yml');

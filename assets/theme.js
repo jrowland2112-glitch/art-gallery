@@ -1192,6 +1192,22 @@
     });
   }
 
+  function initCuratedCarousel(track) {
+    if (track.dataset.curatedReady) return;
+    track.dataset.curatedReady = '1';
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.editorial-curated-card'));
+    if (cards.length < 2) return;
+
+    track.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      var styles = window.getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      var direction = event.key === 'ArrowRight' ? 1 : -1;
+      track.scrollBy({ left: direction * (cards[0].getBoundingClientRect().width + gap), behavior: 'smooth' });
+      event.preventDefault();
+    });
+  }
+
   function initGalleryFilters(filters) {
     if (filters.dataset.galleryFiltersReady) return;
     filters.dataset.galleryFiltersReady = '1';
@@ -1217,6 +1233,7 @@
     document.querySelectorAll('[data-product]').forEach(initProduct);
     document.querySelectorAll('[data-slideshow]').forEach(initSlideshow);
     document.querySelectorAll('[data-journal-carousel]').forEach(initJournalCarousel);
+    document.querySelectorAll('[data-curated-track]').forEach(initCuratedCarousel);
     document.querySelectorAll('[data-gallery-filters]').forEach(initGalleryFilters);
   }
 

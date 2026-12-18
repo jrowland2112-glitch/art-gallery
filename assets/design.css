@@ -410,6 +410,7 @@ h1, h2, h3 { font-weight: 400; }
 .editorial-business__media svg { width: 100%; height: 100%; object-fit: cover; }
 
 .editorial-journal__actions { display: flex; align-items: center; gap: 1rem; }
+.editorial-journal__heading--mobile { display: none; }
 .editorial-journal__controls { display: flex; gap: 0.45rem; }
 .editorial-journal__arrow {
   display: grid;
@@ -558,16 +559,30 @@ h1, h2, h3 { font-weight: 400; }
   .editorial-business__disclaimer { display: none; }
 
   .editorial-journal-section .editorial-section__header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .editorial-journal-section .editorial-section__header h2 {
+  .editorial-journal-section .editorial-section__header .eyebrow,
+  .editorial-journal__heading--desktop { display: none; }
+  .editorial-journal__heading--mobile {
+    display: block;
+    margin: 0;
     font-size: calc(clamp(1rem, 4.1vw, 1.2rem) * var(--heading-scale));
     font-weight: 600;
     line-height: 1.05;
+    white-space: nowrap;
   }
   .editorial-journal__actions { width: auto; }
   .editorial-journal__controls { display: none; }
-  .editorial-journal-track { display: block; overflow: visible; }
-  .editorial-journal-card { display: none; }
-  .editorial-journal-card:first-child { display: block; }
+  .editorial-journal-track {
+    display: flex;
+    gap: 0.85rem;
+    margin-right: calc(-1 * var(--page-margin));
+    padding: 0.1rem var(--page-margin) 0.65rem 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .editorial-journal-card { display: block; flex: 0 0 82%; scroll-snap-align: start; }
   .editorial-journal-card h3 { margin-top: 0.6rem; font-size: 1.25rem; }
   .editorial-journal-card__excerpt { display: none; }
 

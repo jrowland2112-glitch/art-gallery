@@ -173,10 +173,13 @@ test('mobile homepage stays compact, photograph-led, and fully navigable', async
   assert.match(styles, /#homepage-collections[\s\S]*?\.editorial-paths\s*\{\s*grid-template-columns:\s*repeat\(2,/);
   assert.match(styles, /\.editorial-curated-grid\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?scroll-snap-type:\s*x mandatory;/);
   assert.match(styles, /\.editorial-formats\s*\{\s*grid-template-columns:\s*repeat\(2,/);
-  assert.match(styles, /\.editorial-journal-card:first-child\s*\{\s*display:\s*block;/);
+  assert.match(styles, /\.editorial-journal__heading--mobile\s*\{[\s\S]*?white-space:\s*nowrap;/);
+  assert.match(styles, /\.editorial-journal-track\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?scroll-snap-type:\s*x mandatory;/);
+  assert.match(styles, /\.editorial-journal-card\s*\{\s*display:\s*block;\s*flex:\s*0 0 82%;/);
   assert.match(styles, /\.template-index \.site-footer__project-inquiry\s*\{\s*display:\s*none;/);
   assert.match(theme, /function initCuratedCarousel/);
   assert.match(theme, /event\.key === 'ArrowRight'/);
+  assert.match(theme, /direction \* stepWidth\(\)/);
 });
 
 test('theme tooling excludes notification templates from Shopify operations', async () => {

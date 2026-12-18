@@ -1180,6 +1180,13 @@
     updateControls();
     window.addEventListener('resize', updateControls);
 
+    track.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      var direction = event.key === 'ArrowRight' ? 1 : -1;
+      track.scrollBy({ left: direction * stepWidth(), behavior: 'smooth' });
+      event.preventDefault();
+    });
+
     prev.addEventListener('click', function () {
       var max = Math.max(0, track.scrollWidth - track.clientWidth);
       if (track.scrollLeft <= 2) track.scrollTo({ left: max, behavior: 'smooth' });

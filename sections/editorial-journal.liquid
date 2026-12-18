@@ -5,7 +5,8 @@
     <div class="editorial-section__header">
       <div>
         <span class="eyebrow">{{ section.settings.eyebrow }}</span>
-        <h2>{{ section.settings.heading }}</h2>
+        <h2 class="editorial-journal__heading editorial-journal__heading--desktop">{{ section.settings.heading }}</h2>
+        <h2 class="editorial-journal__heading editorial-journal__heading--mobile">{{ section.settings.eyebrow }}</h2>
       </div>
       <div class="editorial-journal__actions">
         <a class="editorial-text-link" href="{{ journal.url | default: '/blogs/behind-the-lens' }}">{{ section.settings.link_label }}</a>
@@ -20,7 +21,7 @@
       </div>
     </div>
 
-    <div class="editorial-journal-track" data-journal-track tabindex="0" aria-label="Latest Field Journal entries">
+    <div class="editorial-journal-track" data-journal-track tabindex="0" role="region" aria-label="Latest Field Journal entries; swipe or use the arrow keys to browse">
       {%- if journal != blank and journal.articles_count > 0 -%}
         {%- for article in journal.articles limit: 9 -%}
           <a class="editorial-journal-card" href="{{ article.url }}" data-journal-card>

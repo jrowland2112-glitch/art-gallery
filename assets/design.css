@@ -558,18 +558,24 @@ h1, h2, h3 { font-weight: 400; }
   .editorial-business__copy .button { margin-top: 0.8rem; }
   .editorial-business__disclaimer { display: none; }
 
-  .editorial-journal-section .editorial-section__header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .editorial-journal-section .editorial-section__header {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: end;
+    column-gap: 0.75rem;
+  }
   .editorial-journal-section .editorial-section__header .eyebrow,
   .editorial-journal__heading--desktop { display: none; }
-  .editorial-journal__heading--mobile {
+  .editorial-journal-section .editorial-section__header .editorial-journal__heading--mobile {
     display: block;
     margin: 0;
-    font-size: calc(clamp(1rem, 4.1vw, 1.2rem) * var(--heading-scale));
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.05;
     white-space: nowrap;
   }
-  .editorial-journal__actions { width: auto; }
+  .editorial-journal__actions { width: auto; min-width: 0; justify-self: end; }
+  .editorial-journal__actions .editorial-text-link { font-size: 0.9rem; white-space: nowrap; }
   .editorial-journal__controls { display: none; }
   .editorial-journal-track {
     display: flex;

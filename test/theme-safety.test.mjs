@@ -173,7 +173,8 @@ test('mobile homepage stays compact, photograph-led, and fully navigable', async
   assert.match(styles, /#homepage-collections[\s\S]*?\.editorial-paths\s*\{\s*grid-template-columns:\s*repeat\(2,/);
   assert.match(styles, /\.editorial-curated-grid\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?scroll-snap-type:\s*x mandatory;/);
   assert.match(styles, /\.editorial-formats\s*\{\s*grid-template-columns:\s*repeat\(2,/);
-  assert.match(styles, /\.editorial-journal__heading--mobile\s*\{[\s\S]*?white-space:\s*nowrap;/);
+  assert.match(styles, /\.editorial-journal-section \.editorial-section__header\s*\{[\s\S]*?grid-template-columns:\s*max-content minmax\(0, 1fr\);/);
+  assert.match(styles, /\.editorial-journal-section \.editorial-section__header \.editorial-journal__heading--mobile\s*\{[\s\S]*?font-size:\s*1rem;[\s\S]*?white-space:\s*nowrap;/);
   assert.match(styles, /\.editorial-journal-track\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?scroll-snap-type:\s*x mandatory;/);
   assert.match(styles, /\.editorial-journal-card\s*\{\s*display:\s*block;\s*flex:\s*0 0 82%;/);
   assert.match(styles, /\.template-index \.site-footer__project-inquiry\s*\{\s*display:\s*none;/);

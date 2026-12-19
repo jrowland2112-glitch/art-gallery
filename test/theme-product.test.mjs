@@ -205,7 +205,7 @@ test('product initialization is idempotent when Shopify reloads a section', () =
   assert.equal(dom.window.document.querySelector('input[name="id"]').value, '3');
 });
 
-test('paper print choices use the 12x18 bordered-paper preview and correct variant', () => {
+test('paper print choices use the 12x18 full-bleed preview and correct variant', () => {
   const dom = loadProduct();
   const document = dom.window.document;
   const paperButton = document.querySelector('[data-paper-finish-button]');
@@ -223,8 +223,8 @@ test('paper print choices use the 12x18 bordered-paper preview and correct varia
   assert.equal(document.querySelector('[data-option-kind="size"]').hidden, true);
   assert.match(document.querySelector('.paper-print-size-note').textContent, /currently available in 12\u00d718 size/);
   assert.equal(document.querySelector('[data-frame-preview]').classList.contains('is-paper'), true);
-  assert.match(document.querySelector('[data-finish-caption]').textContent, /white border preview/);
-  assert.match(document.querySelector('[data-finish-note]').textContent, /approximately ⅜-inch or wider white border/);
+  assert.match(document.querySelector('[data-finish-caption]').textContent, /full-bleed preview/);
+  assert.match(document.querySelector('[data-finish-note]').textContent, /extending to every edge of the paper/);
   assert.deepEqual([...document.querySelector('[data-mobile-size-select]').options].map((option) => option.value), ['12x18']);
 
   document.querySelector('[data-paper-finish-value="Paper Print - Photo Rag Matte"]').click();
@@ -401,7 +401,7 @@ test('enlarged framed preview scales mat and frame to the selected physical size
   assert.ok(largeHeight > firstHeight);
 });
 
-test('enlarged paper preview mirrors the minimum half-inch white border in the 12x18 print file', () => {
+test('enlarged paper preview remains full bleed without a simulated white border', () => {
   const dom = loadProduct();
   const document = dom.window.document;
   document.querySelector('[data-paper-finish-button]').click();
@@ -409,19 +409,11 @@ test('enlarged paper preview mirrors the minimum half-inch white border in the 1
 
   const preview = document.querySelector('[data-product-lightbox-preview]');
   const image = document.querySelector('[data-product-lightbox-image]');
-  const borderX = parseFloat(preview.style.getPropertyValue('--paper-border-x'));
-  const borderY = parseFloat(preview.style.getPropertyValue('--paper-border-y'));
-  const imageWidth = parseFloat(image.style.width);
-  const imageHeight = parseFloat(image.style.height);
-
   assert.equal(preview.classList.contains('is-paper'), true);
-  assert.ok(Math.abs((borderY / imageHeight) - (0.5 / 11)) < 0.0001);
-  assert.ok(Math.abs((borderX / imageWidth) - (0.75 / 16.5)) < 0.0001);
-  assert.match(themeStyles, /\.frame-preview\.is-paper[\s\S]*background:\s*#fff/);
-  assert.match(themeStyles, /padding:\s*var\(--paper-border-y[\s\S]*var\(--paper-border-x/);
-  assert.match(themeStyles, /\.product-lightbox\s+\.frame-preview\.is-paper[\s\S]*padding:\s*0/);
-  assert.match(themeStyles, /border-color:\s*#fff/);
-  assert.match(themeStyles, /border-width:\s*var\(--paper-border-y[\s\S]*var\(--paper-border-x/);
-  assert.equal(preview.style.getPropertyValue('--frame-color'), '#fff');
-  assert.equal(preview.style.getPropertyValue('--mat-color'), '#fff');
+  assert.equal(preview.style.getPropertyValue('--paper-border-x'), '');
+  assert.equal(preview.style.getPropertyValue('--paper-border-y'), '');
+  assert.equal(image.style.width, '');
+  assert.equal(image.style.height, '');
+  assert.match(themeStyles, /\.frame-preview\.is-paper[\s\S]*padding:\s*0;[\s\S]*background:\s*transparent/);
+  assert.match(themeStyles, /\.product-lightbox\s+\.frame-preview\.is-paper[\s\S]*border:\s*0;/);
 });

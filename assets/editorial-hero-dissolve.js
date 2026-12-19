@@ -12,7 +12,7 @@
 
     var current = 0;
     var timer = null;
-    var interval = Math.max(2000, Number(root.dataset.interval) || 2000);
+    var interval = Math.max(2000, Number(root.dataset.interval) || 4000);
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function show(index) {

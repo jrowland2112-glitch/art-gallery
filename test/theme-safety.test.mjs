@@ -73,10 +73,13 @@ test('editorial homepage leads with a three-room dissolve and accurate gallery c
   assert.equal(settings.dissolve_seconds, 4);
   assert.doesNotMatch(hero, /Paper prints from \$75/);
   assert.equal((hero.match(/data-hero-dissolve-slide/g) || []).length, 3);
+  assert.match(hero, /data-hero-dissolve-countdown/);
   assert.match(hero, /editorial-hero-dissolve\.js/);
   assert.match(dissolve, /setInterval/);
+  assert.match(dissolve, /strokeDashoffset/);
   assert.match(dissolve, /prefers-reduced-motion/);
   assert.match(styles, /\.editorial-hero__slide\.is-active/);
+  assert.match(styles, /\.editorial-hero__countdown-progress/);
   assert.match(hero, /Four museum-quality print formats/);
   assert.match(hero, /Select works available up to 40″ × 60″/);
   assert.match(styles, /\.editorial-hero\s*\{[^}]*grid-template-columns:/s);

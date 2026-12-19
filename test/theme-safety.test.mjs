@@ -70,7 +70,7 @@ test('editorial homepage leads with a three-room dissolve and accurate gallery c
   assert.equal(settings.slide_2_product, 'aspen-icm');
   assert.equal(settings.image_asset_3, 'homepage-sculpted-by-time-boardroom.jpg');
   assert.equal(settings.slide_3_product, 'lower-antelope-canyon-wide');
-  assert.equal(settings.dissolve_seconds, 8);
+  assert.equal(settings.dissolve_seconds, 2);
   assert.doesNotMatch(hero, /Paper prints from \$75/);
   assert.equal((hero.match(/data-hero-dissolve-slide/g) || []).length, 3);
   assert.match(hero, /editorial-hero-dissolve\.js/);

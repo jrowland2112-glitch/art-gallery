@@ -232,10 +232,6 @@
         lightboxPreview.classList.toggle(className, stagePreview.classList.contains(className));
       });
       lightboxPreview.style.cssText = stagePreview.style.cssText;
-      if (lightboxPreview.classList.contains('is-paper')) {
-        lightboxPreview.style.setProperty('--frame-color', '#fff');
-        lightboxPreview.style.setProperty('--mat-color', '#fff');
-      }
     }
 
     function scaleProductLightbox() {
@@ -252,34 +248,6 @@
         + parseFloat(wrapStyle.paddingTop) + parseFloat(wrapStyle.paddingBottom);
       var availableWidth = lightbox.clientWidth - (horizontalSpace || 0);
       var availableHeight = lightbox.clientHeight - (verticalSpace || 0);
-
-      if (lightboxPreview.classList.contains('is-paper')) {
-        var paperSourceWidth = lightboxImg.naturalWidth || mainImg.naturalWidth || mainImg.width || 18;
-        var paperSourceHeight = lightboxImg.naturalHeight || mainImg.naturalHeight || mainImg.height || 12;
-        var paperPortrait = paperSourceHeight > paperSourceWidth;
-        var sheetWidth = paperPortrait ? 12 : 18;
-        var sheetHeight = paperPortrait ? 18 : 12;
-        var minimumBorder = 0.5;
-        var maximumArtWidth = sheetWidth - (2 * minimumBorder);
-        var maximumArtHeight = sheetHeight - (2 * minimumBorder);
-        var sourceRatio = paperSourceWidth / paperSourceHeight;
-        var artWidth = maximumArtWidth;
-        var artHeight = artWidth / sourceRatio;
-        if (artHeight > maximumArtHeight) {
-          artHeight = maximumArtHeight;
-          artWidth = artHeight * sourceRatio;
-        }
-        var borderX = (sheetWidth - artWidth) / 2;
-        var borderY = (sheetHeight - artHeight) / 2;
-        var paperScale = Math.min(availableWidth / sheetWidth, availableHeight / sheetHeight);
-        if (!Number.isFinite(paperScale) || paperScale <= 0) return;
-
-        lightboxPreview.style.setProperty('--paper-border-x', previewLength(borderX * paperScale, 'px'));
-        lightboxPreview.style.setProperty('--paper-border-y', previewLength(borderY * paperScale, 'px'));
-        lightboxImg.style.width = previewLength(artWidth * paperScale, 'px');
-        lightboxImg.style.height = previewLength(artHeight * paperScale, 'px');
-        return;
-      }
 
       if (!lightboxPreview.classList.contains('is-framed') || !lightboxPreview.classList.contains('has-mat')) return;
 
@@ -956,13 +924,13 @@
         if (isCanvas) finishCaption.textContent = 'Gallery wrap · Texture and depth preview';
         else if (isMetal) finishCaption.textContent = 'Metal · Clean and luminous preview';
         else if (isFramedFinish) finishCaption.textContent = 'Matted and framed · ' + matInches + '-inch double-white mat preview';
-        else if (isPaper) finishCaption.textContent = 'Paper print · 12x18 with white border preview';
+        else if (isPaper) finishCaption.textContent = 'Paper print · 12x18 full-bleed preview';
         else finishCaption.textContent = finishCaption.dataset.defaultCaption || '';
       }
       var finishNote = root.querySelector('[data-finish-note]');
       if (finishNote) {
         finishNote.textContent = isPaper
-          ? 'The full photograph is preserved with an approximately ⅜-inch or wider white border for easier matting and framing.'
+          ? 'Printed full bleed, with the photograph extending to every edge of the paper.'
           : finishNote.dataset.defaultNote;
       }
     }

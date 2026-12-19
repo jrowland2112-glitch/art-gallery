@@ -190,6 +190,23 @@ test('theme tooling excludes notification templates from Shopify operations', as
   assert.match(themeCheck, /email-templates\/\*\*/);
 });
 
+test('paper print product details promise and preview full-bleed production', async () => {
+  const [templateSource, styles, theme] = await Promise.all([
+    text('templates/product.json'),
+    text('assets/base.css'),
+    text('assets/theme.js'),
+  ]);
+  const template = parseShopifyJson(templateSource);
+  const details = template.sections.main.blocks.details.settings.text;
+
+  assert.match(details, /Paper prints are produced full bleed/);
+  assert.doesNotMatch(details, /white border/i);
+  assert.match(theme, /Paper print · 12x18 full-bleed preview/);
+  assert.match(theme, /extending to every edge of the paper/);
+  assert.match(styles, /\.frame-preview\.is-paper\s*\{[^}]*padding:\s*0;[^}]*background:\s*transparent;/s);
+  assert.match(styles, /\.product-lightbox \.frame-preview\.is-paper\s*\{[^}]*border:\s*0;/s);
+});
+
 test('retired provider and invalid CSS variables cannot return unnoticed', async () => {
   const [theme, css, packageJson] = await Promise.all([
     text('assets/theme.js'),

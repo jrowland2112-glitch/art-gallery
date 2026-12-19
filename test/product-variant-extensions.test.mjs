@@ -72,6 +72,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'times-square',
     'vertical-sailboat',
     'washington-monument-framed',
+    'we-are-star-stuff',
     'west-meadow-fire-sunset',
     'whale-tail',
     'where-the-light-finds-the-sea',
@@ -142,7 +143,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
 });
 
 test('12x18 paper-print extension is limited to the approved products', () => {
-  for (const handle of ['bird-on-pier-color', 'grand-central-moment', 'montauk-point-bw']) {
+  for (const handle of ['bird-on-pier-color', 'grand-central-moment', 'montauk-point-bw', 'we-are-star-stuff']) {
     assert.equal(PRODUCT_VARIANT_EXTENSIONS[handle], PAPER_PRINT_12X18);
   }
   assert.equal(PAPER_PRINT_LUSTRE_12X18.price, '75.00');
@@ -217,6 +218,8 @@ test('12x18 paper-print extension is limited to the approved products', () => {
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['grand-central-moment'].includes(GALLERY_WRAP_40X60), false);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['montauk-point-bw'].length, 2);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['montauk-point-bw'].includes(GALLERY_WRAP_40X60), false);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['we-are-star-stuff'].length, 2);
+  assert.equal(PRODUCT_VARIANT_EXTENSIONS['we-are-star-stuff'].includes(GALLERY_WRAP_40X60), false);
 });
 
 test('40x60 extension preserves the approved WHCC configuration and price', () => {

@@ -116,6 +116,7 @@ export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'democrat-point-bw': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'washington-monument-framed': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'whale-tail': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
+  'we-are-star-stuff': PAPER_PRINT_12X18,
 });
 
 export function variantsForProduct(baseVariants, handle) {

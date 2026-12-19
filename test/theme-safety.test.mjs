@@ -52,9 +52,10 @@ test('header omits the expired Christmas shipping cutoff', async () => {
   assert.doesNotMatch(styles, /shipping-cutoff|site-header--with-cutoff/i);
 });
 
-test('editorial homepage leads with Morning Mist and accurate gallery claims', async () => {
-  const [hero, styles, templateSource] = await Promise.all([
+test('editorial homepage leads with a three-room dissolve and accurate gallery claims', async () => {
+  const [hero, dissolve, styles, templateSource] = await Promise.all([
     text('sections/editorial-homepage-hero.liquid'),
+    text('assets/editorial-hero-dissolve.js'),
     text('assets/design.css'),
     text('templates/index.json'),
   ]);
@@ -64,7 +65,18 @@ test('editorial homepage leads with Morning Mist and accurate gallery claims', a
   assert.equal(settings.product, 'frank-melville-mist');
   assert.equal(settings.image_asset, 'homepage-morning-mist-room.jpg');
   assert.equal(settings.caption_title, 'Morning Mist');
-  assert.equal(settings.price_note, 'Paper prints from $75.');
+  assert.equal(settings.price_note, undefined);
+  assert.equal(settings.image_asset_2, 'homepage-aspen-whispers-living-room.jpg');
+  assert.equal(settings.slide_2_product, 'aspen-icm');
+  assert.equal(settings.image_asset_3, 'homepage-sculpted-by-time-boardroom.jpg');
+  assert.equal(settings.slide_3_product, 'lower-antelope-canyon-wide');
+  assert.equal(settings.dissolve_seconds, 8);
+  assert.doesNotMatch(hero, /Paper prints from \$75/);
+  assert.equal((hero.match(/data-hero-dissolve-slide/g) || []).length, 3);
+  assert.match(hero, /editorial-hero-dissolve\.js/);
+  assert.match(dissolve, /setInterval/);
+  assert.match(dissolve, /prefers-reduced-motion/);
+  assert.match(styles, /\.editorial-hero__slide\.is-active/);
   assert.match(hero, /Four museum-quality print formats/);
   assert.match(hero, /Select works available up to 40″ × 60″/);
   assert.match(styles, /\.editorial-hero\s*\{[^}]*grid-template-columns:/s);

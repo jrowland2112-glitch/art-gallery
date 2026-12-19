@@ -2,6 +2,10 @@
   assign featured_product = section.settings.product
   assign hero_image = section.settings.image
   assign hero_link = featured_product.url | default: routes.all_products_collection_url
+  assign slide_2_product = section.settings.slide_2_product
+  assign slide_2_link = slide_2_product.url | default: routes.all_products_collection_url
+  assign slide_3_product = section.settings.slide_3_product
+  assign slide_3_link = slide_3_product.url | default: routes.all_products_collection_url
 -%}
 
 <section class="editorial-homepage editorial-hero-section">
@@ -22,22 +26,47 @@
             <a class="editorial-text-link" href="{{ section.settings.secondary_link | default: '/pages/about' }}">{{ section.settings.secondary_label }}</a>
           {%- endif -%}
         </div>
-        {%- if section.settings.price_note != blank -%}<p class="editorial-hero__price-note">{{ section.settings.price_note }}</p>{%- endif -%}
       </div>
 
       <div class="editorial-hero__visual">
-        <a class="editorial-hero__media" href="{{ hero_link }}" aria-label="View {{ featured_product.title | default: section.settings.caption_title | escape }}">
-          {%- if hero_image != blank -%}
-            {{ hero_image | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 64vw, 100vw', widths: '600, 900, 1200, 1600, 2000, 2200', alt: featured_product.title | default: section.settings.caption_title }}
-          {%- elsif section.settings.image_asset != blank -%}
-            <img src="{{ section.settings.image_asset | asset_url }}" width="1440" height="811" loading="eager" fetchpriority="high" alt="{{ featured_product.title | default: section.settings.caption_title | escape }} shown as a large gallery wrap in a bedroom">
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
-        </a>
-        <div class="editorial-hero__caption">
-          <span><em>{{ featured_product.title | default: section.settings.caption_title }}</em>{% if section.settings.caption_detail != blank %}<span class="editorial-hero__caption-detail"> · {{ section.settings.caption_detail }}</span>{% endif %}</span>
-          <a href="{{ hero_link }}">View print</a>
+        <div class="editorial-hero__media" data-hero-dissolve data-interval="{{ section.settings.dissolve_seconds | times: 1000 }}">
+          <a class="editorial-hero__slide is-active" data-hero-dissolve-slide href="{{ hero_link }}" aria-label="View {{ featured_product.title | default: section.settings.caption_title | escape }}" aria-hidden="false">
+            {%- if hero_image != blank -%}
+              {{ hero_image | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 64vw, 100vw', widths: '600, 900, 1200, 1600, 2000, 2200', alt: featured_product.title | default: section.settings.caption_title }}
+            {%- elsif section.settings.image_asset != blank -%}
+              <img src="{{ section.settings.image_asset | asset_url }}" width="1440" height="811" loading="eager" fetchpriority="high" alt="{{ featured_product.title | default: section.settings.caption_title | escape }} shown as a large gallery wrap in a bedroom">
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </a>
+          <a class="editorial-hero__slide" data-hero-dissolve-slide href="{{ slide_2_link }}" aria-label="View {{ slide_2_product.title | default: 'Aspen Whispers' | escape }}" aria-hidden="true" tabindex="-1">
+            {%- if section.settings.image_2 != blank -%}
+              {{ section.settings.image_2 | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'low', sizes: '(min-width: 990px) 64vw, 100vw', widths: '600, 900, 1200, 1600, 2000, 2200', alt: slide_2_product.title | default: 'Aspen Whispers' }}
+            {%- else -%}
+              <img src="{{ section.settings.image_asset_2 | asset_url }}" width="1440" height="960" loading="eager" fetchpriority="low" alt="{{ slide_2_product.title | default: 'Aspen Whispers' | escape }} shown as a large gallery wrap in a living room">
+            {%- endif -%}
+          </a>
+          <a class="editorial-hero__slide" data-hero-dissolve-slide href="{{ slide_3_link }}" aria-label="View {{ slide_3_product.title | default: 'Sculpted by Time' | escape }}" aria-hidden="true" tabindex="-1">
+            {%- if section.settings.image_3 != blank -%}
+              {{ section.settings.image_3 | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'low', sizes: '(min-width: 990px) 64vw, 100vw', widths: '600, 900, 1200, 1600, 2000, 2200', alt: slide_3_product.title | default: 'Sculpted by Time' }}
+            {%- else -%}
+              <img src="{{ section.settings.image_asset_3 | asset_url }}" width="1200" height="900" loading="eager" fetchpriority="low" alt="{{ slide_3_product.title | default: 'Sculpted by Time' | escape }} shown as a large gallery wrap in a boardroom">
+            {%- endif -%}
+          </a>
+        </div>
+        <div class="editorial-hero__caption" data-hero-dissolve-captions>
+          <div class="editorial-hero__caption-slide is-active" data-hero-dissolve-caption aria-hidden="false">
+            <span><em>{{ featured_product.title | default: section.settings.caption_title }}</em>{% if section.settings.caption_detail != blank %}<span class="editorial-hero__caption-detail"> · {{ section.settings.caption_detail }}</span>{% endif %}</span>
+            <a href="{{ hero_link }}">View print</a>
+          </div>
+          <div class="editorial-hero__caption-slide" data-hero-dissolve-caption aria-hidden="true">
+            <span><em>{{ slide_2_product.title | default: 'Aspen Whispers' }}</em>{% if section.settings.caption_detail_2 != blank %}<span class="editorial-hero__caption-detail"> · {{ section.settings.caption_detail_2 }}</span>{% endif %}</span>
+            <a href="{{ slide_2_link }}" tabindex="-1">View print</a>
+          </div>
+          <div class="editorial-hero__caption-slide" data-hero-dissolve-caption aria-hidden="true">
+            <span><em>{{ slide_3_product.title | default: 'Sculpted by Time' }}</em>{% if section.settings.caption_detail_3 != blank %}<span class="editorial-hero__caption-detail"> · {{ section.settings.caption_detail_3 }}</span>{% endif %}</span>
+            <a href="{{ slide_3_link }}" tabindex="-1">View print</a>
+          </div>
         </div>
       </div>
     </div>
@@ -51,6 +80,8 @@
   </div>
 </section>
 
+<script src="{{ 'editorial-hero-dissolve.js' | asset_url }}" defer></script>
+
 {% schema %}
 {
   "name": "Editorial homepage hero",
@@ -58,6 +89,15 @@
     { "type": "image_picker", "id": "image", "label": "Room image" },
     { "type": "text", "id": "image_asset", "label": "Theme image filename (advanced)", "default": "homepage-morning-mist-room.jpg" },
     { "type": "product", "id": "product", "label": "Featured product" },
+    { "type": "image_picker", "id": "image_2", "label": "Second room image" },
+    { "type": "text", "id": "image_asset_2", "label": "Second theme image filename (advanced)", "default": "homepage-aspen-whispers-living-room.jpg" },
+    { "type": "product", "id": "slide_2_product", "label": "Second featured product" },
+    { "type": "text", "id": "caption_detail_2", "label": "Second image detail", "default": "40 × 60 Gallery Wrap shown in a living room visualization" },
+    { "type": "image_picker", "id": "image_3", "label": "Third room image" },
+    { "type": "text", "id": "image_asset_3", "label": "Third theme image filename (advanced)", "default": "homepage-sculpted-by-time-boardroom.jpg" },
+    { "type": "product", "id": "slide_3_product", "label": "Third featured product" },
+    { "type": "text", "id": "caption_detail_3", "label": "Third image detail", "default": "40 × 60 Gallery Wrap shown in a boardroom visualization" },
+    { "type": "range", "id": "dissolve_seconds", "label": "Seconds per image", "min": 2, "max": 15, "step": 1, "unit": "s", "default": 4 },
     { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Fine art photography by Joseph Rowland" },
     { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "A moment." },
     { "type": "text", "id": "heading_line_2", "label": "Heading line 2 (italic)", "default": "A feeling." },
@@ -68,7 +108,6 @@
     { "type": "url", "id": "button_link", "label": "Primary link" },
     { "type": "text", "id": "secondary_label", "label": "Secondary link label", "default": "Meet the artist" },
     { "type": "url", "id": "secondary_link", "label": "Secondary link" },
-    { "type": "text", "id": "price_note", "label": "Price note", "default": "Paper prints from $75." },
     { "type": "text", "id": "caption_title", "label": "Fallback image title", "default": "Morning Mist" },
     { "type": "text", "id": "caption_detail", "label": "Image detail", "default": "40 × 60 Gallery Wrap shown in a room visualization" }
   ],

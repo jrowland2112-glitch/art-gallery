@@ -14,6 +14,13 @@
       "settings": {
         "image_asset": "homepage-morning-mist-room.jpg",
         "product": "frank-melville-mist",
+        "image_asset_2": "homepage-aspen-whispers-living-room.jpg",
+        "slide_2_product": "aspen-icm",
+        "caption_detail_2": "40 × 60 Gallery Wrap shown in a living room visualization",
+        "image_asset_3": "homepage-sculpted-by-time-boardroom.jpg",
+        "slide_3_product": "lower-antelope-canyon-wide",
+        "caption_detail_3": "40 × 60 Gallery Wrap shown in a boardroom visualization",
+        "dissolve_seconds": 4,
         "eyebrow": "Fine art photography by Joseph Rowland",
         "heading_line_1": "A moment.",
         "heading_line_2": "A feeling.",
@@ -24,7 +31,6 @@
         "button_link": "/collections/all",
         "secondary_label": "Meet the artist",
         "secondary_link": "/pages/about",
-        "price_note": "Paper prints from $75.",
         "caption_title": "Morning Mist",
         "caption_detail": "40 × 60 Gallery Wrap shown in a room visualization"
       }

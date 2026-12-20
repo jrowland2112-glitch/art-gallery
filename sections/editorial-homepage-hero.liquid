@@ -53,6 +53,13 @@
               <img src="{{ section.settings.image_asset_3 | asset_url }}" width="1200" height="900" loading="eager" fetchpriority="low" alt="{{ slide_3_product.title | default: 'Sculpted by Time' | escape }} shown as a large gallery wrap in a boardroom">
             {%- endif -%}
           </a>
+          <div class="editorial-hero__countdown" data-hero-dissolve-countdown aria-hidden="true">
+            <svg viewBox="0 0 44 44" focusable="false" aria-hidden="true">
+              <circle class="editorial-hero__countdown-track" cx="22" cy="22" r="19" pathLength="100"></circle>
+              <circle class="editorial-hero__countdown-progress" data-hero-dissolve-progress cx="22" cy="22" r="19" pathLength="100"></circle>
+            </svg>
+            <span data-hero-dissolve-number>{{ section.settings.dissolve_seconds }}</span>
+          </div>
         </div>
         <div class="editorial-hero__caption" data-hero-dissolve-captions>
           <div class="editorial-hero__caption-slide is-active" data-hero-dissolve-caption aria-hidden="false">

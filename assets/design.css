@@ -325,6 +325,22 @@ h1, h2, h3 { font-weight: 400; }
   z-index: 1; opacity: 1; visibility: visible; pointer-events: auto;
   transition: opacity 1s ease-in-out;
 }
+.editorial-hero__countdown {
+  position: absolute; top: clamp(0.7rem, 1.4vw, 1rem); right: clamp(0.7rem, 1.4vw, 1rem); z-index: 3;
+  display: grid; width: 2.55rem; aspect-ratio: 1; place-items: center;
+  border-radius: 50%; background: rgba(248, 244, 238, 0.9); color: #9b3d30;
+  box-shadow: 0 0.2rem 0.7rem rgba(35, 28, 24, 0.18); pointer-events: none;
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; line-height: 1;
+}
+.editorial-hero__countdown svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.editorial-hero__countdown circle { fill: none; stroke-width: 2.5; }
+.editorial-hero__countdown-track { stroke: rgba(155, 61, 48, 0.22); }
+.editorial-hero__countdown-progress {
+  stroke: #9b3d30; stroke-dasharray: 100; stroke-dashoffset: 0; stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.editorial-hero__countdown span { position: relative; z-index: 1; }
+.editorial-hero__media.is-reduced-motion .editorial-hero__countdown { display: none; }
 .editorial-hero__media img,
 .editorial-hero__media svg { width: 100%; height: 100%; object-fit: cover; }
 .editorial-hero__caption {
@@ -466,6 +482,7 @@ h1, h2, h3 { font-weight: 400; }
 @media (max-width: 989px) {
   .editorial-hero { grid-template-columns: 1fr; }
   .editorial-hero__media { min-height: 0; aspect-ratio: 16 / 9; }
+  .editorial-hero__countdown { top: 0.45rem; right: 0.45rem; width: 2.2rem; font-size: 0.66rem; }
   .editorial-hero__caption { padding-inline: 0.15rem; }
   .editorial-paths,
   .editorial-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -150,7 +150,7 @@ test('homepage explains all four print formats and retains artist, business, and
     template.sections.print_formats.block_order.map((id) => template.sections.print_formats.blocks[id].settings.price),
     ['Paper starting at $75', 'Framed starting at $245', 'Gallery Wrap starting at $225', 'Metal starting at $275'],
   );
-  assert.equal(template.sections.print_formats.blocks.paper.settings.image_asset, 'homepage-fine-art-paper.jpg');
+  assert.equal(template.sections.print_formats.blocks.paper.settings.image_asset, 'homepage-fine-art-paper-full-bleed.jpg');
   assert.equal(template.sections.about_artist.settings.button_link, '/pages/about');
   assert.equal(template.sections.business.settings.button_link, '/pages/art-for-business');
   assert.equal(template.sections.business.settings.image_asset, 'homepage-art-for-business-rustic-lobby.jpg');

@@ -38,7 +38,7 @@
     "gallery_paths": {
       "type": "editorial-collection-paths",
       "blocks": {
-        "island": { "type": "path", "settings": { "product": "a-familiar-light", "title": "The Island I Call Home", "subtitle": "Long Island & Montauk", "link": "/collections/all/long-island" } },
+        "island": { "type": "path", "settings": { "product": "democrat-point-bw", "title": "The Island I Call Home", "subtitle": "Long Island & Montauk", "link": "/collections/all/long-island" } },
         "wild": { "type": "path", "settings": { "product": "moonrise-over-yosemite-valley", "title": "Into the Wild", "subtitle": "Mountains & wilderness", "link": "/collections/all/subject-mountains-canyons" } },
         "sea": { "type": "path", "settings": { "product": "where-the-light-finds-the-sea", "title": "Where Land Meets Sea", "subtitle": "Coastlines & oceans", "link": "/collections/all/subject-coast-ocean" } },
         "geometry": { "type": "path", "settings": { "product": "the-works-of-man", "title": "The Geometry of Light", "subtitle": "Cities & architecture", "link": "/collections/all/subject-cities-architecture" } }

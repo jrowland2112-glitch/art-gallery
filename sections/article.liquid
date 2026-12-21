@@ -1,128 +1,149 @@
-<article class="section" style="padding-top: 0">
-  <header class="article-header page-width page-width--narrow">
-    <span class="eyebrow">{{ article.published_at | date: '%B %-d, %Y' }}</span>
-    <h1>{{ article.title }}</h1>
-  </header>
-  {%- if article.image -%}
-    <div class="page-width article__image">
-      {{ article.image | image_url: width: 2000 | image_tag: sizes: '100vw', widths: '750, 1100, 1500, 2000', alt: article.image.alt | default: article.title }}
-    </div>
-  {%- endif -%}
-  <div class="page-width page-width--narrow">
-    <div class="rte article__content">
-      {%- assign article_title_lowercase = article.title | downcase -%}
-      {%- if article_title_lowercase contains 'wynn lane' -%}
-        <figure class="article__inline-image article__inline-image--left">
-          <img
-            src="{{ 'gallery-front-black-and-white.jpg' | asset_url }}"
-            alt="Exterior of Joseph Rowland's fine art photography gallery on Wynn Lane"
-            width="3495"
-            height="2621"
-            loading="lazy"
-          >
-        </figure>
+<article class="field-journal-story section" style="padding-top: 0" aria-labelledby="ArticleTitle-{{ section.id }}">
+  <header class="article-header page-width">
+    <div class="article-header__inner">
+      <a class="article-header__journal eyebrow" href="{{ blog.url }}">{{ section.settings.eyebrow | escape }}</a>
+      <h1 id="ArticleTitle-{{ section.id }}">{{ article.title }}</h1>
+      {%- if article.excerpt != blank -%}
+        <div class="article-header__excerpt rte">{{ article.excerpt }}</div>
       {%- endif -%}
-      {{ article.content }}
-    </div>
-    {%- if blog.comments_enabled? -%}
-      <section id="comments" class="article-comments" aria-labelledby="ArticleComments-{{ section.id }}">
-        <header class="article-comments__header">
-          <h2 id="ArticleComments-{{ section.id }}">{{ section.settings.comments_heading }}</h2>
-          {%- if section.settings.comments_intro != blank -%}
-            <p>{{ section.settings.comments_intro }}</p>
-          {%- endif -%}
-        </header>
-
-        {%- if article.comments_count > 0 -%}
-          {%- paginate article.comments by 10 -%}
-            <div class="article-comments__list">
-              {%- for comment in article.comments -%}
-                <article class="article-comment">
-                  <div class="rte">{{ comment.content }}</div>
-                  <p class="article-comment__meta">
-                    <strong>{{ comment.author | escape }}</strong>
-                    <span aria-hidden="true">&middot;</span>
-                    <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">{{ comment.created_at | date: '%B %-d, %Y' }}</time>
-                  </p>
-                </article>
-              {%- endfor -%}
-            </div>
-            {%- if paginate.pages > 1 -%}
-              <nav class="pagination" aria-label="Comment pages">
-                {{ paginate | default_pagination: previous: '&larr;', next: '&rarr;' }}
-              </nav>
-            {%- endif -%}
-          {%- endpaginate -%}
+      <div class="article-header__meta">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%B %-d, %Y' }}</time>
+        {%- if section.settings.show_author and article.author != blank -%}
+          <span aria-hidden="true">&middot;</span>
+          <span>Words and photographs by {{ article.author | escape }}</span>
         {%- endif -%}
+      </div>
+    </div>
+  </header>
 
-        {%- form 'new_comment', article, class: 'article-comment-form' -%}
-          <h3>Leave a Comment</h3>
-          {%- if form.posted_successfully? -%}
-            <p class="article-comment-form__status" role="status">
-              {%- if blog.moderated? -%}
-                Thank you. Your comment has been submitted and will appear after approval.
-              {%- else -%}
-                Thank you. Your comment has been posted.
+  {%- if article.image -%}
+    <figure class="page-width article__hero">
+      {{ article.image | image_url: width: 2400 | image_tag: sizes: '(min-width: 1500px) 1400px, calc(100vw - 48px)', widths: '750, 1100, 1500, 2000, 2400', alt: article.image.alt | default: article.title, loading: 'eager', fetchpriority: 'high' }}
+    </figure>
+  {%- endif -%}
+
+  <div class="article-layout page-width">
+    <div class="article-reading-column">
+      <div class="rte article__content">
+        {%- assign article_title_lowercase = article.title | downcase -%}
+        {%- if article_title_lowercase contains 'wynn lane' -%}
+          <figure class="article__inline-image article__inline-image--left">
+            <img
+              src="{{ 'gallery-front-black-and-white.jpg' | asset_url }}"
+              alt="Exterior of Joseph Rowland's fine art photography gallery on Wynn Lane"
+              width="3495"
+              height="2621"
+              loading="lazy"
+            >
+          </figure>
+        {%- endif -%}
+        {{ article.content }}
+      </div>
+
+      {%- if blog.comments_enabled? -%}
+        <section id="comments" class="article-comments" aria-labelledby="ArticleComments-{{ section.id }}">
+          <header class="article-comments__header">
+            <span class="eyebrow">Reader notes</span>
+            <h2 id="ArticleComments-{{ section.id }}">{{ section.settings.comments_heading }}</h2>
+            {%- if section.settings.comments_intro != blank -%}
+              <p>{{ section.settings.comments_intro }}</p>
+            {%- endif -%}
+          </header>
+
+          {%- if article.comments_count > 0 -%}
+            {%- paginate article.comments by 10 -%}
+              <div class="article-comments__list">
+                {%- for comment in article.comments -%}
+                  <article class="article-comment">
+                    <div class="rte">{{ comment.content }}</div>
+                    <p class="article-comment__meta">
+                      <strong>{{ comment.author | escape }}</strong>
+                      <span aria-hidden="true">&middot;</span>
+                      <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">{{ comment.created_at | date: '%B %-d, %Y' }}</time>
+                    </p>
+                  </article>
+                {%- endfor -%}
+              </div>
+              {%- if paginate.pages > 1 -%}
+                <nav class="pagination" aria-label="Comment pages">
+                  {{ paginate | default_pagination: previous: '&larr;', next: '&rarr;' }}
+                </nav>
               {%- endif -%}
-            </p>
+            {%- endpaginate -%}
           {%- endif -%}
-          {{ form.errors | default_errors }}
-          <div class="article-comment-form__row">
-            <div class="field">
-              <label for="CommentAuthor-{{ section.id }}">Name</label>
-              <input
-                id="CommentAuthor-{{ section.id }}"
-                type="text"
-                name="comment[author]"
-                value="{{ form.author | escape }}"
-                autocomplete="name"
-                required
-              >
+
+          {%- form 'new_comment', article, class: 'article-comment-form' -%}
+            <h3>Leave a Comment</h3>
+            {%- if form.posted_successfully? -%}
+              <p class="article-comment-form__status" role="status">
+                {%- if blog.moderated? -%}
+                  Thank you. Your comment has been submitted and will appear after approval.
+                {%- else -%}
+                  Thank you. Your comment has been posted.
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+            {{ form.errors | default_errors }}
+            <div class="article-comment-form__row">
+              <div class="field">
+                <label for="CommentAuthor-{{ section.id }}">Name</label>
+                <input id="CommentAuthor-{{ section.id }}" type="text" name="comment[author]" value="{{ form.author | escape }}" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="CommentEmail-{{ section.id }}">Email <span class="muted">(not published)</span></label>
+                <input id="CommentEmail-{{ section.id }}" type="email" name="comment[email]" value="{{ form.email | escape }}" autocomplete="email" required>
+              </div>
             </div>
             <div class="field">
-              <label for="CommentEmail-{{ section.id }}">Email <span class="muted">(not published)</span></label>
-              <input
-                id="CommentEmail-{{ section.id }}"
-                type="email"
-                name="comment[email]"
-                value="{{ form.email | escape }}"
-                autocomplete="email"
-                required
-              >
+              <label for="CommentBody-{{ section.id }}">Comment</label>
+              <textarea id="CommentBody-{{ section.id }}" name="comment[body]" required>{{ form.body | escape }}</textarea>
             </div>
-          </div>
-          <div class="field">
-            <label for="CommentBody-{{ section.id }}">Comment</label>
-            <textarea id="CommentBody-{{ section.id }}" name="comment[body]" required>{{ form.body | escape }}</textarea>
-          </div>
-          <button class="button" type="submit">Post Comment</button>
-          {%- if blog.moderated? -%}
-            <p class="article-comment-form__note muted">Comments are reviewed before appearing publicly.</p>
-          {%- endif -%}
-        {%- endform -%}
-      </section>
-    {%- else -%}
-      <section id="comments" class="article-comments article-comments--closed" aria-label="Comments">
-        <h2>{{ section.settings.comments_heading }}</h2>
-        <p class="muted">Comments are currently closed.</p>
-      </section>
-    {%- endif -%}
-    {%- liquid
-      assign blog_back_label = blog.title
-      if blog.handle == 'behind-the-lens'
-        assign blog_back_label = 'Behind the Lens'
-      endif
-    -%}
-    <p style="margin-top: 3rem"><a class="link-arrow" href="{{ blog.url }}">&larr; Back to {{ blog_back_label }}</a></p>
+            <button class="button" type="submit">Post Comment</button>
+            {%- if blog.moderated? -%}
+              <p class="article-comment-form__note muted">Comments are reviewed before appearing publicly.</p>
+            {%- endif -%}
+          {%- endform -%}
+        </section>
+      {%- elsif section.settings.show_comments_closed -%}
+        <section id="comments" class="article-comments article-comments--closed" aria-label="Comments">
+          <h2>{{ section.settings.comments_heading }}</h2>
+          <p class="muted">Comments are currently closed.</p>
+        </section>
+      {%- endif -%}
+    </div>
   </div>
+
+  <footer class="article-story-footer page-width">
+    {%- if blog.previous_article or blog.next_article -%}
+      <nav class="article-story-nav" aria-label="More Field Journal stories">
+        {%- if blog.previous_article -%}
+          <a class="article-story-nav__item" href="{{ blog.previous_article.url }}">
+            <span class="eyebrow">Previous story</span>
+            <span class="article-story-nav__title">{{ blog.previous_article.title }}</span>
+          </a>
+        {%- endif -%}
+        {%- if blog.next_article -%}
+          <a class="article-story-nav__item article-story-nav__item--next" href="{{ blog.next_article.url }}">
+            <span class="eyebrow">Next story</span>
+            <span class="article-story-nav__title">{{ blog.next_article.title }}</span>
+          </a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+    <a class="article-story-footer__back link-arrow" href="{{ blog.url }}">&larr; Back to {{ section.settings.back_label | escape }}</a>
+  </footer>
 </article>
 
 {% schema %}
 {
   "name": "Blog post",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Story eyebrow", "default": "Field Journal" },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
+    { "type": "text", "id": "back_label", "label": "Back link label", "default": "Field Journal" },
     { "type": "text", "id": "comments_heading", "label": "Comments heading", "default": "Join the Conversation" },
-    { "type": "textarea", "id": "comments_intro", "label": "Comments introduction", "default": "I’d love to hear what this story brings to mind." }
+    { "type": "textarea", "id": "comments_intro", "label": "Comments introduction", "default": "I’d love to hear what this story brings to mind." },
+    { "type": "checkbox", "id": "show_comments_closed", "label": "Show message when comments are closed", "default": false }
   ]
 }
 {% endschema %}

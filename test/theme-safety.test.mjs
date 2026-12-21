@@ -288,8 +288,16 @@ test('Field Journal stories use an image-led editorial reading experience', asyn
   assert.match(styles, /\.article-header h1\s*\{[\s\S]*?font-size:\s*calc\(clamp\(2\.65rem, 6\.4vw, 5\.8rem\)/);
   assert.match(styles, /\.article-reading-column\s*\{[^}]*var\(--article-measure\)/);
   assert.match(styles, /\.article__content > div\s*\{\s*width:\s*100% !important;/);
+  assert.match(styles, /\.article__hero img\s*\{[^}]*height:\s*auto;[^}]*object-fit:\s*contain;/);
   assert.match(styles, /\.article__content blockquote\s*\{[\s\S]*?border-left:\s*2px solid var\(--color-accent\)/);
   assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.article-story-nav\s*\{\s*grid-template-columns:\s*1fr;/);
+});
+
+test('Field Journal signatures remain transparent across article-authored markup', async () => {
+  const styles = await text('assets/base.css');
+
+  assert.match(styles, /img\[src\*="joseph-signature"\]\s*\{\s*background:\s*transparent !important;/);
+  assert.match(styles, /:has\(> img\[src\*="joseph-signature"\]\)\s*\{\s*background:\s*transparent !important;/);
 });
 
 test('Field Journal landing page uses the mountain Behind the Lens banner', async () => {

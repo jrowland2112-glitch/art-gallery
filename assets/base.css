@@ -1123,7 +1123,7 @@ textarea { min-height: 9rem; resize: vertical; }
   text-transform: uppercase;
 }
 .article__hero { margin: 0 auto clamp(3rem, 7vw, 6.5rem); }
-.article__hero img { width: 100%; max-height: min(78vh, 58rem); object-fit: cover; }
+.article__hero img { width: 100%; height: auto; object-fit: contain; }
 .article-layout { display: grid; min-width: 0; }
 .article-reading-column { width: min(100%, var(--article-measure)); min-width: 0; margin: 0 auto; }
 .article__content {
@@ -1162,6 +1162,12 @@ textarea { min-height: 9rem; resize: vertical; }
   line-height: 1.5;
   text-transform: uppercase;
 }
+.article__content img[src*="joseph-signature"] {
+  background: transparent !important;
+}
+.article__content :is(div, p):has(> img[src*="joseph-signature"]) {
+  background: transparent !important;
+}
 .article__inline-image { margin: 0.45rem 2.25rem 1.5rem 0 !important; }
 .article__inline-image--left { float: left; width: min(44%, 32rem); }
 .article__inline-image img { display: block; width: 100%; height: auto; }
@@ -1192,7 +1198,6 @@ textarea { min-height: 9rem; resize: vertical; }
   .article-header__excerpt { margin-left: 0; }
   .article-header__meta { justify-content: flex-start; gap: 0.3rem 0.45rem; font-size: 0.7rem; }
   .article__hero { padding-inline: 0; margin-bottom: 2.75rem; }
-  .article__hero img { max-height: none; }
   .article__content { font-size: 1.04rem; line-height: 1.78; }
   .article__content > p:first-child { font-size: 1.16em; }
   .article__inline-image--left { float: none; width: 100%; }

@@ -291,3 +291,11 @@ test('Field Journal stories use an image-led editorial reading experience', asyn
   assert.match(styles, /\.article__content blockquote\s*\{[\s\S]*?border-left:\s*2px solid var\(--color-accent\)/);
   assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.article-story-nav\s*\{\s*grid-template-columns:\s*1fr;/);
 });
+
+test('Field Journal landing page uses the mountain Behind the Lens banner', async () => {
+  const blog = await text('sections/blog.liquid');
+
+  assert.match(blog, /field-journal-behind-the-lens-mountain\.jpg/);
+  assert.match(blog, /Snow-covered mountain beneath a blue sky/);
+  assert.doesNotMatch(blog, /field-journal-behind-the-lens-banner\.png/);
+});

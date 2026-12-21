@@ -272,3 +272,22 @@ test('search result artwork does not add colored media blocks', async () => {
   const css = await text('assets/base.css');
   assert.match(css, /\.search-results__grid \.card__media \{[^}]*background: transparent;/);
 });
+
+test('Field Journal stories use an image-led editorial reading experience', async () => {
+  const [article, styles] = await Promise.all([
+    text('sections/article.liquid'),
+    text('assets/base.css'),
+  ]);
+
+  assert.match(article, /class="field-journal-story section"/);
+  assert.match(article, /article\.excerpt/);
+  assert.match(article, /Words and photographs by/);
+  assert.match(article, /blog\.previous_article/);
+  assert.match(article, /blog\.next_article/);
+  assert.match(article, /class="article-story-footer__back link-arrow"/);
+  assert.match(styles, /\.article-header h1\s*\{[\s\S]*?font-size:\s*calc\(clamp\(2\.65rem, 6\.4vw, 5\.8rem\)/);
+  assert.match(styles, /\.article-reading-column\s*\{[^}]*var\(--article-measure\)/);
+  assert.match(styles, /\.article__content > div\s*\{\s*width:\s*100% !important;/);
+  assert.match(styles, /\.article__content blockquote\s*\{[\s\S]*?border-left:\s*2px solid var\(--color-accent\)/);
+  assert.match(styles, /@media \(max-width: 749px\)[\s\S]*?\.article-story-nav\s*\{\s*grid-template-columns:\s*1fr;/);
+});

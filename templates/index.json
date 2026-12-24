@@ -69,7 +69,7 @@
       "type": "editorial-curated-prints",
       "blocks": {
         "prominence": { "type": "print", "settings": { "product": "prominence", "fallback_title": "Prominence", "subtitle": "Grand Teton National Park" } },
-        "wonderland": { "type": "print", "settings": { "product": "sunrise-at-wonderland", "fallback_title": "Sunrise at Wonderland", "subtitle": "Acadia National Park" } },
+        "wonderland": { "type": "print", "settings": { "product": "winters-light", "fallback_title": "Winter's Light", "subtitle": "Setauket, Long Island" } },
         "sea_light": { "type": "print", "settings": { "product": "where-the-light-finds-the-sea", "fallback_title": "Where the Light Finds the Sea", "subtitle": "Olympic National Park" } }
       },
       "block_order": ["wonderland", "prominence", "sea_light"],

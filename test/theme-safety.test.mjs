@@ -105,8 +105,9 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
   assert.equal(template.sections.gallery_paths.blocks.geometry.settings.link, '/collections/all/subject-cities-architecture');
   assert.deepEqual(
     template.sections.curated_prints.block_order.map((id) => template.sections.curated_prints.blocks[id].settings.product),
-    ['sunrise-at-wonderland', 'prominence', 'where-the-light-finds-the-sea'],
+    ['winters-light', 'prominence', 'where-the-light-finds-the-sea'],
   );
+  assert.equal(template.sections.curated_prints.blocks.wonderland.settings.subtitle, 'Setauket, Long Island');
   assert.equal(template.sections.curated_prints.settings.eyebrow, "The Collector's Edit");
   assert.equal(template.sections.curated_prints.settings.heading, 'Three photographs. Three distinct moods.');
   assert.equal(template.sections.curated_prints.settings.text, 'Selected for their light, atmosphere and sense of place—each is presented in my personal favorite format: a framed and matted print.');

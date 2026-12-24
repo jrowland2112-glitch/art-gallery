@@ -77,7 +77,9 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'whale-tail',
     'where-the-light-finds-the-sea',
     'where-the-wind-can-wait',
+    'winters-light',
   ]);
+  assert.deepEqual(variantsForProduct([], 'winters-light'), [...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-familiar-light'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-garden-forged-in-fire'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'][2], GALLERY_WRAP_40X60);

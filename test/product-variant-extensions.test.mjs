@@ -48,6 +48,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
     'imagine',
     'jenne-farm-classic',
     'life-finds-a-way',
+    'light',
     'lower-antelope-canyon-wide',
     'montauk-point-bw',
     'moonrise-over-yosemite-valley',
@@ -86,6 +87,7 @@ test('40x60 gallery wrap extension is limited to explicitly approved products', 
   assert.deepEqual(variantsForProduct([], 'imagine'), [...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]);
   assert.deepEqual(variantsForProduct([], 'harmony'), [...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]);
   assert.deepEqual(variantsForProduct([], 'energy-abstract'), [...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]);
+  assert.deepEqual(variantsForProduct([], 'light'), [...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-familiar-light'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['a-garden-forged-in-fire'][2], GALLERY_WRAP_40X60);
   assert.equal(PRODUCT_VARIANT_EXTENSIONS['aspen-icm'][2], GALLERY_WRAP_40X60);

@@ -14,7 +14,6 @@
   endif
   assign chosen = chosen | default: product.selected_or_first_available_variant
   assign form_id = 'triptych-' | append: section.id
-  assign room_asset = 'chromatic-symphony-rooms.png' | asset_url
   assign share_url = shop.url | append: '/products/chromatic-symphony'
   assign is_bundle = false
   if product.handle == 'chromatic-symphony'
@@ -28,15 +27,15 @@
   <div class="triptych__layout">
     <div class="triptych__gallery">
       <button class="triptych__enlarge" type="button" aria-haspopup="dialog" data-enlarge>
-        {% render 'triptych-room', room: 'living', pieces: pieces, room_asset: room_asset %}
+        {% render 'triptych-room', room: 'living', pieces: pieces %}
         <span class="eyebrow">Click to enlarge</span>
       </button>
       <div class="triptych__thumbs" role="group" aria-label="Choose a view">
         <button type="button" aria-pressed="true" aria-label="Living room">
-          {% render 'triptych-room', room: 'living', pieces: pieces, room_asset: room_asset %}
+          {% render 'triptych-room', room: 'living', pieces: pieces %}
         </button>
         <button type="button" aria-pressed="false" aria-label="Boardroom">
-          {% render 'triptych-room', room: 'boardroom', pieces: pieces, room_asset: room_asset %}
+          {% render 'triptych-room', room: 'boardroom', pieces: pieces %}
         </button>
         {% for handle in pieces %}
           {% assign piece = all_products[handle] %}

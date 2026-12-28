@@ -1,3 +1,19 @@
+function scaleTriptych(root, variant) {
+  const [width, height] = variant.size.split('x').map(Number);
+  const framed = variant.finish === 'Framed';
+  const frame = framed ? 0.5625 : 0;
+  const mat = framed ? (width === 12 ? 1.5 : 2) : 0;
+  const outerWidth = width + 2 * frame;
+  const outerHeight = height + 2 * frame;
+  const gap = 4;
+  root.style.setProperty('--set-width', String(outerWidth * 3 + gap * 2));
+  root.style.setProperty('--gap-inches', String(gap));
+  root.style.setProperty('--print-aspect', outerWidth + ' / ' + outerHeight);
+  root.style.setProperty('--rim', (frame / outerWidth * 100) + '%');
+  root.style.setProperty('--mat', (mat / outerWidth * 100) + '%');
+  root.style.setProperty('--frame-ratio', String(frame / (outerWidth - 2 * (frame + mat))));
+}
+
 function initTriptych(root) {
   if (root.dataset.ready) return;
   root.dataset.ready = 'true';
@@ -15,7 +31,7 @@ function initTriptych(root) {
     if (!selected) return;
     chosen = selected;
     root.dataset.presentation = finish.startsWith('Paper') ? 'paper' : finish;
-    root.dataset.printSize = chosen.size;
+    scaleTriptych(root, chosen);
     if (root.dataset.presentation === 'paper' && root.querySelector('[data-enlarge] .boardroom')) {
       root.querySelector('.triptych__thumbs button').click();
     }

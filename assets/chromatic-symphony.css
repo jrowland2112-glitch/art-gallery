@@ -7,15 +7,8 @@
 .triptych__enlarge .eyebrow { margin: .8rem 0 1.25rem; }
 .triptych__scene { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 530 / 435; }
 .triptych__scene img { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* The original design contains both room views. Show only the photo area of each. */
-.triptych__scene img.triptych__room {
-  position: absolute; max-width: none; height: auto;
-  width: calc(100% * 1035 / var(--crop-width));
-  left: calc(-100% * var(--crop-left) / var(--crop-width));
-  top: calc(-100% * var(--crop-top) / var(--crop-height));
-}
-.triptych__scene.living { --crop-width: 530; --crop-height: 435; --crop-top: 144; --crop-left: 20; }
-.triptych__scene.boardroom { --crop-width: 145; --crop-height: 94; --crop-top: 636; --crop-left: 173; aspect-ratio: 145 / 94; }
+.triptych__scene.living { aspect-ratio: 1402 / 1122; }
+.triptych__scene.boardroom { aspect-ratio: 3 / 2; }
 .triptych__art { position: absolute; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: minmax(0,1fr); }
 .triptych__print {
   display: block; position: relative; container-type: inline-size;
@@ -25,8 +18,6 @@
 .triptych__print img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
 .triptych__art .triptych__print img { object-fit: cover; }
 .triptych[data-presentation="Framed"] .triptych__print {
-  --mat: 8.33%;
-  --rim: 2.34%;
   background: #fff;
   padding: calc(var(--mat) + var(--rim));
   box-shadow: 0 4px 9px #0003;
@@ -35,16 +26,12 @@
   content: ""; position: absolute; inset: 0;
   box-shadow: inset 0 0 0 calc(100cqw * var(--frame-ratio, .026)) #252522;
 }
-.triptych[data-print-size="12x18"] .triptych__print { --frame-ratio: .064; }
-.triptych[data-print-size="16x24"] .triptych__print { --frame-ratio: .047; }
-.triptych[data-print-size="12x18"] .triptych__print { --mat: 12.5%; --rim: 4.69%; }
-.triptych[data-print-size="16x24"] .triptych__print { --mat: 12.5%; --rim: 3.52%; }
 .triptych[data-presentation="Framed"] .triptych__print img {
   outline: 1px solid #ccc8c1;
   outline-offset: 1.8cqw;
 }
 .triptych[data-presentation="Framed"] .triptych__art img { object-fit: cover; }
-.triptych[data-presentation="Framed"] .triptych__scene.print { aspect-ratio: 2 / 2.85; }
+.triptych[data-presentation="Framed"] .triptych__scene.print { aspect-ratio: var(--print-aspect); }
 .triptych[data-presentation="Framed"] .triptych__scene.print img,
 .triptych[data-presentation="Framed"] .triptych__piece img { object-fit: cover; }
 .triptych[data-presentation="Metal"] .triptych__print {
@@ -64,8 +51,21 @@
 }
 .triptych[data-presentation="paper"] .triptych__art .triptych__print { aspect-ratio: 2 / 3; height: auto; }
 .triptych[data-presentation="paper"] .triptych__art img { object-fit: contain; }
-.living .triptych__art { left: 15.25%; top: 13.4%; width: 78.3%; height: 38.4%; gap: 4.3%; }
-.boardroom .triptych__art { left: 26.6%; top: 24%; width: 58.5%; height: 42%; gap: 5%; }
+/* Each room uses a fixed illustrative width in inches, including the space around the furniture. */
+.triptych__scene.living { --wall-width: 160; --wall-center: 54%; --wall-bottom: 46.5%; }
+.triptych__scene.boardroom { --wall-width: 200; --wall-center: 54%; --wall-bottom: 36%; }
+.triptych:not([data-presentation="paper"]) .triptych__art {
+  left: var(--wall-center); bottom: var(--wall-bottom); transform: translateX(-50%);
+  width: calc(100% * var(--set-width, 80) / var(--wall-width));
+  gap: calc(100% * var(--gap-inches, 4) / var(--set-width, 80));
+}
+.triptych:not([data-presentation="paper"]) .triptych__art .triptych__print {
+  height: auto; aspect-ratio: var(--print-aspect, 2 / 3);
+  box-shadow: 2px 4px 7px #21160e55;
+}
+.triptych[data-presentation="Metal"] .triptych__art .triptych__print {
+  box-shadow: 1px 1px 0 #acadae, 2px 3px 0 #606367, 3px 6px 10px #14181a40;
+}
 .triptych__thumbs { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; gap: 3%; align-items: center; }
 .triptych__thumbs .print { aspect-ratio: 2 / 3; }
 .triptych__thumbs button[aria-pressed="true"] { outline: 2px solid #a37a45; outline-offset: 4px; }

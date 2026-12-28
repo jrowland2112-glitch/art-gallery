@@ -1,5 +1,14 @@
+{%- liquid
+  assign room_asset = 'triptych-' | append: room | append: '-wall.png'
+  assign room_width = 1402
+  assign room_height = 1122
+  if room == 'boardroom'
+    assign room_width = 1536
+    assign room_height = 1024
+  endif
+-%}
 <span class="triptych__scene {{ room }}">
-  <img class="triptych__room" src="{{ room_asset }}" width="1035" height="1520" alt="Harmony, Energy and Light in a {{ room | replace: 'living', 'living room' }}">
+  <img class="triptych__room" src="{{ room_asset | asset_url }}" width="{{ room_width }}" height="{{ room_height }}" alt="Harmony, Energy and Light in a {{ room | replace: 'living', 'living room' }}">
   <span class="triptych__art" aria-hidden="true">
     {% for handle in pieces %}
       <span class="triptych__print">{{ all_products[handle].featured_image | image_url: width: 600 | image_tag: alt: '' }}</span>

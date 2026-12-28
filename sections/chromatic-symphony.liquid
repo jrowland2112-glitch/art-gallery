@@ -104,9 +104,13 @@
       <details class="accordion" open>
         <summary>The story behind the collection</summary>
         <div class="rte">
+          {% if is_bundle and product.description != blank %}
+            {{ product.description }}
+          {% else %}
           <p><em>Chromatic Symphony</em> is a three-part exploration of color, motion and light in the garden. Through a technique of intentional camera movement, each frame captures the essence of the flowers not in precise detail, but in the way they feel — fluid, vibrant and alive.</p>
           <p>Presented as a triptych, the series unfolds in a natural progression: <em>Harmony</em>, a quiet and balanced opening; <em>Energy</em>, a burst of color and motion; and <em>Light</em>, a luminous finish that brings clarity and calm. Together, they create a dynamic visual rhythm that works beautifully in both residential and professional spaces.</p>
           <p>More than a series of three images, <em>Chromatic Symphony</em> is a statement of nature’s artistry — an impressionistic view of the garden where color, form and movement come together in conversation.</p>
+          {% endif %}
         </div>
       </details>
       <details class="accordion" open>

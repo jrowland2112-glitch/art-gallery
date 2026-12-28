@@ -41,7 +41,9 @@
         {% for handle in pieces %}
           {% assign piece = all_products[handle] %}
           <button type="button" aria-pressed="false" aria-label="{{ piece.title | escape }}">
-            <span class="triptych__scene print">{{ piece.featured_image | image_url: width: 1400 | image_tag: alt: piece.title, loading: 'lazy' }}</span>
+            <span class="triptych__scene print">
+              <span class="triptych__print">{{ piece.featured_image | image_url: width: 1400 | image_tag: alt: piece.title, loading: 'lazy' }}</span>
+            </span>
           </button>
         {% endfor %}
       </div>
@@ -119,7 +121,7 @@
           {% for handle in pieces %}
             {% assign piece = all_products[handle] %}
             <a class="triptych__piece" href="{{ piece.url }}">
-              {{ piece.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: piece.title }}
+              <span class="triptych__print">{{ piece.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: piece.title }}</span>
               <span><em>{{ piece.title | escape }}</em>{{ captions[forloop.index0] }}</span>
             </a>
           {% endfor %}

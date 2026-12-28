@@ -17,7 +17,53 @@
 .triptych__scene.living { --crop-width: 530; --crop-height: 435; --crop-top: 144; --crop-left: 20; }
 .triptych__scene.boardroom { --crop-width: 145; --crop-height: 94; --crop-top: 636; --crop-left: 173; aspect-ratio: 145 / 94; }
 .triptych__art { position: absolute; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: minmax(0,1fr); }
-.triptych__art img { object-fit: cover; min-width: 0; min-height: 0; }
+.triptych__print {
+  display: block; position: relative; container-type: inline-size;
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  box-shadow: 0 5px 10px #0002;
+}
+.triptych__print img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
+.triptych__art .triptych__print img { object-fit: cover; }
+.triptych[data-presentation="Framed"] .triptych__print {
+  --mat: 8.33%;
+  --rim: 2.34%;
+  background: #fff;
+  padding: calc(var(--mat) + var(--rim));
+  box-shadow: 0 4px 9px #0003;
+}
+.triptych[data-presentation="Framed"] .triptych__print::before {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 0 calc(100cqw * var(--frame-ratio, .026)) #252522;
+}
+.triptych[data-print-size="12x18"] .triptych__print { --frame-ratio: .064; }
+.triptych[data-print-size="16x24"] .triptych__print { --frame-ratio: .047; }
+.triptych[data-print-size="12x18"] .triptych__print { --mat: 12.5%; --rim: 4.69%; }
+.triptych[data-print-size="16x24"] .triptych__print { --mat: 12.5%; --rim: 3.52%; }
+.triptych[data-presentation="Framed"] .triptych__print img {
+  outline: 1px solid #ccc8c1;
+  outline-offset: 1.8cqw;
+}
+.triptych[data-presentation="Framed"] .triptych__art img { object-fit: cover; }
+.triptych[data-presentation="Framed"] .triptych__scene.print { aspect-ratio: 2 / 2.85; }
+.triptych[data-presentation="Framed"] .triptych__scene.print img,
+.triptych[data-presentation="Framed"] .triptych__piece img { object-fit: cover; }
+.triptych[data-presentation="Metal"] .triptych__print {
+  box-shadow: 1px 1px 0 #acadae, 2px 3px 0 #606367, 3px 6px 10px #14181a40;
+}
+.triptych[data-presentation="Metal"] .triptych__print::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(125deg, #fff3, transparent 35%, #fff1 55%, transparent 75%);
+}
+.triptych[data-presentation="paper"] .triptych__print { box-shadow: 0 2px 4px #0002; }
+.triptych[data-presentation="paper"] .triptych__thumbs { grid-template-columns: 2fr 1fr 1fr 1fr; }
+.triptych[data-presentation="paper"] .triptych__thumbs button:has(.boardroom) { display: none; }
+.triptych[data-presentation="paper"] .triptych__scene img.triptych__room { visibility: hidden; }
+.triptych[data-presentation="paper"] .triptych__scene:is(.living,.boardroom) { background: var(--color-surface); }
+.triptych[data-presentation="paper"] .triptych__art {
+  inset: 0 5%; height: auto; width: auto; gap: 4%; align-items: center;
+}
+.triptych[data-presentation="paper"] .triptych__art .triptych__print { aspect-ratio: 2 / 3; height: auto; }
+.triptych[data-presentation="paper"] .triptych__art img { object-fit: contain; }
 .living .triptych__art { left: 15.25%; top: 13.4%; width: 78.3%; height: 38.4%; gap: 4.3%; }
 .boardroom .triptych__art { left: 26.6%; top: 24%; width: 58.5%; height: 42%; gap: 5%; }
 .triptych__thumbs { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; gap: 3%; align-items: center; }
@@ -44,7 +90,8 @@ html:has(.triptych dialog[open]) { overflow: hidden; }
 .triptych__price s { color: var(--color-muted); }
 .triptych__saving { margin-left: auto; background: #eee3ce; padding: .3rem .8rem; text-transform: uppercase; font-size: .85rem; }
 .triptych__piece { display: grid; grid-template-columns: 20% 1fr; align-items: center; gap: 1.5rem; text-decoration: none; margin-bottom: 1.3rem; }
-.triptych__piece img { margin: 0; box-shadow: 0 5px 10px #0002; }
+.triptych__piece .triptych__print { aspect-ratio: 2 / 3; height: auto; }
+.triptych__piece img { margin: 0; }
 .triptych__piece em { display: block; font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-foreground); }
 @media (max-width: 900px) {
   .triptych__layout { grid-template-columns: minmax(0,1fr); }

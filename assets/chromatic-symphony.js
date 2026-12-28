@@ -14,6 +14,11 @@ function initTriptych(root) {
     const selected = choices.find(v => v.size === preferredSize) || choices.find(v => v.available) || choices[0];
     if (!selected) return;
     chosen = selected;
+    root.dataset.presentation = finish.startsWith('Paper') ? 'paper' : finish;
+    root.dataset.printSize = chosen.size;
+    if (root.dataset.presentation === 'paper' && root.querySelector('[data-enlarge] .boardroom')) {
+      root.querySelector('.triptych__thumbs button').click();
+    }
     buttons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.finish === finish));
       button.disabled = !variants.some(v => v.finish === button.dataset.finish && v.discounted);

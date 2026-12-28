@@ -2,7 +2,7 @@
   <img class="triptych__room" src="{{ room_asset }}" width="1035" height="1520" alt="Harmony, Energy and Light in a {{ room | replace: 'living', 'living room' }}">
   <span class="triptych__art" aria-hidden="true">
     {% for handle in pieces %}
-      {{ all_products[handle].featured_image | image_url: width: 600 | image_tag: alt: '' }}
+      <span class="triptych__print">{{ all_products[handle].featured_image | image_url: width: 600 | image_tag: alt: '' }}</span>
     {% endfor %}
   </span>
 </span>

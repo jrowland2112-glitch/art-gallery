@@ -303,13 +303,6 @@ textarea { min-height: 9rem; resize: vertical; }
 /* ---------- Cards ---------- */
 .card { text-decoration: none; display: block; }
 .card__media { background: var(--color-surface); overflow: hidden; aspect-ratio: var(--ratio, 4 / 5); }
-.card__media .triptych-card {
-  width: 100%; height: 100%; display: grid; align-items: center;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3%; padding: 5%;
-  background: var(--color-surface);
-}
-.card__media .triptych-card img { position: static; width: 100%; height: auto; box-shadow: 0 4px 10px #0002; }
-.shop-results__grid .card__media .triptych-card img { height: auto; }
 .card__media img, .card__media svg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .card__media--contain img { object-fit: contain; padding: 8%; }
 .card:hover .card__media img { transform: scale(1.03); }
@@ -393,6 +386,47 @@ textarea { min-height: 9rem; resize: vertical; }
 .card__info { padding-top: 0.9rem; }
 .card__title { font-family: var(--font-heading); font-size: 1.1rem; margin: 0 0 0.2rem; font-weight: var(--font-heading-weight); }
 .card__meta { font-size: 0.88rem; color: var(--color-muted); }
+
+/* Triptych artwork and the living room view shared with the product gallery. */
+.triptych__scene { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 530 / 435; }
+.triptych__scene img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.triptych__scene.living { aspect-ratio: 1402 / 1122; --wall-width: 160; --wall-center: 54%; --wall-bottom: 46.5%; }
+.triptych__art { position: absolute; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: minmax(0,1fr); }
+.triptych__print {
+  display: block; position: relative; container-type: inline-size;
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  box-shadow: 0 5px 10px #0002;
+}
+.triptych__print img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
+.triptych__art .triptych__print img { object-fit: cover; }
+.triptych:not([data-presentation="paper"]) .triptych__art, .triptych-card__room .triptych__art {
+  left: var(--wall-center); bottom: var(--wall-bottom); transform: translateX(-50%);
+  width: calc(100% * var(--set-width, 80) / var(--wall-width));
+  gap: calc(100% * var(--gap-inches, 4) / var(--set-width, 80));
+}
+.triptych:not([data-presentation="paper"]) .triptych__art .triptych__print, .triptych-card__room .triptych__print {
+  height: auto; aspect-ratio: var(--print-aspect, 2 / 3);
+  box-shadow: 2px 4px 7px #21160e55;
+}
+.card--triptych .card__media { position: relative; background: transparent; }
+.card--triptych .card__media img { padding: 0; transform: none; }
+.triptych-card, .triptych-card__room {
+  display: grid; align-items: center; width: 100%; aspect-ratio: 3 / 2;
+  transition: opacity 0.35s ease;
+}
+.triptych-card { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2%; }
+.card--triptych .triptych-card img { height: auto; box-shadow: 0 4px 10px #0002; }
+.triptych-card__room { position: absolute; inset: 0; margin: auto; overflow: hidden; opacity: 0; }
+.triptych-card__room .triptych__scene { position: absolute; top: 50%; transform: translateY(-50%); }
+@media (hover: hover) {
+  .card--triptych:hover .triptych-card { opacity: 0; }
+  .card--triptych:hover .triptych-card__room { opacity: 1; }
+}
+.card--triptych:focus-visible .triptych-card { opacity: 0; }
+.card--triptych:focus-visible .triptych-card__room { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .triptych-card, .triptych-card__room { transition: none; }
+}
 .badge { display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid currentColor; padding: 0.15rem 0.5rem; margin-top: 0.4rem; }
 
 /* ---------- Image with text ---------- */

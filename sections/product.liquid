@@ -455,6 +455,16 @@
         </div>
       {%- endform -%}
 
+      {%- if product.handle == 'harmony' or product.handle == 'energy-abstract' or product.handle == 'light' -%}
+        {%- assign triptych = all_products['chromatic-symphony'] -%}
+        {%- if triptych.available -%}
+          <p class="product__triptych">
+            This photograph is part of <em>Chromatic Symphony</em>, a triptych featuring Harmony, Energy and Light.
+            <a href="{{ triptych.url }}">Explore the complete set and save 15%</a>
+          </p>
+        {%- endif -%}
+      {%- endif -%}
+
       {%- liquid
         assign share_url = shop.url | append: product.url
         assign share_subject = 'A work of art you might love: ' | append: product.title

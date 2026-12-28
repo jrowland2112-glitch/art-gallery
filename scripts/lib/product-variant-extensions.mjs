@@ -120,6 +120,7 @@ export const PRODUCT_VARIANT_EXTENSIONS = Object.freeze({
   'winters-light': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'imagine': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
   'harmony': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
+  'energy-abstract': Object.freeze([...PAPER_PRINT_12X18, GALLERY_WRAP_40X60]),
 });
 
 export function variantsForProduct(baseVariants, handle) {

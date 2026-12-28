@@ -5,18 +5,7 @@
 .triptych__enlarge, .triptych__thumbs button, .triptych__options button { border: 0; background: none; padding: 0; }
 .triptych__enlarge { display: block; width: 100%; }
 .triptych__enlarge .eyebrow { margin: .8rem 0 1.25rem; }
-.triptych__scene { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 530 / 435; }
-.triptych__scene img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.triptych__scene.living { aspect-ratio: 1402 / 1122; }
 .triptych__scene.boardroom { aspect-ratio: 3 / 2; }
-.triptych__art { position: absolute; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: minmax(0,1fr); }
-.triptych__print {
-  display: block; position: relative; container-type: inline-size;
-  width: 100%; height: 100%; min-width: 0; min-height: 0;
-  box-shadow: 0 5px 10px #0002;
-}
-.triptych__print img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; }
-.triptych__art .triptych__print img { object-fit: cover; }
 .triptych[data-presentation="Framed"] .triptych__print {
   background: #fff;
   padding: calc(var(--mat) + var(--rim));
@@ -52,17 +41,7 @@
 .triptych[data-presentation="paper"] .triptych__art .triptych__print { aspect-ratio: 2 / 3; height: auto; }
 .triptych[data-presentation="paper"] .triptych__art img { object-fit: contain; }
 /* Each room uses a fixed illustrative width in inches, including the space around the furniture. */
-.triptych__scene.living { --wall-width: 160; --wall-center: 54%; --wall-bottom: 46.5%; }
 .triptych__scene.boardroom { --wall-width: 200; --wall-center: 54%; --wall-bottom: 36%; }
-.triptych:not([data-presentation="paper"]) .triptych__art {
-  left: var(--wall-center); bottom: var(--wall-bottom); transform: translateX(-50%);
-  width: calc(100% * var(--set-width, 80) / var(--wall-width));
-  gap: calc(100% * var(--gap-inches, 4) / var(--set-width, 80));
-}
-.triptych:not([data-presentation="paper"]) .triptych__art .triptych__print {
-  height: auto; aspect-ratio: var(--print-aspect, 2 / 3);
-  box-shadow: 2px 4px 7px #21160e55;
-}
 .triptych[data-presentation="Metal"] .triptych__art .triptych__print {
   box-shadow: 1px 1px 0 #acadae, 2px 3px 0 #606367, 3px 6px 10px #14181a40;
 }

@@ -8,10 +8,16 @@
   endif
 -%}
 <span class="triptych__scene {{ room }}">
-  <img class="triptych__room" src="{{ room_asset | asset_url }}" width="{{ room_width }}" height="{{ room_height }}" alt="Harmony, Energy and Light in a {{ room | replace: 'living', 'living room' }}">
+  <img class="triptych__room" src="{{ room_asset | asset_url }}" width="{{ room_width }}" height="{{ room_height }}" {% if lazy %}loading="lazy"{% endif %} alt="Harmony, Energy and Light in a {{ room | replace: 'living', 'living room' }}">
   <span class="triptych__art" aria-hidden="true">
     {% for handle in pieces %}
-      <span class="triptych__print">{{ all_products[handle].featured_image | image_url: width: 600 | image_tag: alt: '' }}</span>
+      <span class="triptych__print">
+        {% if lazy %}
+          {{ all_products[handle].featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}
+        {% else %}
+          {{ all_products[handle].featured_image | image_url: width: 600 | image_tag: alt: '' }}
+        {% endif %}
+      </span>
     {% endfor %}
   </span>
 </span>

@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "chromatic-symphony", "settings": {} } },
+  "order": ["main"]
+}

@@ -1,0 +1,162 @@
+{{ 'chromatic-symphony.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'chromatic-symphony.js' | asset_url }}" defer></script>
+{%- liquid
+  assign pieces = 'harmony,energy-abstract,light' | split: ','
+  assign captions = 'A quiet, flowing composition that grounds the collection.|A burst of color and motion that adds vitality and rhythm.|A luminous, uplifting finish that brings balance and clarity.' | split: '|'
+  assign chosen = product.selected_variant
+  if chosen == blank
+    for variant in product.variants
+      if variant.option1 == 'Gallery Wrap' and variant.option2 == '24x36'
+        assign chosen = variant
+        break
+      endif
+    endfor
+  endif
+  assign chosen = chosen | default: product.selected_or_first_available_variant
+  assign form_id = 'triptych-' | append: section.id
+  assign share_url = shop.url | append: '/products/chromatic-symphony'
+  assign is_bundle = false
+  if product.handle == 'chromatic-symphony'
+    assign is_bundle = true
+  endif
+-%}
+<section class="triptych page-width" data-triptych>
+  <nav class="product-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.all_products_collection_url }}">Shop the Gallery</a> / <span aria-current="page">Chromatic Symphony – The Triptych Collection</span>
+  </nav>
+  <div class="triptych__layout">
+    <div class="triptych__gallery">
+      <button class="triptych__enlarge" type="button" aria-haspopup="dialog" data-enlarge>
+        {% render 'triptych-room', room: 'living', pieces: pieces %}
+        <span class="eyebrow">Click to enlarge</span>
+      </button>
+      <div class="triptych__thumbs" role="group" aria-label="Choose a view">
+        <button type="button" aria-pressed="true" aria-label="Living room">
+          {% render 'triptych-room', room: 'living', pieces: pieces %}
+        </button>
+        <button type="button" aria-pressed="false" aria-label="Boardroom">
+          {% render 'triptych-room', room: 'boardroom', pieces: pieces %}
+        </button>
+        {% for handle in pieces %}
+          {% assign piece = all_products[handle] %}
+          <button type="button" aria-pressed="false" aria-label="{{ piece.title | escape }}">
+            <span class="triptych__scene print">
+              <span class="triptych__print">{{ piece.featured_image | image_url: width: 1400 | image_tag: alt: piece.title, loading: 'lazy' }}</span>
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+      <dialog class="product-lightbox" aria-label="Enlarged artwork" data-viewer>
+        <button type="button" class="product-lightbox__close" data-close>Close <span aria-hidden="true">×</span></button>
+        <div class="product-lightbox__image-wrap"></div>
+      </dialog>
+    </div>
+    <div class="triptych__info">
+      <a class="eyebrow" href="{{ routes.all_products_collection_url }}">Shop the Gallery</a>
+      <h1>Chromatic Symphony <em>The Triptych Collection</em></h1>
+      <p class="eyebrow">A three-part fine art series</p>
+      {% form 'product', product, id: form_id %}
+        <div class="triptych__options">
+          <h2 class="eyebrow">Choose your finish</h2>
+          <button type="button" data-guide>Finish guide</button>
+        </div>
+        <div class="triptych__finishes" role="group" aria-label="Finish">
+          {% assign finishes = 'Gallery Wrap,Framed,Metal,Paper Print - Lustre,Paper Print - Photo Rag Matte' | split: ',' %}
+          {% for finish in finishes %}
+            <button type="button" class="option-choice-button" data-finish="{{ finish | escape }}" aria-pressed="{% if chosen.option1 == finish %}true{% else %}false{% endif %}">
+              {% case finish %}
+                {% when 'Gallery Wrap' %}Gallery Wrap<small>Black sides</small>
+                {% when 'Framed' %}Framed<small>Double white mat</small>
+                {% when 'Metal' %}Metal<small>Float mount</small>
+                {% when 'Paper Print - Lustre' %}Paper Print<small>Lustre</small>
+                {% when 'Paper Print - Photo Rag Matte' %}Paper Print<small>Photo Rag Matte</small>
+              {% endcase %}
+            </button>
+          {% endfor %}
+        </div>
+        <label class="eyebrow" for="{{ form_id }}-size">Size of each print</label>
+        <select id="{{ form_id }}-size" data-size>
+          {% for size in product.options_with_values.last.values %}
+            <option value="{{ size | escape }}" {% if chosen.option2 == size %}selected{% endif %}>{{ size | replace: 'x', ' × ' }} in.</option>
+          {% endfor %}
+        </select>
+        <p class="triptych__details">Set of three · Harmony, Energy and Light · <span data-finish-detail></span></p>
+        <div class="triptych__price" aria-live="polite">
+          <span class="eyebrow">Collection price</span>
+          <strong data-current>{{ chosen.price | money }}</strong>
+          <s data-original>{{ chosen.compare_at_price | money }}</s>
+          <span class="triptych__saving">Save 15%</span>
+        </div>
+        <input type="hidden" name="id" value="{% if is_bundle %}{{ chosen.id }}{% endif %}" {% unless is_bundle %}disabled{% endunless %}>
+        <div class="product__buy">
+          <div class="qty">
+            <button type="button" data-qty-step="-1" aria-label="Decrease sets">−</button>
+            <input type="number" name="quantity" min="1" value="1" aria-label="Number of sets">
+            <button type="button" data-qty-step="1" aria-label="Increase sets">+</button>
+          </div>
+          <button class="button button--full" type="submit" disabled>{% if is_bundle %}Add collection to cart{% else %}Preview only{% endif %}</button>
+          <p class="product__buy-note">Made to order · Secure checkout</p>
+        </div>
+        <noscript>Enable JavaScript to select a finish and add the collection to your cart.</noscript>
+      {% endform %}
+      <div class="product__share">
+        <a class="product__share-link" data-share href="mailto:?subject={{ product.title | url_encode }}&amp;body={{ share_url | url_encode }}">Send this to a Friend Who ❤️ Loves Art</a>
+      </div>
+      <details class="accordion" open>
+        <summary>The story behind the collection</summary>
+        <div class="rte">
+          {% if is_bundle and product.description != blank %}
+            {{ product.description }}
+          {% else %}
+          <p><em>Chromatic Symphony</em> is a three-part exploration of color, motion and light in the garden. Through a technique of intentional camera movement, each frame captures the essence of the flowers not in precise detail, but in the way they feel — fluid, vibrant and alive.</p>
+          <p>Presented as a triptych, the series unfolds in a natural progression: <em>Harmony</em>, a quiet and balanced opening; <em>Energy</em>, a burst of color and motion; and <em>Light</em>, a luminous finish that brings clarity and calm. Together, they create a dynamic visual rhythm that works beautifully in both residential and professional spaces.</p>
+          <p>More than a series of three images, <em>Chromatic Symphony</em> is a statement of nature’s artistry — an impressionistic view of the garden where color, form and movement come together in conversation.</p>
+          {% endif %}
+        </div>
+      </details>
+      <details class="accordion" open>
+        <summary>The three movements</summary>
+        <div class="rte">
+          {% for handle in pieces %}
+            {% assign piece = all_products[handle] %}
+            <a class="triptych__piece" href="{{ piece.url }}">
+              <span class="triptych__print">{{ piece.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: piece.title }}</span>
+              <span><em>{{ piece.title | escape }}</em>{{ captions[forloop.index0] }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </details>
+      <details class="accordion" data-finish-guide>
+        <summary>Finish guide</summary>
+        <div class="rte">
+          <p><strong>Gallery wrap</strong> · Fine art canvas with black sides, a semi-gloss finish and hanging hardware.</p>
+          <p><strong>Framed</strong> · Slim black frame, double white mat, acrylic and a wire hanger.</p>
+          <p><strong>Metal</strong> · High-gloss metal with a ¾-inch float mount.</p>
+          <p><strong>Paper</strong> · Full-bleed Lustre or Photo Rag Matte prints, supplied unframed at 12 × 18 inches.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <script type="application/json" data-variants>
+    [{% for v in product.variants %}
+      {%- liquid
+        assign price = v.price
+        assign original = v.compare_at_price
+        assign variant_id = v.id | append: ''
+        unless is_bundle
+          assign variant_id = ''
+          assign original = 0
+          for handle in pieces
+            assign match = all_products[handle].variants | where: 'title', v.title | first
+            assign original = original | plus: match.price
+          endfor
+          assign price = original | times: 0.85 | round
+        endunless
+      -%}
+      {"id":{{ variant_id | json }},"finish":{{ v.option1 | json }},"size":{{ v.option2 | json }},"price":{{ price | money | json }},"original":{{ original | money | json }},"available":{{ v.available | json }},"discounted":{% if original > price and price > 0 %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}]
+  </script>
+</section>
+{% schema %}
+{"name":"Chromatic Symphony","settings":[]}
+{% endschema %}

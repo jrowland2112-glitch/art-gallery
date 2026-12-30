@@ -54,13 +54,13 @@
     "feature_story": {
       "type": "editorial-feature-story",
       "settings": {
-        "product": "a-familiar-light",
-        "eyebrow": "The artist’s selection · New release",
-        "heading": "A Familiar Light",
-        "location": "Montauk Point, Long Island",
-        "quote": "Some places feel like coming home.",
-        "text": "<p>As a child, my father would gather us into the family station wagon and drive east to Montauk. Decades later, standing on those same rocks, I still feel that same sense of wonder.</p>",
-        "mobile_text": "Some places feel like coming home. Childhood trips with my father made Montauk special; decades later, the lighthouse still fills me with that same sense of wonder.",
+        "product": "the-mall-nyc",
+        "eyebrow": "The artist’s selection",
+        "heading": "The Mall, Central Park, NYC",
+        "location": "Manhattan · November",
+        "quote": "What caught my attention was the remarkable architecture of the trees themselves.",
+        "text": "<p>On this November afternoon, the low sun cast long shadows across the grass and lit the remaining leaves from behind. I wanted the trees themselves to become the subject, allowing their dark silhouettes to frame the golden landscape beyond.</p>",
+        "mobile_text": "The low November sun lit the leaves from behind. I wanted the dark trunks of the elms to frame the golden landscape beyond.",
         "formats": "Available as paper, framed, metal and gallery-wrapped canvas.",
         "button_label": "Discover this photograph"
       }

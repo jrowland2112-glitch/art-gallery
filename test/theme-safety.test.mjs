@@ -99,7 +99,7 @@ test('editorial homepage uses real products, filtered gallery paths, and live pr
     'editorial_hero', 'gallery_paths', 'feature_story', 'curated_prints',
     'print_formats', 'about_artist', 'business', 'journal',
   ]);
-  assert.equal(template.sections.feature_story.settings.product, 'a-familiar-light');
+  assert.equal(template.sections.feature_story.settings.product, 'the-mall-nyc');
   assert.equal(template.sections.gallery_paths.blocks.island.settings.product, 'democrat-point-bw');
   assert.equal(template.sections.gallery_paths.blocks.island.settings.link, '/collections/all/long-island');
   assert.equal(template.sections.gallery_paths.blocks.geometry.settings.link, '/collections/all/subject-cities-architecture');
